@@ -1,18 +1,17 @@
-# Deploy Docker + Cloudflare Tunnel (`https://car.contardi.dev`)
+# Deploy Docker + Cloudflare Tunnel — 4 Serviços Isolados
 
-Stack conteinerizada e isolada para expor o **InovaCAR Hub** (Relatório Executivo + as 3 PoCs D1, D2 e D3 + OGC API - Features) com HTTPS real via Cloudflare Tunnel dedicado (`inovacar`), sem interferir nos demais serviços do servidor.
+Cada solução roda em seu próprio container Docker e subdomínio HTTPS independente (túnel Cloudflare dedicado `inovacar`), evitando qualquer confusão na navegação e na gravação dos vídeos de 3 minutos:
 
-## Rotas Publicadas
-- `https://car.contardi.dev/` — Hub Unificado InovaCAR
-- `https://car.contardi.dev/relatorio` — Relatório Executivo Visual (exportável em PDF)
-- `https://car.contardi.dev/d3` — **Desafio 3 (*OpenCAR Engine*)** + `/ogc/collections` + `/v1/gargalos` + `/docs`
-- `https://car.contardi.dev/d2/` — **Desafio 2 (*RefCAR-EO*)** Visualizador 3 Biomas sobre Satélite
-- `https://car.contardi.dev/d1/` — **Desafio 1 (*MIR-Concilia*)** Gov.br Offline-First (Service Worker ativo em HTTPS)
+| Serviço | Container | Porta Local | Subdomínio HTTPS Ao Vivo |
+| :--- | :--- | :---: | :--- |
+| **Hub & Relatório Executivo** | `inovacar-hub` | `127.0.0.1:8090` | `https://car.contardi.dev` (`/relatorio`) |
+| **Desafio 1 — *MIR-Concilia*** | `inovacar-d1` | `127.0.0.1:8091` | `https://car-d1.contardi.dev` (`/sw.js`, `/v1/auditoria`) |
+| **Desafio 2 — *RefCAR-EO*** | `inovacar-d2` | `127.0.0.1:8092` | `https://car-d2.contardi.dev` (`/v1/benchmark`, `/data/*`) |
+| **Desafio 3 — *OpenCAR Engine*** | `inovacar-d3` | `127.0.0.1:8093` | `https://car-d3.contardi.dev` (`/ogc/*`, `/v1/gargalos`, `/docs`) |
+| **Túnel Cloudflare** | `inovacar-tunnel` | — | Config em `~/.cloudflared/inovacar.yml` (fora do Git) |
 
 ## Operação
 ```bash
 cd CAR
-HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose -f deploy/docker-compose.yml up -d --build
-docker logs -f inovacar-web
+HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose -f deploy/docker-compose.yml up -d --build --remove-orphans
 ```
-*(Credenciais do túnel ficam fora do repositório, montadas somente-leitura de `~/.cloudflared/`.)*

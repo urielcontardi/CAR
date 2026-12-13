@@ -1,22 +1,46 @@
+x-base-app: &base-app
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  image: inovacar-app:latest
+  restart: unless-stopped
+
 services:
-  inovacar-web:
-    build:
-      context: ..
-      dockerfile: deploy/Dockerfile
-    container_name: inovacar-web
-    restart: unless-stopped
+  inovacar-hub:
+    <<: *base-app
+    container_name: inovacar-hub
+    command: ["uvicorn", "deploy.app_hub:app", "--host", "0.0.0.0", "--port", "8090"]
     ports:
       - "127.0.0.1:8090:8090"
     volumes:
-      - ../pocs/desafio-3/data:/app/pocs/desafio-3/data:ro
-      - ../pocs/desafio-2/data:/app/pocs/desafio-2/data:ro
-      - ../pocs/desafio-1/web:/app/pocs/desafio-1/web:ro
       - ../docs:/app/docs:ro
-    healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/ogc', timeout=3)"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
+
+  inovacar-d1:
+    <<: *base-app
+    container_name: inovacar-d1
+    command: ["uvicorn", "deploy.app_d1:app", "--host", "0.0.0.0", "--port", "8091"]
+    ports:
+      - "127.0.0.1:8091:8091"
+    volumes:
+      - ../pocs/desafio-1:/app/pocs/desafio-1:ro
+
+  inovacar-d2:
+    <<: *base-app
+    container_name: inovacar-d2
+    command: ["uvicorn", "deploy.app_d2:app", "--host", "0.0.0.0", "--port", "8092"]
+    ports:
+      - "127.0.0.1:8092:8092"
+    volumes:
+      - ../pocs/desafio-2:/app/pocs/desafio-2:ro
+
+  inovacar-d3:
+    <<: *base-app
+    container_name: inovacar-d3
+    command: ["uvicorn", "api:app", "--app-dir", "pocs/desafio-3", "--host", "0.0.0.0", "--port", "8093"]
+    ports:
+      - "127.0.0.1:8093:8093"
+    volumes:
+      - ../pocs/desafio-3:/app/pocs/desafio-3:ro
 
   inovacar-tunnel:
     image: cloudflare/cloudflared:latest
@@ -24,7 +48,10 @@ services:
     restart: unless-stopped
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     depends_on:
-      - inovacar-web
+      - inovacar-hub
+      - inovacar-d1
+      - inovacar-d2
+      - inovacar-d3
     command: tunnel --no-autoupdate --config /etc/cloudflared/inovacar.yml run
     volumes:
       - /home/urielcontardi/.cloudflared/inovacar.yml:/etc/cloudflared/inovacar.yml:ro
