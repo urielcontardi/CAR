@@ -1,0 +1,105 @@
+{
+  "benchmark_linguagem_simples_flesch_pt": {
+    "antes_notificacao_tecnica_sicar": {
+      "palavras": 110,
+      "frases": 4,
+      "media_palavras_por_frase": 27.5,
+      "media_silabas_por_palavra": 2.42,
+      "indice_flesch_pt": 16.3,
+      "classificacao": "Muito dificil (Universitario / Juridiques — barreira para pequeno produtor)"
+    },
+    "depois_mir_concilia": {
+      "palavras": 105,
+      "frases": 10,
+      "media_palavras_por_frase": 10.5,
+      "media_silabas_por_palavra": 1.92,
+      "indice_flesch_pt": 75.4,
+      "classificacao": "Muito facil (Ensino Fundamental I — ideal para Linguagem Simples)"
+    },
+    "ganho_pontos_flesch": 59.1,
+    "reducao_palavras_por_frase_pct": 61.8
+  },
+  "auditoria_wcag_2_2_aa_e_emag": {
+    "score_conformidade_pct": 100.0,
+    "checkpoints_estruturais_ok": "10/10",
+    "pares_contraste_wcag_aa_ok": "8/8",
+    "checkpoints": {
+      "lang_pt_br_declarado": true,
+      "skip_link_emag_presente": true,
+      "landmarks_banner_main": true,
+      "aria_live_feedback": true,
+      "role_alert_pendencia": true,
+      "svg_acessivel_role_img_aria_label": true,
+      "foco_teclado_visivel_3px": true,
+      "alto_contraste_e_ajuste_fonte": true,
+      "leitura_em_voz_alta_offline": true,
+      "service_worker_offline_first": true
+    },
+    "contrastes_w3c": [
+      {
+        "par": "Texto principal sobre cartao",
+        "fg": "#111827",
+        "bg": "#FFFFFF",
+        "ratio": 17.74,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": true
+      },
+      {
+        "par": "Texto secundario sobre cartao",
+        "fg": "#374151",
+        "bg": "#FFFFFF",
+        "ratio": 10.31,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": true
+      },
+      {
+        "par": "Botao Gov.br primario (branco sobre azul)",
+        "fg": "#FFFFFF",
+        "bg": "#1351B4",
+        "ratio": 7.33,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": true
+      },
+      {
+        "par": "Cabecalho Gov.br (branco sobre azul escuro)",
+        "fg": "#FFFFFF",
+        "bg": "#0C326F",
+        "ratio": 12.34,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": true
+      },
+      {
+        "par": "Botao WhatsApp verde (branco sobre verde Gov)",
+        "fg": "#FFFFFF",
+        "bg": "#168821",
+        "ratio": 4.59,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": false
+      },
+      {
+        "par": "Chip de lei (verde escuro sobre verde claro)",
+        "fg": "#14532D",
+        "bg": "#DCFCE7",
+        "ratio": 8.3,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": true
+      },
+      {
+        "par": "Modo Alto Contraste (branco sobre preto)",
+        "fg": "#FFFFFF",
+        "bg": "#000000",
+        "ratio": 21.0,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": true
+      },
+      {
+        "par": "Modo Alto Contraste destaque (amarelo sobre preto)",
+        "fg": "#FDE047",
+        "bg": "#000000",
+        "ratio": 15.93,
+        "passa_wcag_aa_4_5": true,
+        "passa_wcag_aaa_7_0": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "cenario": "50 consultas simultaneas (16 workers) — pico de credito rural / fiscalizacao",
+  "taxa_sucesso_pct": 100.0,
+  "erros_ou_timeouts": 0,
+  "tempo_total_s": 0.82,
+  "throughput_req_s": 60.6,
+  "latencia_p50_ms": 212.4,
+  "latencia_p95_ms": 423.3,
+  "latencia_p99_ms": 442.6,
+  "trafego_baseline_50_usuarios_mb": 218.37,
+  "trafego_opencar_50_usuarios_mb": 6.02,
+  "economia_banda_sob_carga_pct": 97.24
+}
