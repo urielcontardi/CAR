@@ -3,129 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenCAR Engine — Acesso Granular Nacional ao CAR (5 UFs / 3 Biomas)</title>
+  <title>OpenCAR Engine — Raio-X Instantâneo de Dados & Crédito CMN (InovaCAR D3)</title>
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { padding: 16px 24px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    header span { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
-    main { display: grid; grid-template-columns: 350px 1fr; gap: 16px; padding: 16px 24px; max-width: 1500px; margin: auto; }
-    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
-    .panel { background: var(--card); border-radius: 10px; padding: 16px; border: 1px solid #334155; }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
-    select, input { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: var(--text); }
-    .btns { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-    button { cursor: pointer; border: 0; border-radius: 6px; padding: 9px 12px; font-weight: 600; background: var(--accent); color: #052e16; }
-    button.sec { background: #334155; color: var(--text); }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    .kpi { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 12px; }
-    .kpi .v { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    :root { --bg: #0b1120; --card: #151f32; --border: #28364f; --text: #f8fafc; --muted: #94a3b8; --green: #10b981; --red: #ef4444; --amber: #f59e0b; --blue: #38bdf8; }
+    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+    header { padding: 16px 24px; background: linear-gradient(135deg, #0f172a, #1e3a8a); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header .sub { color: #cbd5e1; font-size: 0.85rem; }
+    .wrap { max-width: 1460px; margin: 0 auto; padding: 16px 24px 36px; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 850px) { .compare { grid-template-columns: 1fr; } }
+    .box-before { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.35); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem; }
+    .box-after { background: rgba(16,185,129,0.09); border: 1px solid rgba(16,185,129,0.4); border-radius: 10px; padding: 12px 16px; font-size: 0.86rem; }
+    .presets { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset { cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 10px 14px; border-radius: 9px; font-weight: 700; font-size: 0.85rem; }
+    .preset.active { border-color: var(--blue); background: #0c4a6e; }
+    .main-grid { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
+    @media (max-width: 950px) { .main-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+    select, input { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0b1120; color: var(--text); }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    button.go { cursor: pointer; border: 0; border-radius: 7px; padding: 9px 13px; font-weight: 700; background: var(--green); color: #052e16; }
+    button.sec { cursor: pointer; border: 1px solid #475569; border-radius: 7px; padding: 8px 11px; font-weight: 600; background: #1e293b; color: var(--text); font-size: 0.82rem; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 850px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi .v { font-size: 1.4rem; font-weight: 800; color: var(--green); }
+    .kpi .v.red { color: var(--red); }
     .kpi .l { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    #map { width: 100%; height: 440px; border-radius: 10px; border: 1px solid #334155; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
-    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #334155; }
-    th { color: var(--muted); font-weight: 600; }
+    #map { width: 100%; height: 470px; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.83rem; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+    .badge-r { background: rgba(239,68,68,0.2); color: #fca5a5; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; }
+    .badge-g { background: rgba(16,185,129,0.2); color: #6ee7b7; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; }
+    .maplibregl-popup-content { background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; max-width: 310px; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>OpenCAR Engine — Barramento Nacional Harmonizado do CAR (OGC API - Features)</h1>
-      <span>5 UFs (PR, ES, AC, MT, RO) · 4 Regiões · 3 Biomas · 8.463 Imóveis Reais · 100% Dados Públicos (LGPD)</span>
+      <h1>OpenCAR Engine — Acesso Granular + Raio-X Instantâneo de Crédito Rural (CMN/MCR)</h1>
+      <div class="sub">Desafio 3 InovaCAR · Cruzamento em tempo real: <strong>CAR (5 UFs) × Embargos IBAMA × Desmatamento PRODES/INPE × Terras Indígenas FUNAI</strong> · 100% OGC & LGPD</div>
     </div>
-    <a href="/docs" style="color:#38bdf8;text-decoration:none;font-weight:600;">OpenAPI / Swagger →</a>
+    <div style="display:flex;gap:14px;">
+      <a href="/docs" style="color:#7dd3fc;text-decoration:none;font-weight:700;font-size:0.88rem;">Swagger / OGC API →</a>
+      <a href="/v1/evidencias" style="color:#6ee7b7;text-decoration:none;font-weight:700;font-size:0.88rem;">JSON Provas →</a>
+    </div>
   </header>
 
-  <main>
-    <section class="panel">
-      <h2 style="margin-top:0;font-size:1rem;">Filtros Granulares Pré-Download</h2>
-      <label for="uf">Estado (UF)</label>
-      <select id="uf">
-        <option value="">Todos (5 UFs — 8.463 imóveis)</option>
-        <option value="AC" selected>AC — Amazônia (1.000 imóveis)</option>
-        <option value="RO">RO — Amazônia (1.000 imóveis)</option>
-        <option value="MT">MT — Cerrado / Amazônia (1.000 imóveis)</option>
-        <option value="ES">ES — Sudeste / Mata Atlântica (1.000 imóveis)</option>
-        <option value="PR">PR — Sul / Mata Atlântica (4.463 imóveis)</option>
-      </select>
-
-      <label for="bioma">Bioma Predominante</label>
-      <select id="bioma">
-        <option value="">Todos os biomas</option>
-        <option value="Amazonia">Amazônia</option>
-        <option value="Cerrado">Cerrado</option>
-        <option value="Mata Atlantica">Mata Atlântica</option>
-      </select>
-
-      <label for="max_mf">Módulos Fiscais (máximo)</label>
-      <input id="max_mf" type="number" step="0.5" value="4" />
-
-      <label for="ov">Sobreposição Crítica (≥ 5% do imóvel)</label>
-      <select id="ov">
-        <option value="">Qualquer</option>
-        <option value="true" selected>Somente com sobreposição crítica (≥5%)</option>
-        <option value="false">Sem sobreposição crítica</option>
-      </select>
-
-      <div class="btns">
-        <button onclick="consultar()">Consultar na API</button>
-        <button class="sec" onclick="baixar('geojson')">GeoJSON</button>
-        <button class="sec" onclick="baixar('parquet')">GeoParquet</button>
-        <button class="sec" onclick="baixar('csv')">CSV</button>
+  <div class="wrap">
+    <section class="compare">
+      <div class="box-before">
+        <strong style="color:#fca5a5;">❌ COMO É HOJE (A dor do Banco, Fiscal e Pesquisador):</strong><br/>
+        Para aprovar crédito rural (CMN) ou fiscalizar, é preciso consultar <strong>5 órgãos separados</strong> (GeoServer SICAR cai em 40ms · 7/12 portais estaduais falham · IBAMA · INPE · FUNAI), baixar <strong>centenas de MB</strong> e cruzar na mão por horas. <em>Nem o Consulta CAR nem mapas estáticos fazem esse cruzamento.</em>
       </div>
-      <div id="liveStats" style="margin-top:14px;font-size:0.82rem;color:var(--muted);"></div>
-    </section>
-
-    <section>
-      <div class="kpis">
-        <div class="kpi"><div class="v" id="kMatched">—</div><div class="l">Imóveis filtrados</div></div>
-        <div class="kpi"><div class="v" id="kLatency">—</div><div class="l">Latência no backend</div></div>
-        <div class="kpi"><div class="v" id="kPayload">—</div><div class="l">Payload trafegado</div></div>
-        <div class="kpi"><div class="v" id="kSaving">—</div><div class="l">Economia vs download bruto</div></div>
-      </div>
-
-      <div id="map"></div>
-
-      <div class="panel" style="margin-top:16px;">
-        <h2 style="margin:0 0 6px 0;font-size:1rem;">Raio-X Nacional Harmonizado por UF / Bioma (MGI / SFB)</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>UF</th><th>Região / Bioma</th><th>Amostra</th><th>≤ 4 MF</th>
-              <th>Sobrep. Crítica (≥5%)</th><th>Aguard. Notif.</th><th>Score Médio</th>
-            </tr>
-          </thead>
-          <tbody id="gargalosBody"></tbody>
-        </table>
+      <div class="box-after">
+        <strong style="color:#6ee7b7;">✅ COM O OPENCAR ENGINE (Diferencial Único):</strong><br/>
+        <strong>1 consulta OGC em ~50 ms</strong> já entrega os imóveis cruzados contra <strong>1.500 Embargos IBAMA + 1.012 polígonos PRODES + 107 Terras Indígenas FUNAI</strong>, cortando <strong>97,2% da banda</strong> sob 50 usuários simultâneos — zero dado pessoal (LGPD) e plugável no QGIS/bancos.
       </div>
     </section>
-  </main>
+
+    <div class="presets">
+      <button class="preset active" id="pBanco" onclick="aplicarPreset('banco')">🏦 Banco (CMN): 269 Impedimentos Reais (IBAMA / PRODES / TI)</button>
+      <button class="preset" id="pFiscal" onclick="aplicarPreset('fiscal')">🔥 Fiscal Amazônia: Imóveis com Embargo IBAMA + PRODES (AC)</button>
+      <button class="preset" id="pMgi" onclick="aplicarPreset('mgi')">🏛️ Gestor MGI/SFB: Pequenos Produtores Travados em Notificação (PR)</button>
+      <button class="preset" id="pTi" onclick="aplicarPreset('ti')">🛡️ Ministério Público: Imóveis Sobrepostos a Terras Indígenas (MT/RO)</button>
+    </div>
+
+    <div class="main-grid">
+      <section class="panel">
+        <h2 style="margin:0 0 6px;font-size:1rem;">Filtros Granulares Pré-Download</h2>
+        <p style="margin:0 0 8px;font-size:0.79rem;color:var(--muted);">Clique em qualquer imóvel no mapa para abrir o laudo CMN completo.</p>
+
+        <label for="uf">Estado (UF)</label>
+        <select id="uf">
+          <option value="" selected>Todas as 5 UFs (8.463 imóveis reais)</option>
+          <option value="AC">AC — Amazônia Legal (1.000)</option>
+          <option value="RO">RO — Amazônia Legal (1.000)</option>
+          <option value="MT">MT — Cerrado / Amazônia (1.000)</option>
+          <option value="PR">PR — Sul / Mata Atlântica (4.463)</option>
+          <option value="ES">ES — Sudeste / Mata Atlântica (1.000)</option>
+        </select>
+
+        <label for="semaforo">Semáforo de Crédito Rural (CMN / MCR)</label>
+        <select id="semaforo">
+          <option value="">Todos os imóveis</option>
+          <option value="IMPEDIMENTO_CMN" selected>🔴 IMPEDIMENTO CMN (Embargo IBAMA / PRODES / TI)</option>
+          <option value="ATENCAO_PENDENCIA_DIVISA">🟡 ATENÇÃO (Sobreposição ≥5% ou Notificação)</option>
+          <option value="APTO_SEM_IMPEDIMENTO">🟢 APTO (Sem impedimento nas 4 bases)</option>
+        </select>
+
+        <label for="impedTipo">Tipo de Impedimento Federal</label>
+        <select id="impedTipo">
+          <option value="">Qualquer</option>
+          <option value="ibama">Somente com Embargo IBAMA (213 imóveis reais)</option>
+          <option value="prodes">Somente com Desmatamento PRODES/INPE (58 imóveis reais)</option>
+          <option value="ti">Somente em Terra Indígena FUNAI (16 imóveis reais)</option>
+        </select>
+
+        <label for="condic">Etapa no Ciclo de Vida (opcional)</label>
+        <select id="condic">
+          <option value="">Qualquer etapa</option>
+          <option value="aguardando atendimento a notificacao">Aguardando atendimento à notificação</option>
+          <option value="em conformidade">Em conformidade</option>
+        </select>
+
+        <label for="max_mf">Módulos Fiscais (máximo, opcional)</label>
+        <input id="max_mf" type="number" step="0.5" placeholder="Ex.: 4 (pequeno produtor)" />
+
+        <div class="btns">
+          <button class="go" onclick="consultar()">Executar Consulta OGC</button>
+          <button class="sec" onclick="baixar('parquet')">⬇ GeoParquet</button>
+          <button class="sec" onclick="baixar('csv')">⬇ CSV (Laudo)</button>
+          <button class="sec" onclick="baixar('geojson')">⬇ GeoJSON</button>
+        </div>
+        <div id="liveStats" style="margin-top:12px;font-size:0.78rem;color:var(--muted);word-break:break-all;"></div>
+      </section>
+
+      <section>
+        <div class="kpis">
+          <div class="kpi"><div class="v red" id="kMatched">—</div><div class="l">Imóveis encontrados no recorte</div></div>
+          <div class="kpi"><div class="v" id="kLatency">—</div><div class="l">Latência real (4 bases cruzadas)</div></div>
+          <div class="kpi"><div class="v" id="kPayload">—</div><div class="l">Payload trafegado (vs ~13,8 MB bruto)</div></div>
+          <div class="kpi"><div class="v" id="kSaving">—</div><div class="l">Economia real de banda</div></div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="panel" style="margin-top:14px;">
+          <h2 style="margin:0 0 4px;font-size:1rem;">Raio-X Nacional por UF — Cruzamento Real CAR × IBAMA × PRODES × FUNAI (MGI / SFB)</h2>
+          <table>
+            <thead>
+              <tr><th>UF / Bioma</th><th>Amostra</th><th>🔴 Embargo IBAMA</th><th>🔥 PRODES INPE</th><th>🛡️ Terra Indíg.</th><th>🟡 Sobrep. ≥5%</th><th>Score Médio</th></tr>
+            </thead>
+            <tbody id="gargalosBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <script>
-    const BASE = { "": 9670000, PR: 5322800, ES: 1234000, AC: 737700, MT: 1013000, RO: 2600000 };
+    // Baseline honesto: CAR bruto (9.44 MB) + Embargos IBAMA (4.09 MB) + PRODES/FUNAI (~1.2 MB) = 14.7 MB para cruzar manualmente
+    const BASELINE_FULL_CROSS = 14700000;
     const map = new maplibregl.Map({
       container: 'map',
       style: { version: 8, sources: { osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256 } }, layers: [{ id: 'osm', type: 'raster', source: 'osm' }] },
-      center: [-67.8, -9.9],
-      zoom: 7
+      center: [-60.5, -11.5],
+      zoom: 5
     });
+
+    function setActivePreset(id) {
+      document.querySelectorAll('.preset').forEach(b => b.classList.toggle('active', b.id === id));
+    }
+
+    function aplicarPreset(tipo) {
+      document.getElementById('uf').value = '';
+      document.getElementById('semaforo').value = '';
+      document.getElementById('impedTipo').value = '';
+      document.getElementById('condic').value = '';
+      document.getElementById('max_mf').value = '';
+      if (tipo === 'banco') {
+        setActivePreset('pBanco');
+        document.getElementById('semaforo').value = 'IMPEDIMENTO_CMN';
+      } else if (tipo === 'fiscal') {
+        setActivePreset('pFiscal');
+        document.getElementById('uf').value = 'AC';
+        document.getElementById('impedTipo').value = 'prodes';
+      } else if (tipo === 'mgi') {
+        setActivePreset('pMgi');
+        document.getElementById('uf').value = 'PR';
+        document.getElementById('condic').value = 'aguardando atendimento a notificacao';
+        document.getElementById('max_mf').value = '4';
+      } else if (tipo === 'ti') {
+        setActivePreset('pTi');
+        document.getElementById('impedTipo').value = 'ti';
+      }
+      consultar();
+    }
 
     function buildQuery(fmt = 'geojson') {
       const p = new URLSearchParams();
       const uf = document.getElementById('uf').value;
-      const b = document.getElementById('bioma').value;
+      const sem = document.getElementById('semaforo').value;
+      const imp = document.getElementById('impedTipo').value;
+      const cond = document.getElementById('condic').value;
       const mf = document.getElementById('max_mf').value;
-      const ov = document.getElementById('ov').value;
       if (uf) p.set('uf', uf);
-      if (b) p.set('bioma', b);
+      if (sem) p.set('semaforo_cmn', sem);
+      if (imp === 'ibama') p.set('apenas_embargo_ibama', 'true');
+      if (imp === 'prodes') p.set('apenas_prodes', 'true');
+      if (imp === 'ti') p.set('apenas_ti_funai', 'true');
+      if (cond) p.set('condicao_contem', cond);
       if (mf) p.set('max_mod_fiscal', mf);
-      if (ov) p.set('apenas_sobreposicao_critica', ov);
       p.set('f', fmt);
-      p.set('limit', '600');
+      p.set('limit', '350');
       return `/ogc/collections/imoveis/items?${p.toString()}`;
     }
 
@@ -133,33 +210,57 @@
 
     async function consultar() {
       const url = buildQuery('geojson');
-      const uf = document.getElementById('uf').value;
       const resp = await fetch(url);
       const raw = await resp.text();
       const data = JSON.parse(raw);
       const bytes = new Blob([raw]).size;
-      const baseBytes = BASE[uf] || 9670000;
-      const saving = Math.max(0, (1 - bytes / baseBytes) * 100).toFixed(1);
+      const saving = Math.max(0, (1 - bytes / BASELINE_FULL_CROSS) * 100).toFixed(1);
 
       document.getElementById('kMatched').textContent = data.numberMatched;
       document.getElementById('kLatency').textContent = `${data.queryTimeMs} ms`;
-      document.getElementById('kPayload').textContent = `${(bytes/1024).toFixed(1)} KB`;
+      document.getElementById('kPayload').textContent = `${(bytes / 1024).toFixed(1)} KB`;
       document.getElementById('kSaving').textContent = `${saving}%`;
       document.getElementById('liveStats').innerHTML = `Endpoint OGC: <code>${url}</code>`;
 
-      if (map.getSource('imoveis')) map.getSource('imoveis').setData(data);
-      else {
+      if (map.getSource('imoveis')) {
+        map.getSource('imoveis').setData(data);
+      } else {
         map.addSource('imoveis', { type: 'geojson', data });
-        map.addLayer({ id: 'imoveis-fill', type: 'fill', source: 'imoveis', paint: { 'fill-color': '#10b981', 'fill-opacity': 0.35 } });
-        map.addLayer({ id: 'imoveis-line', type: 'line', source: 'imoveis', paint: { 'line-color': '#059669', 'line-width': 1.2 } });
+        map.addLayer({
+          id: 'imoveis-fill', type: 'fill', source: 'imoveis',
+          paint: {
+            'fill-color': ['match', ['get', 'semaforo_cmn'], 'IMPEDIMENTO_CMN', '#ef4444', 'ATENCAO_PENDENCIA_DIVISA', '#f59e0b', '#10b981'],
+            'fill-opacity': 0.55
+          }
+        });
+        map.addLayer({
+          id: 'imoveis-line', type: 'line', source: 'imoveis',
+          paint: { 'line-color': '#ffffff', 'line-width': 1.2 }
+        });
+        map.on('click', 'imoveis-fill', (e) => {
+          const pr = e.features[0].properties;
+          const badge = pr.semaforo_cmn === 'IMPEDIMENTO_CMN' ? '🔴 IMPEDIMENTO CMN' : (pr.semaforo_cmn === 'ATENCAO_PENDENCIA_DIVISA' ? '🟡 ATENÇÃO' : '🟢 APTO');
+          new maplibregl.Popup()
+            .setLngLat(e.lngLat)
+            .setHTML(
+              `<strong>${badge}</strong><br/>` +
+              `<b>CAR:</b> ${pr.cod_imovel}<br/>` +
+              `<b>Local:</b> ${pr.municipio}/${pr.cod_estado} (${pr.bioma_predominante})<br/>` +
+              `<b>Área:</b> ${Number(pr.num_area).toFixed(1)} ha · <b>Score:</b> ${pr.quality_score}/100<br/>` +
+              `<b>Diagnóstico:</b> ${pr.resumo_impedimento}`
+            ).addTo(map);
+        });
+        map.on('mouseenter', 'imoveis-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', 'imoveis-fill', () => { map.getCanvas().style.cursor = ''; });
       }
+
       if (data.features.length > 0) {
         const bounds = new maplibregl.LngLatBounds();
-        data.features.slice(0, 200).forEach(ft => {
+        data.features.slice(0, 120).forEach(ft => {
           const ring = ft.geometry.type === 'Polygon' ? ft.geometry.coordinates[0] : ft.geometry.coordinates[0][0];
           ring.forEach(pt => bounds.extend(pt));
         });
-        map.fitBounds(bounds, { padding: 30, maxZoom: 12 });
+        map.fitBounds(bounds, { padding: 35, maxZoom: 11 });
       }
     }
 
@@ -167,13 +268,13 @@
       const d = await (await fetch('/v1/gargalos')).json();
       document.getElementById('gargalosBody').innerHTML = d.por_uf.map(u => `
         <tr>
-          <td><b>${u.cod_estado}</b></td>
-          <td>${u.regiao} / ${u.bioma_predominante}</td>
+          <td><b>${u.cod_estado}</b> · ${u.bioma_predominante}</td>
           <td>${u.total_imoveis}</td>
-          <td>${u.pequenos_4mf}</td>
+          <td>${u.com_embargo_ibama > 0 ? `<span class="badge-r">${u.com_embargo_ibama}</span>` : '0'}</td>
+          <td>${u.com_prodes_inpe > 0 ? `<span class="badge-r">${u.com_prodes_inpe}</span>` : '0'}</td>
+          <td>${u.com_ti_funai > 0 ? `<span class="badge-r">${u.com_ti_funai}</span>` : '0'}</td>
           <td>${u.sobreposicao_critica_5pct} (${(100*u.sobreposicao_critica_5pct/u.total_imoveis).toFixed(1)}%)</td>
-          <td>${u.aguardando_notificacao}</td>
-          <td>${u.score_medio_qualidade}/100</td>
+          <td><span class="badge-g">${u.score_medio_qualidade}/100</span></td>
         </tr>
       `).join('');
     }

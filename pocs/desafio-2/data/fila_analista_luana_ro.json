@@ -1,0 +1,458 @@
+{
+  "imoveis_aprovados_auditados": 29,
+  "imoveis_com_base_defasada": 6,
+  "imoveis_poupados_revisao_manual": 23,
+  "pct_imoveis_poupados_fila_luana": 79.3,
+  "poligonos_veg_base_antiga": 41,
+  "poligonos_prodes_inpe": 12,
+  "alertas_refcar_s2": 11,
+  "fila_priorizada": [
+    {
+      "cod_imovel": "RO-1100023-A59E5E8F443848B0BC0589FF0B411C9C",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 1242.91,
+      "veg_base_antiga_ha": 16.22,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 48.62,
+      "anos_prodes": [
+        2013,
+        2016
+      ],
+      "prioridade": "ALTA_BASE_DEFASADA",
+      "acao_recomendada": "Atualizar base de referencia com CBERS-4A 2m (INPE) e reprocessar SICAR",
+      "center": [
+        -63.11452,
+        -9.95656
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-EC6E04DB30B94F6FA5753BFB830CFD2B",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 430.59,
+      "veg_base_antiga_ha": 20.32,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 14.84,
+      "anos_prodes": [
+        2014,
+        2017
+      ],
+      "prioridade": "ALTA_BASE_DEFASADA",
+      "acao_recomendada": "Atualizar base de referencia com CBERS-4A 2m (INPE) e reprocessar SICAR",
+      "center": [
+        -63.14162,
+        -9.95681
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-7DE80BB9B3FE4D1991EF6F14E68992D8",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 96.09,
+      "veg_base_antiga_ha": 16.3,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 11.67,
+      "anos_prodes": [
+        2023
+      ],
+      "prioridade": "ALTA_BASE_DEFASADA",
+      "acao_recomendada": "Atualizar base de referencia com CBERS-4A 2m (INPE) e reprocessar SICAR",
+      "center": [
+        -63.12039,
+        -9.87715
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-FCFBE932E76941E6AD332BC2537E6052",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 16.15,
+      "veg_base_antiga_ha": 2.75,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 6.89,
+      "anos_prodes": [
+        2015
+      ],
+      "prioridade": "ALTA_BASE_DEFASADA",
+      "acao_recomendada": "Atualizar base de referencia com CBERS-4A 2m (INPE) e reprocessar SICAR",
+      "center": [
+        -63.13403,
+        -9.90968
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-E511E236A371441A8650AB34C5798F2F",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 18.74,
+      "veg_base_antiga_ha": 1.88,
+      "mudanca_refcar_s2_ha": 0.95,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ALTA_BASE_DEFASADA",
+      "acao_recomendada": "Atualizar base de referencia com CBERS-4A 2m (INPE) e reprocessar SICAR",
+      "center": [
+        -63.13703,
+        -9.97136
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-8D0A12F596854105A31E77AFA861D33D",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 257.93,
+      "veg_base_antiga_ha": 12.33,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.26,
+      "anos_prodes": [
+        2013
+      ],
+      "prioridade": "ALTA_BASE_DEFASADA",
+      "acao_recomendada": "Atualizar base de referencia com CBERS-4A 2m (INPE) e reprocessar SICAR",
+      "center": [
+        -63.1155,
+        -9.94142
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-463DED3730294940A3C565F97B6FF311",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 98.77,
+      "veg_base_antiga_ha": 2.48,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.11682,
+        -9.87724
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-5E7B940F0F3F4E93AC7B499569807AEB",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 37.42,
+      "veg_base_antiga_ha": 9.79,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.14496,
+        -9.88602
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-3D236E2106304C55AC4B283B60B537A4",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 100.17,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.10387,
+        -9.93356
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-4B5781FC5EF041E18A236B2EB8160B91",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 48.91,
+      "veg_base_antiga_ha": 7.48,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.1492,
+        -9.97222
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-56ECC2EC746A48488C30208BB26ACDA1",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 677.16,
+      "veg_base_antiga_ha": 104.32,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.05455,
+        -9.97324
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-5D8866F9385A4EE1BA6E9BA04172AB26",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 64.6,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.1046,
+        -9.91796
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-7D6E1DB98605439DB6C7DC8B4B9A8262",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 43.58,
+      "veg_base_antiga_ha": 12.67,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.12339,
+        -9.91923
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-AF66401AC76A46EE98DA7633E462216C",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 3.3,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.07705,
+        -9.92433
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-C51128E3CECE4371A4F9E325E5FF80E2",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 51.35,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.08979,
+        -9.93986
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-3167B5B6A3C44165BF60B8A7A4E329CB",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 202.44,
+      "veg_base_antiga_ha": 98.12,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.0883,
+        -9.89867
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-0C74BBBA9EFD49599631FFA8A5B69FA5",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 1.21,
+      "veg_base_antiga_ha": 0.38,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.09683,
+        -9.90902
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-606888279DA64ACAA3FEA68AAB9CC339",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 3.61,
+      "veg_base_antiga_ha": 1.22,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.09498,
+        -9.9087
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-D84BDF17770442BD853AAFE0F2CDDB60",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 4.92,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.09782,
+        -9.90222
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-1E8B5B69C14D443494F31C19C70E418D",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 2.78,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.08203,
+        -9.90101
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-8EE19F0C266D4AB0A7652E766B8C1A6B",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 48.87,
+      "veg_base_antiga_ha": 9.18,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.09762,
+        -9.8939
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-0A0EBCB9902146378BD33364D6B9C2E3",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 4.8,
+      "veg_base_antiga_ha": 0.69,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.09741,
+        -9.90091
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-370854C5C868471D90547BF6E44A2044",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 15.54,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.13455,
+        -9.89442
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-53301F37798346F787A9310C10968BFF",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 31.16,
+      "veg_base_antiga_ha": 1.08,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.07745,
+        -9.90573
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-BD6F8BEF3A714EDFA30274E584169EDA",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 9.49,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.08053,
+        -9.89626
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-CA3606CAAE25453AB1E62995CF637AD6",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 98.29,
+      "veg_base_antiga_ha": 41.93,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.11055,
+        -9.89836
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-8AA8348184D94B21BC8F1AEFCB6B58E4",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 2.42,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.0965,
+        -9.90987
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-F9604B599AE34C35B1B484E7FE49FB33",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 14.27,
+      "veg_base_antiga_ha": 4.6,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.13121,
+        -9.8802
+      ]
+    },
+    {
+      "cod_imovel": "RO-1100023-F919FA3D0DF5447DB1D76EF1BBF4845E",
+      "municipio": "Ariquemes",
+      "area_imovel_ha": 23.6,
+      "veg_base_antiga_ha": 0,
+      "mudanca_refcar_s2_ha": 0,
+      "desmatamento_prodes_ha": 0.0,
+      "anos_prodes": [],
+      "prioridade": "ESTAVEL_POUPAR_ANALISE",
+      "acao_recomendada": "Base consistente — nenhuma revisao manual necessaria",
+      "center": [
+        -63.07816,
+        -9.90968
+      ]
+    }
+  ]
+}

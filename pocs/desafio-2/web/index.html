@@ -3,141 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RefCAR-EO — Atualização Change-First das Bases de Referência (InovaCAR D2)</title>
+  <title>RefCAR-EO — Auditor de Bases de Referência do SICAR (InovaCAR D2)</title>
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
-    :root { --bg: #0b1120; --card: #162033; --accent: #22c55e; --warn: #f97316; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { padding: 16px 24px; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    header span { color: var(--accent); font-size: 0.85rem; font-weight: 600; }
-    main { max-width: 1400px; margin: auto; padding: 16px 24px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
-    .kpi { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 14px; }
-    .kpi .v { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
-    .kpi .l { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
-    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 16px; }
-    button { cursor: pointer; width: 100%; text-align: left; background: #0f172a; color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
-    button.active { border-color: var(--accent); background: #052e16; }
-    #map { width: 100%; height: 500px; border-radius: 10px; border: 1px solid #334155; }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.84rem; }
-    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #334155; }
-    th { color: var(--muted); }
+    :root { --bg: #0b1120; --card: #151f32; --border: #28364f; --text: #f8fafc; --muted: #94a3b8; --green: #22c55e; --orange: #f97316; --red: #ef4444; --blue: #38bdf8; }
+    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+    header { padding: 16px 24px; background: linear-gradient(135deg, #064e3b, #0f172a); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header .sub { color: #a7f3d0; font-size: 0.84rem; }
+    .wrap { max-width: 1460px; margin: 0 auto; padding: 16px 24px 36px; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 850px) { .compare { grid-template-columns: 1fr; } }
+    .box-before { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.35); border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; }
+    .box-after { background: rgba(34,197,94,0.09); border: 1px solid rgba(34,197,94,0.4); border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 850px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi .v { font-size: 1.4rem; font-weight: 800; color: var(--green); }
+    .kpi .l { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 16px; }
+    @media (max-width: 950px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .layer-toggles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.82rem; }
+    .layer-toggles label { display: flex; align-items: center; gap: 6px; background: #0f172a; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    #map { width: 100%; height: 480px; border-radius: 10px; border: 1px solid var(--border); }
+    .queue-item { background: #0f172a; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font-size: 0.82rem; }
+    .queue-item:hover { border-color: var(--blue); }
+    .queue-item.ok { border-left-color: var(--green); opacity: 0.8; }
+    .btn { display: inline-block; margin-top: 10px; padding: 9px 13px; border-radius: 7px; border: 0; cursor: pointer; font-weight: 700; font-size: 0.83rem; background: var(--green); color: #052e16; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.83rem; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>RefCAR-EO — Atualização Contínua Change-First de Bases Cartográficas (Desafio 2)</h1>
-      <span>100% Gratuito (Sentinel-2 L2A + INPE BDC CBERS-4A 2m) · Zero Vendor Lock-In · Auditoria PEC-PCD</span>
+      <h1>RefCAR-EO — Atualização Automática de Bases de Referência para a Analista Estadual (Luana)</h1>
+      <div class="sub">Desafio 2 InovaCAR · Base Oficial Antiga vs Satélite Gratuito (Sentinel-2 + <strong>INPE CBERS-4A 2m</strong>) + <strong>PRODES/INPE</strong> · Auditoria PEC-PCD</div>
     </div>
+    <a href="/v1/benchmark" style="color:#a7f3d0;text-decoration:none;font-weight:700;font-size:0.86rem;">JSON Benchmark 3 Biomas →</a>
   </header>
 
-  <main>
+  <div class="wrap">
+    <section class="compare">
+      <div class="box-before">
+        <strong style="color:#fca5a5;">❌ COMO É HOJE (A dor da Analista Luana):</strong><br/>
+        Bases cartográficas estaduais levam <strong>+2 anos e milhões de reais</strong> para atualizar. Mapas velhos geram falsos positivos na Análise Dinamizada e obrigam a analista a revisar <strong>100% dos imóveis manualmente</strong> (até o <em>CARClick</em> do haCARthon exigia abrir 1 imóvel por vez no QGIS).
+      </div>
+      <div class="box-after">
+        <strong style="color:#86efac;">✅ COM O REFCAR-EO (Diferencial Único):</strong><br/>
+        Cruza em lote <strong>Imóveis CAR × Base Antiga × Sentinel-2 (2024→2025) × PRODES/INPE</strong> com <strong>R$ 0,00 de licença</strong>, poupa <strong>79,3% dos imóveis da fila manual</strong> (e <strong>96,56% da área em 3 biomas</strong>) e aponta só onde a base ficou velha, pronta para refino <strong>PEC-PCD Classe A (CBERS-4A 2m INPE)</strong>.
+      </div>
+    </section>
+
     <div class="kpis">
-      <div class="kpi"><div class="v" id="kArea">—</div><div class="l">Área real validada (3 biomas)</div></div>
-      <div class="kpi"><div class="v" id="kPoupado">—</div><div class="l">Média poupada de remapeamento</div></div>
-      <div class="kpi"><div class="v">R$ 0,00</div><div class="l">Custo de licença / imagens</div></div>
-      <div class="kpi"><div class="v">97,17%</div><div class="l">Acurácia vs SEDAM-RO (holdout)</div></div>
+      <div class="kpi"><div class="v">79,3%</div><div class="l">Imóveis poupados da fila manual da Luana (23/29 estáveis)</div></div>
+      <div class="kpi"><div class="v">96,56%</div><div class="l">Área poupada de remapeamento (3 biomas · 27.183 ha)</div></div>
+      <div class="kpi"><div class="v">97,17%</div><div class="l">Acurácia vs SEDAM-RO (holdout espacial · Kappa 0,641)</div></div>
+      <div class="kpi"><div class="v">R$ 0,00</div><div class="l">Licença · 5 cenas CBERS-4A 2m (INPE 2026) por bioma</div></div>
     </div>
 
     <div class="grid">
       <section class="card">
-        <h2 style="margin-top:0;font-size:1rem;">Selecione o Bioma Validado</h2>
-        <div id="biomaBtns"></div>
-        <hr style="border:0;border-top:1px solid #334155;margin:14px 0;" />
-        <h3 style="margin:0 0 6px;font-size:0.95rem;">Conformidade PEC-PCD & Soberania</h3>
-        <ul style="font-size:0.82rem;color:var(--muted);padding-left:18px;margin:0;">
-          <li><strong>Sentinel-2 L2A (10m):</strong> detecção semanal/sazonal gratuita (PEC-PCD Classe A 1:50k / B 1:25k).</li>
-          <li><strong>INPE CBERS-4A WPM (2m):</strong> refino gratuito soberano nos polígonos alterados (PEC-PCD Classe A 1:10k e 1:25k — escala da Análise Dinamizada).</li>
-          <li><strong>Saída OGC/SICAR:</strong> GeoJSON/GeoPackage sem sobrepor a malha consolidada.</li>
-        </ul>
+        <h2 style="margin:0 0 6px;font-size:1rem;">Fila Priorizada — Analista Luana (SEDAM-RO · Amazônia)</h2>
+        <p style="margin:0 0 10px;font-size:0.8rem;color:var(--muted);">Clique em qualquer imóvel com <strong>Base Defasada</strong> para dar zoom direto no conflito sobre o satélite:</p>
+        <div id="filaLuana" style="max-height:420px;overflow-y:auto;"></div>
+        <a class="btn" href="/data/alertas_change_first_ro.geojson" download>⬇ Exportar Camada OGC Atualizada para SICAR/QGIS</a>
       </section>
 
       <section>
+        <div class="layer-toggles">
+          <label><input type="checkbox" checked onchange="toggleLayer('imoveis', this.checked)" /><span class="dot" style="background:#38bdf8;"></span> Imóveis Aprovados CAR (29)</label>
+          <label><input type="checkbox" checked onchange="toggleLayer('veg', this.checked)" /><span class="dot" style="background:#22c55e;"></span> Base Oficial Antiga (Veg. Nativa)</label>
+          <label><input type="checkbox" checked onchange="toggleLayer('prodes', this.checked)" /><span class="dot" style="background:#ef4444;"></span> Desmatamento Oficial PRODES/INPE</label>
+          <label><input type="checkbox" checked onchange="toggleLayer('s2', this.checked)" /><span class="dot" style="background:#f97316;"></span> Supressão Nova RefCAR-EO (2024→2025)</label>
+        </div>
+
         <div id="map"></div>
+
         <div class="card" style="margin-top:14px;">
-          <h2 style="margin:0;font-size:1rem;">Benchmark Real nos 3 Biomas (Seca 2024 → Seca 2025)</h2>
+          <h2 style="margin:0 0 4px;font-size:1rem;">Escala Comprovada em 3 Biomas Brasileiros (R$ 0,00 de Licença · 100% Livre de Nuvens)</h2>
           <table>
             <thead>
-              <tr><th>Bioma / UF</th><th>Área (ha)</th><th>Tempo</th><th>Cobertura Limpa</th><th>Poupado (Change-First)</th><th>Alertas OGC ≥0,5ha</th><th>CBERS-4A 2m (INPE)</th></tr>
+              <tr><th>Bioma / UF</th><th>Área Real</th><th>Tempo</th><th>Território Poupado</th><th>INPE CBERS-4A 2m (2026)</th><th>Enquadramento PEC-PCD</th></tr>
             </thead>
             <tbody id="tbBiomas"></tbody>
           </table>
         </div>
       </section>
     </div>
-  </main>
+  </div>
 
   <script>
-    const ALERT_FILES = {
-      amazonia_ro: "../data/alertas_change_first_ro.geojson",
-      cerrado_mt: "../data/alertas_cerrado_mt.geojson",
-      mata_atlantica_pr: "../data/alertas_mata_atlantica_pr.geojson"
-    };
-    const CENTERS = {
-      amazonia_ro: [-63.10, -9.93],
-      cerrado_mt: [-55.61, -13.06],
-      mata_atlantica_pr: [-50.64, -23.18]
-    };
-
     const map = new maplibregl.Map({
       container: 'map',
       style: {
         version: 8,
-        sources: {
-          sat: {
-            type: 'raster',
-            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-            tileSize: 256,
-            attribution: 'Esri World Imagery'
-          }
-        },
+        sources: { sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, attribution: 'Esri World Imagery' } },
         layers: [{ id: 'sat', type: 'raster', source: 'sat' }]
       },
       center: [-63.10, -9.93],
-      zoom: 11
+      zoom: 12
     });
 
-    async function selecionarBioma(id) {
-      document.querySelectorAll('#biomaBtns button').forEach(b => b.classList.toggle('active', b.dataset.id === id));
-      map.flyTo({ center: CENTERS[id], zoom: 11.5 });
-      const data = await (await fetch(ALERT_FILES[id])).json();
-      if (map.getSource('alertas')) map.getSource('alertas').setData(data);
-      else {
-        map.addSource('alertas', { type: 'geojson', data });
-        map.addLayer({ id: 'al-fill', type: 'fill', source: 'alertas', paint: { 'fill-color': '#f97316', 'fill-opacity': 0.5 } });
-        map.addLayer({ id: 'al-line', type: 'line', source: 'alertas', paint: { 'line-color': '#ea580c', 'line-width': 2 } });
-      }
+    const LAYER_GROUPS = {
+      imoveis: ['imoveis-line'],
+      veg: ['veg-fill'],
+      prodes: ['prodes-fill', 'prodes-line'],
+      s2: ['s2-fill', 's2-line'],
+    };
+
+    function toggleLayer(group, visible) {
+      (LAYER_GROUPS[group] || []).forEach(id => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
+      });
+    }
+
+    function zoomImovel(lng, lat) {
+      map.flyTo({ center: [lng, lat], zoom: 14.5 });
     }
 
     async function init() {
-      const bench = await (await fetch('../data/benchmark_multi_bioma.json')).json();
-      document.getElementById('kArea').textContent = `${bench.area_total_validada_ha.toLocaleString('pt-BR')} ha`;
-      document.getElementById('kPoupado').textContent = `${bench.media_territorio_poupado_pct}%`;
-      document.getElementById('biomaBtns').innerHTML = bench.resultados_por_bioma.map((r, i) => `
-        <button data-id="${r.id}" class="${i===0?'active':''}" onclick="selecionarBioma('${r.id}')">
-          <strong>${r.bioma} (${r.uf})</strong><br/>
-          <span style="font-size:0.8rem;color:#94a3b8;">${r.area_analisada_ha} ha · ${r.pct_poupado_remapeamento}% poupado · ${r.alertas_ogc_ge_0_5ha} alertas OGC</span>
-        </button>
-      `).join('');
+      const [imoveis, veg, prodes, s2, fila, bench] = await Promise.all([
+        fetch('/data/imoveis_aprovados_ro.geojson').then(r => r.json()),
+        fetch('/data/veg_nativa_base_velha_ro.geojson').then(r => r.json()),
+        fetch('/data/prodes_oficial_ro.geojson').then(r => r.json()),
+        fetch('/data/alertas_change_first_ro.geojson').then(r => r.json()),
+        fetch('/data/fila_analista_luana_ro.json').then(r => r.json()),
+        fetch('/data/benchmark_multi_bioma.json').then(r => r.json()),
+      ]);
+
+      map.addSource('veg', { type: 'geojson', data: veg });
+      map.addLayer({ id: 'veg-fill', type: 'fill', source: 'veg', paint: { 'fill-color': '#22c55e', 'fill-opacity': 0.28 } });
+
+      map.addSource('prodes', { type: 'geojson', data: prodes });
+      map.addLayer({ id: 'prodes-fill', type: 'fill', source: 'prodes', paint: { 'fill-color': '#ef4444', 'fill-opacity': 0.50 } });
+      map.addLayer({ id: 'prodes-line', type: 'line', source: 'prodes', paint: { 'line-color': '#fca5a5', 'line-width': 2 } });
+
+      map.addSource('s2', { type: 'geojson', data: s2 });
+      map.addLayer({ id: 's2-fill', type: 'fill', source: 's2', paint: { 'fill-color': '#f97316', 'fill-opacity': 0.65 } });
+      map.addLayer({ id: 's2-line', type: 'line', source: 's2', paint: { 'line-color': '#ffedd5', 'line-width': 2 } });
+
+      map.addSource('imoveis', { type: 'geojson', data: imoveis });
+      map.addLayer({ id: 'imoveis-line', type: 'line', source: 'imoveis', paint: { 'line-color': '#38bdf8', 'line-width': 2.5 } });
+
+      // Render fila priorizada da Luana
+      document.getElementById('filaLuana').innerHTML = fila.fila_priorizada.slice(0, 12).map(it => {
+        const isDef = it.prioridade === 'ALTA_BASE_DEFASADA';
+        const tag = isDef ? '<span style="color:#fca5a5;font-weight:700;">🔴 BASE DEFASADA (ATUALIZAR)</span>' : '<span style="color:#86efac;font-weight:700;">🟢 ESTÁVEL (POUPAR REVISÃO)</span>';
+        return `
+          <div class="queue-item ${isDef ? '' : 'ok'}" onclick="zoomImovel(${it.center[0]}, ${it.center[1]})">
+            ${tag}<br/>
+            <code>${it.cod_imovel.slice(0, 26)}…</code> (${it.area_imovel_ha} ha)<br/>
+            Base antiga: <b>${it.veg_base_antiga_ha} ha</b> · PRODES: <b>${it.desmatamento_prodes_ha} ha</b> · Novo S2 (2025): <b style="color:#fdba74;">${it.mudanca_refcar_s2_ha} ha</b>
+          </div>
+        `;
+      }).join('');
+
+      // Render tabela 3 biomas
       document.getElementById('tbBiomas').innerHTML = bench.resultados_por_bioma.map(r => `
         <tr>
           <td><b>${r.bioma} (${r.uf})</b></td>
-          <td>${r.area_analisada_ha}</td>
-          <td>${r.tempo_s}s</td>
-          <td>${r.cobertura_limpa_t2_pct}%</td>
-          <td style="color:#22c55e;font-weight:700;">${r.pct_poupado_remapeamento}%</td>
-          <td>${r.alertas_ogc_ge_0_5ha}</td>
-          <td>${r.inpe_cbers4a_2m_cenas} cenas (2m)</td>
+          <td>${r.area_analisada_ha.toLocaleString('pt-BR')} ha</td>
+          <td>${r.tempo_s} s</td>
+          <td style="color:#4ade80;font-weight:800;">${r.pct_poupado_remapeamento}% poupado</td>
+          <td>${r.inpe_cbers4a_2m_cenas} cenas gratuitas</td>
+          <td>Classe A 1:10k/1:25k (CBERS 2m)</td>
         </tr>
       `).join('');
-      selecionarBioma('amazonia_ro');
     }
 
     map.on('load', init);
