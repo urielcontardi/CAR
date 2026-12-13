@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+.next/
+dist/
+build/
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Large raw geodata & media artifacts (keep reproducible download scripts instead)
+*.tif
+*.tiff
+*.shp
+*.dbf
+*.shx
+*.gpkg
+*.parquet
+*.zip
+*.mp4
+*.mp3
+data/raw/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
