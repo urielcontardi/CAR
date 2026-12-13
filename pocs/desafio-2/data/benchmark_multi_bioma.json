@@ -1,0 +1,77 @@
+{
+  "executado_em_utc": "2026-12-13T22:42:30.390709+00:00",
+  "biomas_validados": 3,
+  "area_total_validada_ha": 27183.6,
+  "media_territorio_poupado_pct": 96.56,
+  "custo_total_licenciamento_reais": 0.0,
+  "resultados_por_bioma": [
+    {
+      "id": "amazonia_ro",
+      "uf": "RO",
+      "bioma": "Amazonia Legal",
+      "local": "Arco de Fronteira (RO)",
+      "area_analisada_ha": 12132.3,
+      "tempo_s": 75.5,
+      "custo_licenca_reais": 0.0,
+      "cobertura_limpa_t1_pct": 100.0,
+      "cobertura_limpa_t2_pct": 100.0,
+      "pct_mudanca_real": 3.95,
+      "pct_poupado_remapeamento": 96.05,
+      "area_supressao_ha": 38.1,
+      "area_regeneracao_ha": 441.55,
+      "alertas_ogc_ge_0_5ha": 11,
+      "inpe_cbers4a_2m_cenas": 5,
+      "inpe_cbers4a_2m_datas": [
+        "2026-10-13",
+        "2026-10-13",
+        "2026-08-12"
+      ],
+      "acuracia_ground_truth_pct": 97.17,
+      "kappa_ground_truth": 0.641
+    },
+    {
+      "id": "cerrado_mt",
+      "uf": "MT",
+      "bioma": "Cerrado",
+      "local": "Fronteira Cerrado (MT)",
+      "area_analisada_ha": 7760.8,
+      "tempo_s": 117.41,
+      "custo_licenca_reais": 0.0,
+      "cobertura_limpa_t1_pct": 100.0,
+      "cobertura_limpa_t2_pct": 100.0,
+      "pct_mudanca_real": 2.23,
+      "pct_poupado_remapeamento": 97.77,
+      "area_supressao_ha": 0.57,
+      "area_regeneracao_ha": 172.23,
+      "alertas_ogc_ge_0_5ha": 0,
+      "inpe_cbers4a_2m_cenas": 5,
+      "inpe_cbers4a_2m_datas": [
+        "2026-08-31",
+        "2026-06-30",
+        "2026-05-30"
+      ]
+    },
+    {
+      "id": "mata_atlantica_pr",
+      "uf": "PR",
+      "bioma": "Mata Atlantica",
+      "local": "Norte Pioneiro (PR)",
+      "area_analisada_ha": 7290.5,
+      "tempo_s": 69.25,
+      "custo_licenca_reais": 0.0,
+      "cobertura_limpa_t1_pct": 100.0,
+      "cobertura_limpa_t2_pct": 100.0,
+      "pct_mudanca_real": 4.14,
+      "pct_poupado_remapeamento": 95.86,
+      "area_supressao_ha": 255.96,
+      "area_regeneracao_ha": 45.79,
+      "alertas_ogc_ge_0_5ha": 75,
+      "inpe_cbers4a_2m_cenas": 5,
+      "inpe_cbers4a_2m_datas": [
+        "2026-10-20",
+        "2026-08-19",
+        "2026-07-14"
+      ]
+    }
+  ]
+}
