@@ -58,10 +58,10 @@ HUB_HTML = """<!DOCTYPE html>
         <div>
           <span class="tag" style="color:#fcd34d;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.12);">Desafio 1 · Pequeno Produtor</span>
           <h2>MIR-Concilia</h2>
-          <div class="url">https://car-d1.contardi.dev</div>
+          <div class="url">https://car1.contardi.dev</div>
           <p>Web Component Gov.br 100% offline-first (Service Worker na raiz), motor determinístico Art. 67/61-A, polígonos reais PR/AC, +59,1 pts Flesch pt-BR e 100% WCAG 2.2 AA.</p>
         </div>
-        <a class="btn amber" href="https://car-d1.contardi.dev" target="_blank" rel="noopener">Abrir Desafio 1 →</a>
+        <a class="btn amber" href="https://car1.contardi.dev" target="_blank" rel="noopener">Abrir Desafio 1 →</a>
       </article>
 
       <article class="card d2">
