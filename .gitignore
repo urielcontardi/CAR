@@ -29,6 +29,8 @@ credentials.json
 *.mp4
 *.mp3
 data/raw/
+**/data/raw/
+**/data/processed/
 
 # OS / Editor
 .DS_Store

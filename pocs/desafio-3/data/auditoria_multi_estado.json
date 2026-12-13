@@ -1,0 +1,86 @@
+{
+  "coletado_em_utc": "2026-12-13T22:21:10.100417+00:00",
+  "total_imoveis_nacional": 8463,
+  "total_ufs": 5,
+  "regioes_cobertas": [
+    "Centro-Oeste",
+    "Norte",
+    "Sudeste",
+    "Sul"
+  ],
+  "biomas_cobertos": [
+    "Amazonia",
+    "Cerrado / Amazonia",
+    "Mata Atlantica"
+  ],
+  "mb_geojson_harmonizado": 9.44,
+  "por_uf": {
+    "PR": {
+      "regiao": "Sul",
+      "bioma": "Mata Atlantica",
+      "protocolo": "ArcGIS REST",
+      "imoveis": 4463,
+      "pct_pequenos_4mf": 89.1,
+      "pct_sobreposicao_ge_0_05ha": 86.9,
+      "pct_sobreposicao_critica_5pct": 54.4,
+      "pct_sobreposicao_severa_20pct": 25.7,
+      "geometrias_invalidas": 0,
+      "area_media_ha": 44.2
+    },
+    "ES": {
+      "regiao": "Sudeste",
+      "bioma": "Mata Atlantica",
+      "protocolo": "OGC WFS 1.0",
+      "imoveis": 1000,
+      "pct_pequenos_4mf": 96.5,
+      "pct_sobreposicao_ge_0_05ha": 34.4,
+      "pct_sobreposicao_critica_5pct": 20.2,
+      "pct_sobreposicao_severa_20pct": 14.9,
+      "geometrias_invalidas": 0,
+      "area_media_ha": 20.0
+    },
+    "AC": {
+      "regiao": "Norte",
+      "bioma": "Amazonia",
+      "protocolo": "OGC WFS 1.0",
+      "imoveis": 1000,
+      "pct_pequenos_4mf": 97.7,
+      "pct_sobreposicao_ge_0_05ha": 87.8,
+      "pct_sobreposicao_critica_5pct": 81.8,
+      "pct_sobreposicao_severa_20pct": 76.1,
+      "geometrias_invalidas": 2,
+      "area_media_ha": 282.7
+    },
+    "MT": {
+      "regiao": "Centro-Oeste",
+      "bioma": "Cerrado / Amazonia",
+      "protocolo": "OGC WFS 1.0",
+      "imoveis": 1000,
+      "pct_pequenos_4mf": 0.0,
+      "pct_sobreposicao_ge_0_05ha": 3.8,
+      "pct_sobreposicao_critica_5pct": 1.3,
+      "pct_sobreposicao_severa_20pct": 1.1,
+      "geometrias_invalidas": 0,
+      "area_media_ha": 342.7
+    },
+    "RO": {
+      "regiao": "Norte",
+      "bioma": "Amazonia",
+      "protocolo": "OGC WFS 1.0",
+      "imoveis": 1000,
+      "pct_pequenos_4mf": 91.5,
+      "pct_sobreposicao_ge_0_05ha": 33.7,
+      "pct_sobreposicao_critica_5pct": 17.8,
+      "pct_sobreposicao_severa_20pct": 13.9,
+      "geometrias_invalidas": 0,
+      "area_media_ha": 179.0
+    }
+  },
+  "prova_real_delta_ro": {
+    "uf": "RO",
+    "bioma": "Amazonia Legal",
+    "imoveis_pareados_declarado_vs_aprovado": 87,
+    "imoveis_com_alteracao_geometrica_real": 0,
+    "top_5_alteracoes_reais": []
+  }
+}

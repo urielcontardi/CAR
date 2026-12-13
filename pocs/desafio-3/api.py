@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """
-OpenCAR Engine — API Aberta de Alta Performance para o CAR (Desafio 3 - InovaCAR).
-
-Padroes implementados:
-- OGC API - Features (Parte 1: Core) -> interoperavel com QGIS, ArcGIS, Python e bancos (CMN/MCR)
-- Cloud-Native Geospatial (GeoParquet + DuckDB com predicate pushdown)
-- LGPD-by-design: zero dados pessoais (sem CPF/CNPJ/nome do proprietario)
-- Filtros granulares pre-download + Classificacao/Clusterizacao + Dashboard de Gargalos (MGI/SFB)
+OpenCAR Engine — API Aberta Nacional Multi-Estado e Multi-Bioma (Desafio 3 - InovaCAR).
+Harmoniza 5 UFs / 4 Regioes / 3 Biomas (PR, ES, AC, MT, RO — 8.463 imoveis reais)
+sob OGC API - Features + GeoParquet + DuckDB, com conformidade LGPD e e-PING.
 """
 import io
 import json
@@ -25,21 +21,20 @@ from shapely.geometry import mapping
 
 BASE_DIR = Path(__file__).resolve().parent
 PROC_DIR = BASE_DIR / "data" / "processed"
-PARQUET_GEO = PROC_DIR / "car_pr_5munis.parquet"
-PARQUET_ATTR = PROC_DIR / "car_pr_5munis_atributos.parquet"
-PARQUET_GARGALOS = PROC_DIR / "gargalos_municipios.parquet"
-AUDITORIA_JSON = BASE_DIR / "data" / "auditoria_evidencias.json"
+PARQUET_GEO = PROC_DIR / "car_brasil_5ufs.parquet"
+PARQUET_ATTR = PROC_DIR / "car_brasil_5ufs_atributos.parquet"
+PARQUET_GARGALOS_UF = PROC_DIR / "gargalos_por_uf.parquet"
+AUDITORIA_MULTI = BASE_DIR / "data" / "auditoria_multi_estado.json"
 BENCHMARK_JSON = BASE_DIR / "data" / "benchmark_resultados.json"
 WEB_INDEX = BASE_DIR / "web" / "index.html"
 
 app = FastAPI(
-    title="OpenCAR Engine — API Interoperavel do CAR (InovaCAR Desafio 3)",
+    title="OpenCAR Engine — API Interoperavel Nacional do CAR (5 UFs / 3 Biomas)",
     description=(
-        "Acesso granular, interoperavel (OGC API - Features) e de alta performance "
-        "ao acervo publico do CAR via GeoParquet + DuckDB, eliminando downloads completos "
-        "e sobrecarga no SICAR. 100% codigo aberto e conforme LGPD."
+        "Harmoniza dados publicos do CAR de multiplas UFs e protocolos (ArcGIS REST, WFS) "
+        "em uma unica OGC API - Features sobre GeoParquet + DuckDB. Zero dados pessoais (LGPD)."
     ),
-    version="0.1.0",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -52,24 +47,29 @@ app.add_middleware(
 
 def _ensure_data():
     if not PARQUET_GEO.exists():
-        raise HTTPException(
-            status_code=503,
-            detail="Base processada nao encontrada. Execute coleta_e_auditoria.py e etl.py.",
-        )
+        raise HTTPException(status_code=503, detail="Base processada nao encontrada. Execute coleta_multi_estado.py e etl.py.")
 
 
 def _build_where(
+    uf: Optional[str],
+    bioma: Optional[str],
     municipio: Optional[str],
     ind_status: Optional[str],
     condicao_contem: Optional[str],
     max_mod_fiscal: Optional[float],
     cluster: Optional[str],
-    apenas_sobreposicao: Optional[bool],
+    apenas_sobreposicao_critica: Optional[bool],
     min_score: Optional[int],
     bbox: Optional[str],
 ) -> tuple[str, list]:
     clauses = []
     params = []
+    if uf:
+        clauses.append("UPPER(cod_estado) = UPPER(?)")
+        params.append(uf)
+    if bioma:
+        clauses.append("LOWER(bioma_predominante) LIKE LOWER(?)")
+        params.append(f"%{bioma}%")
     if municipio:
         clauses.append("LOWER(municipio) = LOWER(?)")
         params.append(municipio)
@@ -80,15 +80,15 @@ def _build_where(
         clauses.append("LOWER(des_condic) LIKE LOWER(?)")
         params.append(f"%{condicao_contem}%")
     if max_mod_fiscal is not None:
-        clauses.append("mod_fiscal <= ?")
+        clauses.append("mod_fiscal IS NOT NULL AND mod_fiscal <= ?")
         params.append(max_mod_fiscal)
     if cluster:
         clauses.append("UPPER(cluster) = UPPER(?)")
         params.append(cluster)
-    if apenas_sobreposicao is True:
-        clauses.append("tem_sobreposicao = TRUE")
-    elif apenas_sobreposicao is False:
-        clauses.append("tem_sobreposicao = FALSE")
+    if apenas_sobreposicao_critica is True:
+        clauses.append("sobreposicao_critica_5pct = TRUE")
+    elif apenas_sobreposicao_critica is False:
+        clauses.append("sobreposicao_critica_5pct = FALSE")
     if min_score is not None:
         clauses.append("quality_score >= ?")
         params.append(min_score)
@@ -100,30 +100,24 @@ def _build_where(
         clauses.append("bbox_maxx >= ? AND bbox_minx <= ? AND bbox_maxy >= ? AND bbox_miny <= ?")
         params.extend([minx, maxx, miny, maxy])
 
-    where_sql = ("WHERE " + " AND ".join(clauses)) if clauses else ""
-    return where_sql, params
+    return (("WHERE " + " AND ".join(clauses)) if clauses else ""), params
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def root_ui():
     if WEB_INDEX.exists():
         return HTMLResponse(WEB_INDEX.read_text(encoding="utf-8"))
-    return HTMLResponse("<h1>OpenCAR Engine</h1><p>Acesse <a href='/docs'>/docs</a> ou <a href='/ogc'>/ogc</a>.</p>")
-
-
-# -------------------- OGC API - Features Core --------------------
+    return HTMLResponse("<h1>OpenCAR Engine</h1><p>Acesse <a href='/docs'>/docs</a>.</p>")
 
 
 @app.get("/ogc", tags=["OGC API - Features"])
 def ogc_landing():
     return {
-        "title": "OpenCAR Engine — OGC API Features",
-        "description": "Acesso padronizado e de alta performance aos perimetros publicos do CAR (sem dados pessoais - LGPD).",
+        "title": "OpenCAR Engine — OGC API Features (Brasil Multi-Estado)",
         "links": [
             {"href": "/ogc", "rel": "self", "type": "application/json"},
             {"href": "/ogc/conformance", "rel": "conformance", "type": "application/json"},
             {"href": "/ogc/collections", "rel": "data", "type": "application/json"},
-            {"href": "/docs", "rel": "service-doc", "type": "text/html"},
         ],
     }
 
@@ -151,13 +145,10 @@ def ogc_collections():
         "collections": [
             {
                 "id": "imoveis",
-                "title": "Imoveis Rurais CAR (PR — Amostra Real 5 Municipios)",
-                "description": "Perimetros declaratorios publicos do CAR enriquecidos com score de qualidade, clusterizacao e flags de sobreposicao.",
+                "title": "Imoveis Rurais CAR — Brasil Multi-Estado (PR, ES, AC, MT, RO)",
                 "itemCount": stats[0],
                 "extent": {"spatial": {"bbox": [[stats[1], stats[2], stats[3], stats[4]]]}},
-                "links": [
-                    {"href": "/ogc/collections/imoveis/items", "rel": "items", "type": "application/geo+json"}
-                ],
+                "links": [{"href": "/ogc/collections/imoveis/items", "rel": "items", "type": "application/geo+json"}],
             }
         ]
     }
@@ -165,39 +156,41 @@ def ogc_collections():
 
 @app.get("/ogc/collections/imoveis/items", tags=["OGC API - Features"])
 def ogc_items(
-    municipio: Optional[str] = Query(None, description="Ex.: Cornelio Procopio, Bandeirantes, Urai"),
+    uf: Optional[str] = Query(None, description="PR, ES, AC, MT, RO"),
+    bioma: Optional[str] = Query(None, description="Amazonia, Cerrado, Mata Atlantica"),
+    municipio: Optional[str] = Query(None),
     ind_status: Optional[str] = Query(None, description="AT, PE, SU, CA"),
-    condicao_contem: Optional[str] = Query(None, description="Filtro textual em des_condic (ex.: notificacao, conformidade)"),
-    max_mod_fiscal: Optional[float] = Query(None, description="Ex.: 4 para agricultura familiar (<= 4 MF)"),
-    cluster: Optional[str] = Query(None, description="Ex.: PEQUENO_NOTIFICADO_PRIORITARIO, CONFLITO_DIVISA_SOBREPOSICAO"),
-    apenas_sobreposicao: Optional[bool] = Query(None, description="Filtrar apenas imoveis com sobreposicao detectada"),
-    min_score: Optional[int] = Query(None, ge=0, le=100, description="Score minimo de qualidade (0-100)"),
-    bbox: Optional[str] = Query(None, description="Recorte espacial: minx,miny,maxx,maxy (EPSG:4326)"),
-    include_geometry: bool = Query(True, description="Desativar para consultas analiticas ultra-leves"),
-    f: str = Query("geojson", pattern="^(geojson|csv|parquet)$", description="Formato de exportacao pre-filtrada"),
+    condicao_contem: Optional[str] = Query(None),
+    max_mod_fiscal: Optional[float] = Query(None),
+    cluster: Optional[str] = Query(None),
+    apenas_sobreposicao_critica: Optional[bool] = Query(None, description="Sobreposicao >= 5% da area do imovel"),
+    min_score: Optional[int] = Query(None, ge=0, le=100),
+    bbox: Optional[str] = Query(None),
+    include_geometry: bool = Query(True),
+    f: str = Query("geojson", pattern="^(geojson|csv|parquet)$"),
     limit: int = Query(100, ge=1, le=5000),
     offset: int = Query(0, ge=0),
 ):
     _ensure_data()
     t0 = time.perf_counter()
     where_sql, params = _build_where(
-        municipio, ind_status, condicao_contem, max_mod_fiscal, cluster, apenas_sobreposicao, min_score, bbox
+        uf, bioma, municipio, ind_status, condicao_contem, max_mod_fiscal,
+        cluster, apenas_sobreposicao_critica, min_score, bbox
     )
 
     source = PARQUET_GEO if (include_geometry or f == "parquet") else PARQUET_ATTR
     cols = (
-        "cod_imovel, municipio, cod_estado, ind_status, ind_tipo, des_condic, "
-        "mod_fiscal, num_area, eh_pequeno_4mf, topologia_invalida, "
-        "divergencia_area_gt_5pct, tem_sobreposicao, qtd_vizinhos_sobrepostos, "
-        "quality_score, cluster"
+        "cod_imovel, cod_estado, regiao, bioma_predominante, municipio, ind_status, ind_tipo, "
+        "des_condic, mod_fiscal, num_area, eh_pequeno_4mf, topologia_invalida, "
+        "tem_sobreposicao, sobreposicao_critica_5pct, qtd_vizinhos_sobrepostos, "
+        "quality_score, cluster, fonte_origem"
     )
     if include_geometry or f == "parquet":
         cols += ", geometry_wkb"
 
     con = duckdb.connect()
     total_matched = con.execute(f"SELECT COUNT(*) FROM read_parquet('{PARQUET_ATTR}') {where_sql}", params).fetchone()[0]
-    sql = f"SELECT {cols} FROM read_parquet('{source}') {where_sql} LIMIT ? OFFSET ?"
-    cur = con.execute(sql, params + [limit, offset])
+    cur = con.execute(f"SELECT {cols} FROM read_parquet('{source}') {where_sql} LIMIT ? OFFSET ?", params + [limit, offset])
     col_names = [d[0] for d in cur.description]
     rows = cur.fetchall()
     con.close()
@@ -222,8 +215,7 @@ def ogc_items(
         lines = [",".join(out_cols)]
         for r in rows:
             d = dict(zip(col_names, r))
-            vals = ['"' + str(d[c]).replace('"', '""') + '"' for c in out_cols]
-            lines.append(",".join(vals))
+            lines.append(",".join('"' + str(d[c]).replace('"', '""') + '"' for c in out_cols))
         return Response(
             content="\n".join(lines).encode("utf-8"),
             media_type="text/csv; charset=utf-8",
@@ -242,21 +234,17 @@ def ogc_items(
         features.append({"type": "Feature", "id": d["cod_imovel"], "properties": d, "geometry": geom_json})
 
     dt_ms = round((time.perf_counter() - t0) * 1000, 2)
-    payload = {
-        "type": "FeatureCollection",
-        "numberMatched": total_matched,
-        "numberReturned": len(features),
-        "queryTimeMs": dt_ms,
-        "features": features,
-    }
     return JSONResponse(
-        content=payload,
+        content={
+            "type": "FeatureCollection",
+            "numberMatched": total_matched,
+            "numberReturned": len(features),
+            "queryTimeMs": dt_ms,
+            "features": features,
+        },
         media_type="application/geo+json",
         headers={"X-Query-Time-Ms": str(dt_ms), "X-Total-Matched": str(total_matched)},
     )
-
-
-# -------------------- Analytics, Qualificacao & Gargalos MGI/SFB --------------------
 
 
 @app.get("/v1/gargalos", tags=["Dashboard Gerencial MGI/SFB"])
@@ -264,49 +252,18 @@ def get_gargalos():
     _ensure_data()
     t0 = time.perf_counter()
     con = duckdb.connect()
-    cur = con.execute(f"SELECT * FROM read_parquet('{PARQUET_GARGALOS}')")
+    cur = con.execute(f"SELECT * FROM read_parquet('{PARQUET_GARGALOS_UF}')")
     cols = [d[0] for d in cur.description]
-    items = [dict(zip(cols, r)) for r in cur.fetchall()]
+    ufs = [dict(zip(cols, r)) for r in cur.fetchall()]
     con.close()
-    return {
-        "queryTimeMs": round((time.perf_counter() - t0) * 1000, 2),
-        "municipios": items,
-    }
-
-
-@app.get("/v1/qualidade/clusters", tags=["Qualificacao e Clusterizacao"])
-def get_clusters(municipio: Optional[str] = None):
-    _ensure_data()
-    t0 = time.perf_counter()
-    con = duckdb.connect()
-    where = "WHERE LOWER(municipio) = LOWER(?)" if municipio else ""
-    params = [municipio] if municipio else []
-    cur = con.execute(
-        f"""
-        SELECT
-            cluster,
-            COUNT(*) AS quantidade,
-            ROUND(AVG(quality_score), 1) AS score_medio,
-            ROUND(SUM(num_area), 1) AS area_total_ha,
-            SUM(CASE WHEN eh_pequeno_4mf THEN 1 ELSE 0 END) AS pequenos_4mf
-        FROM read_parquet('{PARQUET_ATTR}')
-        {where}
-        GROUP BY cluster
-        ORDER BY quantidade DESC
-        """,
-        params,
-    )
-    cols = [d[0] for d in cur.description]
-    clusters = [dict(zip(cols, r)) for r in cur.fetchall()]
-    con.close()
-    return {"queryTimeMs": round((time.perf_counter() - t0) * 1000, 2), "clusters": clusters}
+    return {"queryTimeMs": round((time.perf_counter() - t0) * 1000, 2), "por_uf": ufs}
 
 
 @app.get("/v1/evidencias", tags=["Provas & Benchmark"])
 def get_evidencias():
     out = {}
-    if AUDITORIA_JSON.exists():
-        out["auditoria"] = json.loads(AUDITORIA_JSON.read_text(encoding="utf-8"))
+    if AUDITORIA_MULTI.exists():
+        out["auditoria_multi_estado"] = json.loads(AUDITORIA_MULTI.read_text(encoding="utf-8"))
     if BENCHMARK_JSON.exists():
         out["benchmark"] = json.loads(BENCHMARK_JSON.read_text(encoding="utf-8"))
     return out

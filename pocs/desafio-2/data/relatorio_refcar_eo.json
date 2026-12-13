@@ -1,0 +1,53 @@
+{
+  "executado_em_utc": "2026-12-13T22:29:46.005538+00:00",
+  "regiao_teste": {
+    "uf": "RO",
+    "bioma": "Amazonia Legal",
+    "bbox_wgs84": [
+      -63.15,
+      -9.98,
+      -63.05,
+      -9.88
+    ],
+    "area_analisada_ha": 12132.3
+  },
+  "soberania_e_custo": {
+    "custo_licenciamento_reais": 0.0,
+    "vendor_lock_in": false,
+    "inpe_bdc_cbers4a_2m": {
+      "disponivel": true,
+      "colecao": "CB4A-WPM-L4-DN-1 (2m pan-sharpened / 8m multi — INPE gratuito)",
+      "cenas_encontradas": 5,
+      "datas_amostra": [
+        "2026-10-13",
+        "2026-10-13",
+        "2026-08-12",
+        "2026-08-12",
+        "2026-05-11"
+      ],
+      "tempo_busca_s": 0.91
+    },
+    "tempo_total_pipeline_s": 75.5
+  },
+  "ganho_change_first": {
+    "pct_territorio_com_mudanca_real": 3.95,
+    "pct_territorio_poupado_de_remapeamento": 96.05,
+    "area_supressao_detectada_ha": 38.1,
+    "area_regeneracao_detectada_ha": 441.55,
+    "poligonos_alerta_ge_0_5ha": 11
+  },
+  "auditoria_acuracia_e_pec_pcd": {
+    "referencia_oficial": "SEDAM-RO (imoveis aprovados vs vegetacao nativa aprovada)",
+    "metodo_validacao": "Holdout espacial estrito (metade norte treina -> metade sul valida, zero vazamento)",
+    "imoveis_aprovados_avaliados": 29,
+    "pixels_validacao_independente": 158661,
+    "acuracia_global_pct": 97.17,
+    "precisao_pct": 72.1,
+    "recall_pct": 60.18,
+    "f1_score_pct": 65.6,
+    "iou_pct": 48.81,
+    "kappa": 0.641,
+    "pec_pcd_sentinel2_10m": "EMQ <= 10m -> PEC-PCD Classe A 1:50.000 / Classe B 1:25.000",
+    "pec_pcd_cbers4a_wpm_2m": "EMQ <= 2m -> PEC-PCD Classe A 1:10.000 e 1:25.000 (escala da Analise Dinamizada SICAR)"
+  }
+}

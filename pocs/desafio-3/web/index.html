@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenCAR Engine — Acesso Granular e Gargalos do CAR (InovaCAR D3)</title>
+  <title>OpenCAR Engine — Acesso Granular Nacional ao CAR (5 UFs / 3 Biomas)</title>
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --warn: #f59e0b; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     header { padding: 16px 24px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    header h1 { margin: 0; font-size: 1.25rem; }
-    header span { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
-    main { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px 24px; max-width: 1500px; margin: auto; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header span { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+    main { display: grid; grid-template-columns: 350px 1fr; gap: 16px; padding: 16px 24px; max-width: 1500px; margin: auto; }
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
     .panel { background: var(--card); border-radius: 10px; padding: 16px; border: 1px solid #334155; }
     label { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
@@ -22,61 +22,53 @@
     button { cursor: pointer; border: 0; border-radius: 6px; padding: 9px 12px; font-weight: 600; background: var(--accent); color: #052e16; }
     button.sec { background: #334155; color: var(--text); }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
     .kpi { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 12px; }
-    .kpi .v { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+    .kpi .v { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
     .kpi .l { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    #map { width: 100%; height: 460px; border-radius: 10px; border: 1px solid #334155; }
+    #map { width: 100%; height: 440px; border-radius: 10px; border: 1px solid #334155; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
     th, td { padding: 8px; text-align: left; border-bottom: 1px solid #334155; }
     th { color: var(--muted); font-weight: 600; }
-    .pill { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #064e3b; color: #6ee7b7; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>OpenCAR Engine — Acesso Granular ao CAR (OGC API - Features)</h1>
-      <span>Prova de Conceito — InovaCAR Ciclo 1 (Desafio 3) · 100% Dados Públicos Reais (IAT-PR) · Sem Dados Pessoais (LGPD)</span>
+      <h1>OpenCAR Engine — Barramento Nacional Harmonizado do CAR (OGC API - Features)</h1>
+      <span>5 UFs (PR, ES, AC, MT, RO) · 4 Regiões · 3 Biomas · 8.463 Imóveis Reais · 100% Dados Públicos (LGPD)</span>
     </div>
-    <div>
-      <a href="/docs" style="color:#38bdf8;text-decoration:none;font-weight:600;">OpenAPI / Swagger →</a>
-    </div>
+    <a href="/docs" style="color:#38bdf8;text-decoration:none;font-weight:600;">OpenAPI / Swagger →</a>
   </header>
 
   <main>
     <section class="panel">
       <h2 style="margin-top:0;font-size:1rem;">Filtros Granulares Pré-Download</h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
-        Em vez de baixar arquivos gigantes do estado inteiro, filtre no backend antes de trafegar bytes.
-      </p>
-      <label for="municipio">Município</label>
-      <select id="municipio">
-        <option value="">Todos (5 municípios reais — 4.463 imóveis)</option>
-        <option value="Cornelio Procopio" selected>Cornélio Procópio (971)</option>
-        <option value="Bandeirantes">Bandeirantes (1.607)</option>
-        <option value="Urai">Uraí (864)</option>
-        <option value="Santa Mariana">Santa Mariana (628)</option>
-        <option value="Nova Fatima">Nova Fátima (393)</option>
+      <label for="uf">Estado (UF)</label>
+      <select id="uf">
+        <option value="">Todos (5 UFs — 8.463 imóveis)</option>
+        <option value="AC" selected>AC — Amazônia (1.000 imóveis)</option>
+        <option value="RO">RO — Amazônia (1.000 imóveis)</option>
+        <option value="MT">MT — Cerrado / Amazônia (1.000 imóveis)</option>
+        <option value="ES">ES — Sudeste / Mata Atlântica (1.000 imóveis)</option>
+        <option value="PR">PR — Sul / Mata Atlântica (4.463 imóveis)</option>
       </select>
 
-      <label for="condicao">Etapa / Condição no Ciclo de Vida</label>
-      <select id="condicao">
-        <option value="">Todas as condições</option>
-        <option value="aguardando atendimento a notificacao" selected>Aguardando atendimento à notificação</option>
-        <option value="Aguardando analise">Aguardando análise</option>
-        <option value="em conformidade">Em conformidade (Lei 12.651)</option>
-        <option value="aguardando regularizacao">Aguardando regularização (PRA)</option>
+      <label for="bioma">Bioma Predominante</label>
+      <select id="bioma">
+        <option value="">Todos os biomas</option>
+        <option value="Amazonia">Amazônia</option>
+        <option value="Cerrado">Cerrado</option>
+        <option value="Mata Atlantica">Mata Atlântica</option>
       </select>
 
       <label for="max_mf">Módulos Fiscais (máximo)</label>
-      <input id="max_mf" type="number" step="0.5" value="4" placeholder="Ex.: 4 (pequeno produtor)" />
+      <input id="max_mf" type="number" step="0.5" value="4" />
 
-      <label for="sobreposicao">Sobreposição com Vizinhos</label>
-      <select id="sobreposicao">
+      <label for="ov">Sobreposição Crítica (≥ 5% do imóvel)</label>
+      <select id="ov">
         <option value="">Qualquer</option>
-        <option value="true">Somente com sobreposição detectada</option>
-        <option value="false">Sem sobreposição</option>
+        <option value="true" selected>Somente com sobreposição crítica (≥5%)</option>
+        <option value="false">Sem sobreposição crítica</option>
       </select>
 
       <div class="btns">
@@ -85,10 +77,7 @@
         <button class="sec" onclick="baixar('parquet')">GeoParquet</button>
         <button class="sec" onclick="baixar('csv')">CSV</button>
       </div>
-
-      <hr style="border:0;border-top:1px solid #334155;margin:18px 0;" />
-      <h3 style="margin:0 0 8px 0;font-size:0.95rem;">Economia Real Nesta Consulta</h3>
-      <div id="liveStats" style="font-size:0.85rem;color:var(--muted);">Clique em "Consultar na API".</div>
+      <div id="liveStats" style="margin-top:14px;font-size:0.82rem;color:var(--muted);"></div>
     </section>
 
     <section>
@@ -102,13 +91,12 @@
       <div id="map"></div>
 
       <div class="panel" style="margin-top:16px;">
-        <h2 style="margin:0 0 6px 0;font-size:1rem;">Dashboard Gerencial de Gargalos (MGI / SFB)</h2>
-        <p style="margin:0;font-size:0.8rem;color:var(--muted);">Funil real calculado instantaneamente via DuckDB sobre os 5 municípios auditados.</p>
+        <h2 style="margin:0 0 6px 0;font-size:1rem;">Raio-X Nacional Harmonizado por UF / Bioma (MGI / SFB)</h2>
         <table>
           <thead>
             <tr>
-              <th>Município</th><th>Total</th><th>≤ 4 MF</th><th>Aguard. Análise</th>
-              <th>Aguard. Notificação</th><th>Conformes</th><th>Score Médio</th>
+              <th>UF</th><th>Região / Bioma</th><th>Amostra</th><th>≤ 4 MF</th>
+              <th>Sobrep. Crítica (≥5%)</th><th>Aguard. Notif.</th><th>Score Médio</th>
             </tr>
           </thead>
           <tbody id="gargalosBody"></tbody>
@@ -118,93 +106,74 @@
   </main>
 
   <script>
-    const BASELINE_BYTES = {
-      "": 5322800,
-      "Cornelio Procopio": 1586000,
-      "Bandeirantes": 1455500,
-      "Urai": 819200,
-      "Santa Mariana": 839680,
-      "Nova Fatima": 471040,
-    };
-
+    const BASE = { "": 9670000, PR: 5322800, ES: 1234000, AC: 737700, MT: 1013000, RO: 2600000 };
     const map = new maplibregl.Map({
       container: 'map',
-      style: {
-        version: 8,
-        sources: { osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© OpenStreetMap' } },
-        layers: [{ id: 'osm', type: 'raster', source: 'osm' }]
-      },
-      center: [-50.65, -23.18],
-      zoom: 10
+      style: { version: 8, sources: { osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256 } }, layers: [{ id: 'osm', type: 'raster', source: 'osm' }] },
+      center: [-67.8, -9.9],
+      zoom: 7
     });
 
     function buildQuery(fmt = 'geojson') {
       const p = new URLSearchParams();
-      const m = document.getElementById('municipio').value;
-      const c = document.getElementById('condicao').value;
+      const uf = document.getElementById('uf').value;
+      const b = document.getElementById('bioma').value;
       const mf = document.getElementById('max_mf').value;
-      const ov = document.getElementById('sobreposicao').value;
-      if (m) p.set('municipio', m);
-      if (c) p.set('condicao_contem', c);
+      const ov = document.getElementById('ov').value;
+      if (uf) p.set('uf', uf);
+      if (b) p.set('bioma', b);
       if (mf) p.set('max_mod_fiscal', mf);
-      if (ov) p.set('apenas_sobreposicao', ov);
+      if (ov) p.set('apenas_sobreposicao_critica', ov);
       p.set('f', fmt);
-      p.set('limit', '1500');
+      p.set('limit', '600');
       return `/ogc/collections/imoveis/items?${p.toString()}`;
     }
 
-    function baixar(fmt) {
-      window.open(buildQuery(fmt), '_blank');
-    }
+    function baixar(fmt) { window.open(buildQuery(fmt), '_blank'); }
 
     async function consultar() {
       const url = buildQuery('geojson');
-      const muni = document.getElementById('municipio').value;
+      const uf = document.getElementById('uf').value;
       const resp = await fetch(url);
-      const rawText = await resp.text();
-      const data = JSON.parse(rawText);
-      const bytes = new Blob([rawText]).size;
-      const baseBytes = BASELINE_BYTES[muni] || 5322800;
+      const raw = await resp.text();
+      const data = JSON.parse(raw);
+      const bytes = new Blob([raw]).size;
+      const baseBytes = BASE[uf] || 9670000;
       const saving = Math.max(0, (1 - bytes / baseBytes) * 100).toFixed(1);
 
       document.getElementById('kMatched').textContent = data.numberMatched;
       document.getElementById('kLatency').textContent = `${data.queryTimeMs} ms`;
-      document.getElementById('kPayload').textContent = `${(bytes / 1024).toFixed(1)} KB`;
+      document.getElementById('kPayload').textContent = `${(bytes/1024).toFixed(1)} KB`;
       document.getElementById('kSaving').textContent = `${saving}%`;
-      document.getElementById('liveStats').innerHTML =
-        `Baseline tradicional: <b>${(baseBytes/1024).toFixed(0)} KB</b> → OpenCAR: <b>${(bytes/1024).toFixed(1)} KB</b>.<br/>` +
-        `Endpoint OGC: <code>${url}</code>`;
+      document.getElementById('liveStats').innerHTML = `Endpoint OGC: <code>${url}</code>`;
 
-      if (map.getSource('imoveis')) {
-        map.getSource('imoveis').setData(data);
-      } else {
+      if (map.getSource('imoveis')) map.getSource('imoveis').setData(data);
+      else {
         map.addSource('imoveis', { type: 'geojson', data });
         map.addLayer({ id: 'imoveis-fill', type: 'fill', source: 'imoveis', paint: { 'fill-color': '#10b981', 'fill-opacity': 0.35 } });
-        map.addLayer({ id: 'imoveis-line', type: 'line', source: 'imoveis', paint: { 'line-color': '#059669', 'line-width': 1.5 } });
+        map.addLayer({ id: 'imoveis-line', type: 'line', source: 'imoveis', paint: { 'line-color': '#059669', 'line-width': 1.2 } });
       }
       if (data.features.length > 0) {
         const bounds = new maplibregl.LngLatBounds();
-        data.features.forEach(ft => {
-          const coords = ft.geometry.type === 'Polygon' ? ft.geometry.coordinates[0] : ft.geometry.coordinates[0][0];
-          coords.forEach(pt => bounds.extend(pt));
+        data.features.slice(0, 200).forEach(ft => {
+          const ring = ft.geometry.type === 'Polygon' ? ft.geometry.coordinates[0] : ft.geometry.coordinates[0][0];
+          ring.forEach(pt => bounds.extend(pt));
         });
-        map.fitBounds(bounds, { padding: 30, maxZoom: 13 });
+        map.fitBounds(bounds, { padding: 30, maxZoom: 12 });
       }
     }
 
     async function carregarGargalos() {
-      const r = await fetch('/v1/gargalos');
-      const d = await r.json();
-      const body = document.getElementById('gargalosBody');
-      body.innerHTML = d.municipios.map(m => `
+      const d = await (await fetch('/v1/gargalos')).json();
+      document.getElementById('gargalosBody').innerHTML = d.por_uf.map(u => `
         <tr>
-          <td><b>${m.municipio}</b></td>
-          <td>${m.total_imoveis}</td>
-          <td>${m.pequenos_4mf} (${(100*m.pequenos_4mf/m.total_imoveis).toFixed(0)}%)</td>
-          <td>${m.aguardando_analise}</td>
-          <td><span class="pill">${m.aguardando_notificacao}</span></td>
-          <td>${m.em_conformidade}</td>
-          <td>${m.score_medio_qualidade}/100</td>
+          <td><b>${u.cod_estado}</b></td>
+          <td>${u.regiao} / ${u.bioma_predominante}</td>
+          <td>${u.total_imoveis}</td>
+          <td>${u.pequenos_4mf}</td>
+          <td>${u.sobreposicao_critica_5pct} (${(100*u.sobreposicao_critica_5pct/u.total_imoveis).toFixed(1)}%)</td>
+          <td>${u.aguardando_notificacao}</td>
+          <td>${u.score_medio_qualidade}/100</td>
         </tr>
       `).join('');
     }

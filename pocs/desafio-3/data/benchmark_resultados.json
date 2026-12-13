@@ -1,78 +1,60 @@
 {
+  "escopo": "5 UFs (PR, ES, AC, MT, RO) · 4 Regioes · 3 Biomas · 8.463 imoveis reais",
+  "armazenamento": {
+    "geojson_bruto_mb": 9.44,
+    "geoparquet_zstd_mb": 2.83,
+    "reducao_armazenamento_pct": 70.0
+  },
   "benchmarks": [
     {
-      "tarefa": "T1 — Pequenos produtores aguardando notificacao (Cornelio Procopio)",
-      "persona": "Fiscal / Sindicato / MGI",
-      "baseline_desc": "Download GeoJSON completo do municipio Cornelio Procopio (1,55 MB)",
-      "baseline_bytes": 1624069,
-      "opencar_bytes": 23338,
-      "reducao_banda_pct": 98.6,
-      "latencia_p50_ms": 45.9,
-      "latencia_p95_ms": 51.0,
-      "registros_retornados": 24,
+      "tarefa": "T1 (PR / Sul) — Pequenos aguardando notificacao (Cornelio Procopio)",
+      "baseline_kb": 1586.0,
+      "opencar_kb": 24.9,
+      "economia_banda_pct": 98.4,
+      "latencia_p50_ms": 55.7,
+      "latencia_p95_ms": 71.3,
       "paridade_100pct": true
     },
     {
-      "tarefa": "T2 — Exportacao pre-filtrada em GeoParquet (pequenos notificados nos 5 municipios)",
-      "persona": "Pesquisador / Banco (CMN/MCR)",
-      "baseline_desc": "Download GeoJSON bruto dos 5 municipios (5,20 MB)",
-      "baseline_bytes": 5450551,
-      "opencar_bytes": 36879,
-      "reducao_banda_pct": 99.3,
-      "latencia_p50_ms": 53.3,
-      "latencia_p95_ms": 55.1,
-      "registros_retornados": 182,
+      "tarefa": "T2 (AC / Amazonia) — Imoveis com sobreposicao critica >=5% em GeoParquet",
+      "baseline_kb": 737.7,
+      "opencar_kb": 157.1,
+      "economia_banda_pct": 78.7,
+      "latencia_p50_ms": 61.1,
+      "latencia_p95_ms": 82.2,
       "paridade_100pct": true
     },
     {
-      "tarefa": "T3 — Consulta analitica sem geometria (CSV pronto para auditoria de credito)",
-      "persona": "Banco / Cooperativa",
-      "baseline_desc": "Download GeoJSON completo de Bandeirantes (1,42 MB)",
-      "baseline_bytes": 1490415,
-      "opencar_bytes": 326785,
-      "reducao_banda_pct": 78.1,
-      "latencia_p50_ms": 58.5,
-      "latencia_p95_ms": 66.0,
-      "registros_retornados": 1607,
+      "tarefa": "T3 (ES / Sudeste) — Auditoria de credito CSV sem geometria (minifundios <=4 MF)",
+      "baseline_kb": 1234.0,
+      "opencar_kb": 215.4,
+      "economia_banda_pct": 82.5,
+      "latencia_p50_ms": 58.3,
+      "latencia_p95_ms": 65.2,
       "paridade_100pct": true
     },
     {
-      "tarefa": "T4 — Painel gerencial de gargalos dos 5 municipios (MGI/SFB)",
-      "persona": "Gestor Publico MGI/SFB",
-      "baseline_desc": "Leitura/download dos 5 municipios brutos (5,20 MB)",
-      "baseline_bytes": 5450551,
-      "opencar_bytes": 1312,
-      "reducao_banda_pct": 100.0,
-      "latencia_p50_ms": 37.4,
-      "latencia_p95_ms": 46.8,
-      "registros_retornados": null,
+      "tarefa": "T4 (Nacional / 5 UFs) — Recorte bioma Amazonia em GeoParquet (RO+AC+MT)",
+      "baseline_kb": 9670.0,
+      "opencar_kb": 200.8,
+      "economia_banda_pct": 97.9,
+      "latencia_p50_ms": 65.3,
+      "latencia_p95_ms": 66.5,
+      "paridade_100pct": true
+    },
+    {
+      "tarefa": "T5 (MGI / SFB Nacional) — Painel gerencial de gargalos das 5 UFs",
+      "baseline_kb": 9670.0,
+      "opencar_kb": 1.3,
+      "economia_banda_pct": 100.0,
+      "latencia_p50_ms": 37.0,
+      "latencia_p95_ms": 42.2,
       "paridade_100pct": true
     }
   ],
-  "severidade_sobreposicoes": {
-    "total_imoveis": 4463,
-    "sobreposicao_ge_1ha": 1830,
-    "pct_ge_1ha": 41.0,
-    "sobreposicao_ge_1pct_imovel": 3618,
-    "pct_ge_1pct": 81.1,
-    "sobreposicao_critica_ge_5pct": 2426,
-    "pct_critica_ge_5pct": 54.4,
-    "pares_criticos_ge_5pct": 1832,
-    "sobreposicao_severa_ge_20pct": 1146,
-    "pct_severa_ge_20pct": 25.7
-  },
   "validacao_car_delta": {
     "status": "PASSOU_4_DE_4",
-    "reordenacao_vertices_sem_falso_positivo": true,
-    "geometria_alterada_detectada": true,
-    "atributo_alterado_detectado": true,
-    "ausente_na_versao_detectado": true,
     "total_v1": 50,
     "total_alterados": 3
-  },
-  "armazenamento": {
-    "geojson_bruto_bytes": 5450551,
-    "geoparquet_zstd_bytes": 1513279,
-    "reducao_armazenamento_pct": 72.2
   }
 }
