@@ -1,0 +1,86 @@
+{
+  "pr": {
+    "cod_imovel": "PR-4102406-81C67…(REAL)",
+    "uf": "PR",
+    "bioma": "Mata Atlantica",
+    "municipio": "Bandeirantes",
+    "modulos_fiscais": 0.45,
+    "area_ha": 8.16,
+    "eh_pequeno_produtor": true,
+    "faixa_app_consolidada_art_61a_m": 5,
+    "dispensa_recomposicao_rl_art_67": true,
+    "tem_sobreposicao_critica": true,
+    "qtd_vizinhos_sobrepostos": 1,
+    "titulo_simples": "Atenção: o desenho do seu sítio está encostando no do vizinho",
+    "resumo_simples": "Encontramos sobreposição com 1 vizinho(s) (cerca de 1.63 hectares em conflito). Isso NÃO significa que você vai perder a terra, mas precisa ser ajustado no mapa para destravar o CAR.",
+    "direitos_lei_simples": [
+      "Seu imóvel tem 0.45 módulos fiscais (até 4 módulos). Pela Lei Florestal (Art. 67), você NÃO precisa recompor Reserva Legal que já estava aberta antes de 22/07/2008.",
+      "Se houver rio ou córrego em área já usada antes de 22/07/2008, a faixa de proteção reduzida para o seu tamanho é de 5 metros (Art. 61-A), e não 30 metros.",
+      "Você tem direito a apoio técnico gratuito do órgão ambiental estadual ou sindicato rural para retificar o CAR (Art. 53)."
+    ],
+    "passos_acao": [
+      "1. Veja no mapa abaixo a faixa vermelha onde o seu desenho cruza com o do vizinho (funciona mesmo sem internet).",
+      "2. Envie o convite de conciliação pelo WhatsApp para o vizinho ou leve ao sindicato rural para conferirem juntos a cerca real.",
+      "3. Depois de combinarem o limite, baixe o pacote validado e envie no aplicativo oficial Meu Imóvel Rural (MIR)."
+    ],
+    "texto_para_audio_tts": "Olá! Sobre o seu imóvel em Bandeirantes: Atenção: o desenho do seu sítio está encostando no do vizinho. Encontramos sobreposição com 1 vizinho(s) (cerca de 1.63 hectares em conflito). Isso NÃO significa que você vai perder a terra, mas precisa ser ajustado no mapa para destravar o CAR. Lembre-se: como seu sítio tem até 4 módulos fiscais, a lei garante regras mais simples, com faixa reduzida de 5 metros na beira de rio consolidado. Próximo passo: 1. Veja no mapa abaixo a faixa vermelha onde o seu desenho cruza com o do vizinho (funciona mesmo sem internet).",
+    "mensagem_whatsapp_vizinho": "Olá, vizinho! Estou atualizando o meu CAR em Bandeirantes/PR (PR-4102406-81C67…(REAL)) e o sistema mostrou que o desenho da nossa divisa está sobreposto em cerca de 1.63 ha. Podemos conferir juntos a linha da cerca para corrigir no Meu Imóvel Rural sem nenhum dos dois ter problema com o banco?",
+    "area_sobreposta_ha": 1.63,
+    "pct_sobreposicao": 20.0,
+    "vizinho_area_ha": 8.22,
+    "vizinho_mf": 0.46,
+    "svg": {
+      "imovel_a": [
+        "182.4,201.5 192.8,213.3 250.7,152.4 286.7,115.9 322.2,79.8 338.4,62.6 358.7,42.6 371.2,30.6 366.9,20.0 361.5,20.1 182.4,201.5"
+      ],
+      "vizinho_b": [
+        "204.8,220.0 377.6,36.2 371.8,22.4 195.1,208.0 204.8,220.0"
+      ],
+      "conflito": [
+        "371.2,30.6 358.7,42.6 338.4,62.6 322.2,79.8 286.7,115.9 250.7,152.4 196.4,209.6 195.1,208.0 369.0,25.2 371.2,30.6"
+      ]
+    }
+  },
+  "ac": {
+    "cod_imovel": "AC-1200013-241B1…(REAL)",
+    "uf": "AC",
+    "bioma": "Amazonia",
+    "municipio": "Acrelandia",
+    "modulos_fiscais": 0.52,
+    "area_ha": 52.34,
+    "eh_pequeno_produtor": true,
+    "faixa_app_consolidada_art_61a_m": 5,
+    "dispensa_recomposicao_rl_art_67": true,
+    "tem_sobreposicao_critica": true,
+    "qtd_vizinhos_sobrepostos": 1,
+    "titulo_simples": "Atenção: o desenho do seu sítio está encostando no do vizinho",
+    "resumo_simples": "Encontramos sobreposição com 1 vizinho(s) (cerca de 10.63 hectares em conflito). Isso NÃO significa que você vai perder a terra, mas precisa ser ajustado no mapa para destravar o CAR.",
+    "direitos_lei_simples": [
+      "Seu imóvel tem 0.52 módulos fiscais (até 4 módulos). Pela Lei Florestal (Art. 67), você NÃO precisa recompor Reserva Legal que já estava aberta antes de 22/07/2008.",
+      "Se houver rio ou córrego em área já usada antes de 22/07/2008, a faixa de proteção reduzida para o seu tamanho é de 5 metros (Art. 61-A), e não 30 metros.",
+      "Você tem direito a apoio técnico gratuito do órgão ambiental estadual ou sindicato rural para retificar o CAR (Art. 53)."
+    ],
+    "passos_acao": [
+      "1. Veja no mapa abaixo a faixa vermelha onde o seu desenho cruza com o do vizinho (funciona mesmo sem internet).",
+      "2. Envie o convite de conciliação pelo WhatsApp para o vizinho ou leve ao sindicato rural para conferirem juntos a cerca real.",
+      "3. Depois de combinarem o limite, baixe o pacote validado e envie no aplicativo oficial Meu Imóvel Rural (MIR)."
+    ],
+    "texto_para_audio_tts": "Olá! Sobre o seu imóvel em Acrelandia: Atenção: o desenho do seu sítio está encostando no do vizinho. Encontramos sobreposição com 1 vizinho(s) (cerca de 10.63 hectares em conflito). Isso NÃO significa que você vai perder a terra, mas precisa ser ajustado no mapa para destravar o CAR. Lembre-se: como seu sítio tem até 4 módulos fiscais, a lei garante regras mais simples, com faixa reduzida de 5 metros na beira de rio consolidado. Próximo passo: 1. Veja no mapa abaixo a faixa vermelha onde o seu desenho cruza com o do vizinho (funciona mesmo sem internet).",
+    "mensagem_whatsapp_vizinho": "Olá, vizinho! Estou atualizando o meu CAR em Acrelandia/AC (AC-1200013-241B1…(REAL)) e o sistema mostrou que o desenho da nossa divisa está sobreposto em cerca de 10.63 ha. Podemos conferir juntos a linha da cerca para corrigir no Meu Imóvel Rural sem nenhum dos dois ter problema com o banco?",
+    "area_sobreposta_ha": 10.63,
+    "pct_sobreposicao": 20.3,
+    "vizinho_area_ha": 33.44,
+    "vizinho_mf": 0.33,
+    "svg": {
+      "imovel_a": [
+        "297.5,220.0 258.8,51.7 266.7,49.9 268.3,44.5 272.1,32.8 277.5,38.4 284.0,25.3 296.5,31.5 311.9,20.0 315.1,205.3 297.5,220.0"
+      ],
+      "vizinho_b": [
+        "334.0,197.8 319.5,209.9 307.9,219.8 226.0,133.8 232.9,125.8 247.9,113.3 256.0,108.8 334.0,197.8"
+      ],
+      "conflito": [
+        "277.6,133.5 314.6,175.7 315.1,205.3 303.4,215.1 294.2,205.5 277.6,133.5"
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 // Service Worker — MIR-Concilia (Offline-First PWA, Desafio 1 InovaCAR)
-const CACHE_NAME = "mir-concilia-v1";
-const ASSETS = ["./", "./index.html"];
+const CACHE_NAME = "mir-concilia-v2";
+const ASSETS = ["./", "./index.html", "./casos_reais.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));

@@ -1,0 +1,12 @@
+{
+  "series_id": "pr_cornelio_procopio",
+  "uf": "PR",
+  "captured_at_utc": "2026-12-13T22:32:25.327374+00:00",
+  "date": "2026-12-13",
+  "url": "https://geopr.iat.pr.gov.br/server/rest/services/Geoprocessamento/imoveis_car/MapServer/0/query?where=municipio+%3D+%27Cornelio+Procopio%27&outFields=objectid%2Ccod_imovel%2Cmod_fiscal%2Cnum_area%2Cind_status%2Cind_tipo%2Cdes_condic%2Cmunicipio%2Ccod_estado&returnGeometry=true&outSR=4326&f=geojson",
+  "imoveis": 971,
+  "raw_bytes": 1624069,
+  "parquet_bytes": 460842,
+  "sha256_raw": "4ddf5ab1d58603a8107591db890fdbde3c404baf484d9208725fdc74bc3697dd",
+  "elapsed_s": 6.46
+}

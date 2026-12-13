@@ -1,0 +1,12 @@
+{
+  "series_id": "es_afonso_claudio",
+  "uf": "ES",
+  "captured_at_utc": "2026-12-13T22:32:26.645166+00:00",
+  "date": "2026-12-13",
+  "url": "https://ide.geobases.es.gov.br/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3AAREA_IMOVEL_1&CQL_FILTER=municipio%3D%27Afonso+Claudio%27&srsName=EPSG%3A4326&maxFeatures=2000&outputFormat=application%2Fjson",
+  "imoveis": 2000,
+  "raw_bytes": 2489443,
+  "parquet_bytes": 810243,
+  "sha256_raw": "f0d706532c541f0c7e72a2f11d866a763ccb063a416302560aee758ea94364c3",
+  "elapsed_s": 1.32
+}

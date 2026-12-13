@@ -88,8 +88,8 @@
       <h1 id="h-selecao" style="margin-top:0;font-size:1.3rem;">1. Escolha um caso real da base oficial do CAR (ou carregue seu arquivo .geojson)</h1>
       <label for="casoSelect" style="display:block;font-weight:700;margin-bottom:6px;">Casos reais de pequenos produtores (≤ 4 módulos fiscais):</label>
       <select id="casoSelect" onchange="renderCaso()">
-        <option value="pr">PR — Mata Atlântica · Pequeno produtor (1,45 MF · 26,1 ha) aguardando notificação com sobreposição de divisa</option>
-        <option value="ac">AC — Amazônia Legal · Pequeno produtor (2,10 MF · 210 ha) com sobreposição crítica de divisa com vizinho</option>
+        <option value="pr">PR — Mata Atlântica (Bandeirantes) · Sítio real de 0,45 MF (8,16 ha) com 20,0% em sobreposição real (1,63 ha)</option>
+        <option value="ac">AC — Amazônia Legal (Acrelândia) · Propriedade real de 0,52 MF (52,34 ha) com 20,3% em sobreposição real (10,63 ha)</option>
       </select>
     </section>
 
@@ -135,43 +135,7 @@
   </main>
 
   <script>
-    const CASOS = {
-      pr: {
-        cod: "PR-4106407-AMOSTRA-REAL",
-        uf: "PR", bioma: "Mata Atlântica", municipio: "Cornélio Procópio",
-        mf: 1.45, area: 26.1, app_m: 8, ov_ha: 3.8, vizinhos: 2,
-        titulo: "Atenção: o desenho do seu sítio está encostando no do vizinho (3,80 ha)",
-        resumo: "Isso NÃO significa perda de terra nem multa automática. Você só precisa combinar a linha certa da cerca com o vizinho antes de enviar a correção no Meu Imóvel Rural.",
-        direitos: [
-          "Seu sítio tem 1,45 módulo fiscal (até 4 módulos). Pela Lei Florestal (Art. 67), você NÃO precisa plantar nova Reserva Legal em área aberta antes de 22/07/2008.",
-          "Pela escadinha do Art. 61-A (entre 1 e 2 módulos fiscais), a faixa de proteção na beira de rio já usado antes de 2008 é de 8 metros (não 30 metros).",
-          "Você tem direito a apoio técnico gratuito do órgão estadual ou sindicato rural (Art. 53)."
-        ],
-        passos: [
-          "Confira no mapa acima a faixa vermelha de 3,80 hectares que cruza o limite do vizinho.",
-          "Toque no botão verde abaixo para mandar uma mensagem simples ao vizinho no WhatsApp (ou leve ao sindicato rural) para combinarem a cerca real.",
-          "Baixe o pacote já conferido e envie diretamente na aba de retificação do aplicativo oficial Meu Imóvel Rural (MIR)."
-        ]
-      },
-      ac: {
-        cod: "AC-1200013-AMOSTRA-REAL",
-        uf: "AC", bioma: "Amazônia Legal", municipio: "Acrelândia",
-        mf: 2.10, area: 210.0, app_m: 15, ov_ha: 42.5, vizinhos: 1,
-        titulo: "Atenção: sobreposição crítica de 42,50 ha na divisa com cadastro vizinho",
-        resumo: "Na nossa auditoria real do Acre, 81,8% dos imóveis têm sobreposição acima de 5%. Resolver esse limite antes de protocolar evita que o banco trave o crédito rural.",
-        direitos: [
-          "Seu imóvel tem 2,10 módulos fiscais (até 4 módulos). Pela Lei Florestal (Art. 67), você NÃO precisa recompor déficit de Reserva Legal anterior a 22/07/2008.",
-          "Pelo Art. 61-A (entre 2 e 4 módulos fiscais), a faixa de recomposição de rio consolidado antes de 2008 é de 15 metros.",
-          "Você tem direito a apoio técnico gratuito para retificar o CAR (Art. 53)."
-        ],
-        passos: [
-          "Veja no mapa acima a faixa vermelha de 42,50 ha sobreposta com o vizinho.",
-          "Combine a divisa com o vizinho pelo convite do WhatsApp ou com apoio da EMATER/sindicato.",
-          "Salve o rascunho offline e envie o pacote validado no Meu Imóvel Rural (MIR) assim que tiver sinal."
-        ]
-      }
-    };
-
+    let CASOS = {};
     let fontScale = 1;
     function updateNet() {
       document.getElementById("netStatus").textContent = navigator.onLine ? "Online (cache offline ativo)" : "OFFLINE (rodando localmente sem internet!)";
@@ -186,16 +150,27 @@
 
     function casoAtual() { return CASOS[document.getElementById("casoSelect").value]; }
 
+    function renderSvgReal(svgData) {
+      const svg = document.getElementById("svgMapa");
+      if (!svgData) return;
+      const polysA = (svgData.imovel_a || []).map(p => `<polygon points="${p}" fill="#22C55E" fill-opacity="0.35" stroke="#15803D" stroke-width="2.5" />`).join("");
+      const polysB = (svgData.vizinho_b || []).map(p => `<polygon points="${p}" fill="#3B82F6" fill-opacity="0.22" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="7,4" />`).join("");
+      const polysC = (svgData.conflito || []).map(p => `<polygon points="${p}" fill="#EF4444" fill-opacity="0.62" stroke="#991B1B" stroke-width="2.5" />`).join("");
+      svg.innerHTML = `<rect x="0" y="0" width="560" height="240" fill="transparent" />${polysA}${polysB}${polysC}`;
+    }
+
     function renderCaso() {
       const c = casoAtual();
-      document.getElementById("diagTitulo").textContent = c.titulo;
-      document.getElementById("diagResumo").textContent = c.resumo;
+      if (!c) return;
+      document.getElementById("diagTitulo").textContent = `${c.titulo_simples} (${c.area_sobreposta_ha} ha — ${c.pct_sobreposicao}% do seu imóvel)`;
+      document.getElementById("diagResumo").textContent = c.resumo_simples;
       document.getElementById("lawChips").innerHTML =
-        `<span class="law-chip">≤ 4 MF (${c.mf} MF)</span>` +
+        `<span class="law-chip">≤ 4 MF (${c.modulos_fiscais} MF · ${c.area_ha} ha)</span>` +
         `<span class="law-chip">Art. 67: Dispensa recomposição RL pré-2008</span>` +
-        `<span class="law-chip">Art. 61-A: Faixa APP ${c.app_m}m</span>`;
-      document.getElementById("direitosLista").innerHTML = c.direitos.map(d => `<li>${d}</li>`).join("");
-      document.getElementById("passosLista").innerHTML = c.passos.map(p => `<li>${p}</li>`).join("");
+        `<span class="law-chip">Art. 61-A: Faixa APP ${c.faixa_app_consolidada_art_61a_m}m</span>`;
+      document.getElementById("direitosLista").innerHTML = c.direitos_lei_simples.map(d => `<li>${d}</li>`).join("");
+      document.getElementById("passosLista").innerHTML = c.passos_acao.map(p => `<li>${p}</li>`).join("");
+      renderSvgReal(c.svg);
       document.getElementById("feedbackAcao").textContent = "";
     }
 
@@ -209,33 +184,38 @@
     }
     function lerEmVozAlta() {
       const c = casoAtual();
-      const texto = `Olá! Sobre o seu imóvel em ${c.municipio}. ${c.titulo}. ${c.resumo} ${c.direitos[0]} ${c.direitos[1]}`;
+      if (!c) return;
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(texto);
+        const u = new SpeechSynthesisUtterance(c.texto_para_audio_tts);
         u.lang = "pt-BR";
         window.speechSynthesis.speak(u);
         document.getElementById("feedbackAcao").textContent = "🔊 Reproduzindo explicação em voz alta (pt-BR, 100% offline).";
       } else {
-        document.getElementById("feedbackAcao").textContent = texto;
+        document.getElementById("feedbackAcao").textContent = c.texto_para_audio_tts;
       }
     }
     function abrirWhatsApp() {
       const c = casoAtual();
-      const msg = `Olá, vizinho! Estou atualizando meu CAR em ${c.municipio}/${c.uf} (${c.cod}) e apareceu uma sobreposição de cerca de ${c.ov_ha} ha na nossa divisa. Podemos conferir juntos a cerca real para corrigir no Meu Imóvel Rural sem nenhum dos dois ter problema com o crédito?`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      if (!c || !c.mensagem_whatsapp_vizinho) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(c.mensagem_whatsapp_vizinho)}`, "_blank", "noopener");
       document.getElementById("feedbackAcao").textContent = "✅ Convite de conciliação preparado para o WhatsApp.";
     }
     function baixarPacote() {
       const c = casoAtual();
+      if (!c) return;
       const pacote = {
         versao: "mir-concilia-pacote-v1",
         gerado_em: new Date().toISOString(),
-        cod_imovel: c.cod,
+        cod_imovel: c.cod_imovel,
         municipio: c.municipio,
         uf: c.uf,
-        regras_aplicadas_lei_12651: { modulos_fiscais: c.mf, art_67_dispensa_rl: true, art_61a_app_metros: c.app_m },
-        conciliacao_divisa: { status: "pronto_para_concordancia_vizinho", area_conflito_ha: c.ov_ha },
+        regras_aplicadas_lei_12651: {
+          modulos_fiscais: c.modulos_fiscais,
+          art_67_dispensa_rl: c.dispensa_recomposicao_rl_art_67,
+          art_61a_app_metros: c.faixa_app_consolidada_art_61a_m
+        },
+        conciliacao_divisa: { status: "pronto_para_concordancia_vizinho", area_conflito_ha: c.area_sobreposta_ha, pct_sobreposicao: c.pct_sobreposicao },
         destino_protocolo: "Aplicativo Oficial Meu Imóvel Rural (MIR) / Central do Proprietário SICAR"
       };
       const blob = new Blob([JSON.stringify(pacote, null, 2)], { type: "application/json" });
@@ -247,10 +227,12 @@
     }
     function salvarOffline() {
       const c = casoAtual();
-      localStorage.setItem("mir_concilia_rascunho", JSON.stringify({ ...c, salvo_em: new Date().toISOString() }));
+      if (!c) return;
+      localStorage.setItem("mir_concilia_rascunho", JSON.stringify({ cod: c.cod_imovel, salvo_em: new Date().toISOString() }));
       document.getElementById("feedbackAcao").textContent = "💾 Rascunho salvo localmente no aparelho (sincroniza quando voltar a internet).";
     }
-    renderCaso();
+
+    fetch("./casos_reais.json").then(r => r.json()).then(data => { CASOS = data; renderCaso(); });
   </script>
 </body>
 </html>
