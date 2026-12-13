@@ -1,0 +1,260 @@
+{
+  "coletado_em_utc": "2026-12-13T22:13:23.460181+00:00",
+  "fonte": "https://geopr.iat.pr.gov.br/server/rest/services/Geoprocessamento/imoveis_car/MapServer/0/query",
+  "municipios": [
+    {
+      "municipio": "Cornelio Procopio",
+      "imoveis": 971,
+      "bytes_geojson": 1624069,
+      "elapsed_s": 7.33
+    },
+    {
+      "municipio": "Santa Mariana",
+      "imoveis": 628,
+      "bytes_geojson": 858958,
+      "elapsed_s": 0.594
+    },
+    {
+      "municipio": "Bandeirantes",
+      "imoveis": 1607,
+      "bytes_geojson": 1490415,
+      "elapsed_s": 0.692
+    },
+    {
+      "municipio": "Urai",
+      "imoveis": 864,
+      "bytes_geojson": 844040,
+      "elapsed_s": 0.53
+    },
+    {
+      "municipio": "Nova Fatima",
+      "imoveis": 393,
+      "bytes_geojson": 482170,
+      "elapsed_s": 0.419
+    }
+  ],
+  "totais": {
+    "imoveis": 4463,
+    "vertices_totais": 88351,
+    "bytes_geojson_bruto": 5450551,
+    "mb_geojson_bruto": 5.2,
+    "tempo_coleta_total_s": 9.56,
+    "tempo_auditoria_topologica_s": 1.24
+  },
+  "provas_de_dor": {
+    "pequenos_produtores_ate_4mf": 3975,
+    "pct_pequenos_produtores": 89.1,
+    "pares_sobrepostos_ge_0_05ha": 4884,
+    "imoveis_afetados_por_sobreposicao": 3877,
+    "pct_imoveis_com_sobreposicao": 86.9,
+    "pequenos_afetados_por_sobreposicao": 3448,
+    "area_total_em_conflito_ha": 11616.04,
+    "geometrias_topologicamente_invalidas": 0,
+    "divergencia_area_gt_5pct": 0,
+    "imoveis_aguardando_notificacao": 305,
+    "imoveis_aguardando_analise": 2424,
+    "imoveis_em_conformidade": 1408
+  },
+  "distribuicao_status": {
+    "AT": 4452,
+    "PE": 11
+  },
+  "distribuicao_condicao": {
+    "Analisado, aguardando atendimento a notificacao": 305,
+    "Aguardando analise": 2424,
+    "Aguardando analise, apos revisao ou atendimento da notificacao": 82,
+    "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 164,
+    "Em analise": 80,
+    "Analisado, em conformidade com a Lei n 12.651/2012": 1361,
+    "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 47
+  },
+  "funil_por_municipio": {
+    "Cornelio Procopio": {
+      "total": 971,
+      "pequenos_ate_4mf": 798,
+      "com_sobreposicao": 788,
+      "topologia_invalida": 0,
+      "condicoes": {
+        "Analisado, aguardando atendimento a notificacao": 76,
+        "Aguardando analise": 491,
+        "Aguardando analise, apos revisao ou atendimento da notificacao": 20,
+        "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 54,
+        "Em analise": 27,
+        "Analisado, em conformidade com a Lei n 12.651/2012": 279,
+        "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 24
+      }
+    },
+    "Santa Mariana": {
+      "total": 628,
+      "pequenos_ate_4mf": 516,
+      "com_sobreposicao": 522,
+      "topologia_invalida": 0,
+      "condicoes": {
+        "Aguardando analise": 318,
+        "Analisado, em conformidade com a Lei n 12.651/2012": 199,
+        "Analisado, aguardando atendimento a notificacao": 45,
+        "Aguardando analise, apos revisao ou atendimento da notificacao": 17,
+        "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 31,
+        "Em analise": 15,
+        "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 3
+      }
+    },
+    "Bandeirantes": {
+      "total": 1607,
+      "pequenos_ate_4mf": 1516,
+      "com_sobreposicao": 1441,
+      "topologia_invalida": 0,
+      "condicoes": {
+        "Analisado, em conformidade com a Lei n 12.651/2012": 523,
+        "Aguardando analise": 872,
+        "Em analise": 22,
+        "Analisado, aguardando atendimento a notificacao": 125,
+        "Aguardando analise, apos revisao ou atendimento da notificacao": 22,
+        "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 7,
+        "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 36
+      }
+    },
+    "Urai": {
+      "total": 864,
+      "pequenos_ate_4mf": 812,
+      "com_sobreposicao": 792,
+      "topologia_invalida": 0,
+      "condicoes": {
+        "Aguardando analise": 516,
+        "Analisado, em conformidade com a Lei n 12.651/2012": 248,
+        "Analisado, aguardando atendimento a notificacao": 39,
+        "Aguardando analise, apos revisao ou atendimento da notificacao": 17,
+        "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 12,
+        "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 25,
+        "Em analise": 7
+      }
+    },
+    "Nova Fatima": {
+      "total": 393,
+      "pequenos_ate_4mf": 333,
+      "com_sobreposicao": 334,
+      "topologia_invalida": 0,
+      "condicoes": {
+        "Em analise": 9,
+        "Aguardando analise": 227,
+        "Analisado, aguardando atendimento a notificacao": 20,
+        "Aguardando analise, apos revisao ou atendimento da notificacao": 6,
+        "Analisado, em conformidade com a Lei n 12.651/2012": 112,
+        "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 18,
+        "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 1
+      }
+    }
+  },
+  "top_10_sobreposicoes": [
+    {
+      "car_a": "PR-4123907-00EB82FDBC5346518B2E9B0471E367EC",
+      "car_b": "PR-4123907-4FCB3D50FF754C75B719CB55801217D0",
+      "muni_a": "Santa Mariana",
+      "muni_b": "Santa Mariana",
+      "mf_a": 36.9204,
+      "mf_b": 36.9204,
+      "overlap_ha": 665.293,
+      "pct_a": 100.0,
+      "pct_b": 100.0
+    },
+    {
+      "car_a": "PR-4123907-3D11A7DB448B46E5A75D9AA670B60055",
+      "car_b": "PR-4123907-9A5287F6FCC14F1E8A04C618070BC4A1",
+      "muni_a": "Santa Mariana",
+      "muni_b": "Santa Mariana",
+      "mf_a": 26.4627,
+      "mf_b": 25.6561,
+      "overlap_ha": 454.62,
+      "pct_a": 95.34,
+      "pct_b": 98.34
+    },
+    {
+      "car_a": "PR-4106407-A3ADE15031984D6990979954CDC0A537",
+      "car_b": "PR-4106407-94C2C80134734DC99CF8920F40453755",
+      "muni_a": "Cornelio Procopio",
+      "muni_b": "Cornelio Procopio",
+      "mf_a": 37.6688,
+      "mf_b": 16.1351,
+      "overlap_ha": 287.488,
+      "pct_a": 42.35,
+      "pct_b": 98.88
+    },
+    {
+      "car_a": "PR-4123907-7D1CBE798CCC48928410FC06C870ED2B",
+      "car_b": "PR-4123907-2D03D135916B4F6B86F7BD655B279E70",
+      "muni_a": "Santa Mariana",
+      "muni_b": "Santa Mariana",
+      "mf_a": 44.4267,
+      "mf_b": 15.4669,
+      "overlap_ha": 278.641,
+      "pct_a": 34.8,
+      "pct_b": 99.96
+    },
+    {
+      "car_a": "PR-4106407-B14F436D01C74743BFA1F71E5819FD95",
+      "car_b": "PR-4106407-64C6F9BCB2CD42FC864F039758C47C35",
+      "muni_a": "Cornelio Procopio",
+      "muni_b": "Cornelio Procopio",
+      "mf_a": 13.0428,
+      "mf_b": 13.0885,
+      "overlap_ha": 228.408,
+      "pct_a": 97.19,
+      "pct_b": 96.85
+    },
+    {
+      "car_a": "PR-4123907-7D1CBE798CCC48928410FC06C870ED2B",
+      "car_b": "PR-4123907-DD8320B4350C4AD0970A5A1A9405BE1C",
+      "muni_a": "Santa Mariana",
+      "muni_b": "Santa Mariana",
+      "mf_a": 44.4267,
+      "mf_b": 11.7983,
+      "overlap_ha": 212.022,
+      "pct_a": 26.48,
+      "pct_b": 99.73
+    },
+    {
+      "car_a": "PR-4123907-3240D370B2CA49ADBBED401E306EFC6E",
+      "car_b": "PR-4123907-DDFAE066805247FDB297E77571AA026C",
+      "muni_a": "Santa Mariana",
+      "muni_b": "Santa Mariana",
+      "mf_a": 10.7572,
+      "mf_b": 10.7835,
+      "overlap_ha": 185.916,
+      "pct_a": 95.91,
+      "pct_b": 95.68
+    },
+    {
+      "car_a": "PR-4123907-7D1CBE798CCC48928410FC06C870ED2B",
+      "car_b": "PR-4123907-0D222A5B5B764DC8A2FFAB9D4E0B2670",
+      "muni_a": "Santa Mariana",
+      "muni_b": "Santa Mariana",
+      "mf_a": 44.4267,
+      "mf_b": 9.1576,
+      "overlap_ha": 164.259,
+      "pct_a": 20.52,
+      "pct_b": 99.54
+    },
+    {
+      "car_a": "PR-4106407-81E6AB1631454D18ADDEED9917A6CF20",
+      "car_b": "PR-4106407-DA6EDFBE009E49EAAABC4E92E7BA2942",
+      "muni_a": "Cornelio Procopio",
+      "muni_b": "Cornelio Procopio",
+      "mf_a": 7.9012,
+      "mf_b": 7.9012,
+      "overlap_ha": 142.374,
+      "pct_a": 100.0,
+      "pct_b": 100.0
+    },
+    {
+      "car_a": "PR-4123907-00EB82FDBC5346518B2E9B0471E367EC",
+      "car_b": "PR-4123907-F2538A347E5D47E7A14CFD880067CD01",
+      "muni_a": "Santa Mariana",
+      "muni_b": "Santa Mariana",
+      "mf_a": 36.9204,
+      "mf_b": 7.5829,
+      "overlap_ha": 136.638,
+      "pct_a": 20.54,
+      "pct_b": 100.0
+    }
+  ]
+}

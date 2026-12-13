@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenCAR Engine — Acesso Granular e Gargalos do CAR (InovaCAR D3)</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --warn: #f59e0b; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { padding: 16px 24px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header span { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+    main { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px 24px; max-width: 1500px; margin: auto; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border-radius: 10px; padding: 16px; border: 1px solid #334155; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+    select, input { width: 100%; padding: 8px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: var(--text); }
+    .btns { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    button { cursor: pointer; border: 0; border-radius: 6px; padding: 9px 12px; font-weight: 600; background: var(--accent); color: #052e16; }
+    button.sec { background: #334155; color: var(--text); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .kpi .v { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+    .kpi .l { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    #map { width: 100%; height: 460px; border-radius: 10px; border: 1px solid #334155; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #064e3b; color: #6ee7b7; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>OpenCAR Engine — Acesso Granular ao CAR (OGC API - Features)</h1>
+      <span>Prova de Conceito — InovaCAR Ciclo 1 (Desafio 3) · 100% Dados Públicos Reais (IAT-PR) · Sem Dados Pessoais (LGPD)</span>
+    </div>
+    <div>
+      <a href="/docs" style="color:#38bdf8;text-decoration:none;font-weight:600;">OpenAPI / Swagger →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2 style="margin-top:0;font-size:1rem;">Filtros Granulares Pré-Download</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
+        Em vez de baixar arquivos gigantes do estado inteiro, filtre no backend antes de trafegar bytes.
+      </p>
+      <label for="municipio">Município</label>
+      <select id="municipio">
+        <option value="">Todos (5 municípios reais — 4.463 imóveis)</option>
+        <option value="Cornelio Procopio" selected>Cornélio Procópio (971)</option>
+        <option value="Bandeirantes">Bandeirantes (1.607)</option>
+        <option value="Urai">Uraí (864)</option>
+        <option value="Santa Mariana">Santa Mariana (628)</option>
+        <option value="Nova Fatima">Nova Fátima (393)</option>
+      </select>
+
+      <label for="condicao">Etapa / Condição no Ciclo de Vida</label>
+      <select id="condicao">
+        <option value="">Todas as condições</option>
+        <option value="aguardando atendimento a notificacao" selected>Aguardando atendimento à notificação</option>
+        <option value="Aguardando analise">Aguardando análise</option>
+        <option value="em conformidade">Em conformidade (Lei 12.651)</option>
+        <option value="aguardando regularizacao">Aguardando regularização (PRA)</option>
+      </select>
+
+      <label for="max_mf">Módulos Fiscais (máximo)</label>
+      <input id="max_mf" type="number" step="0.5" value="4" placeholder="Ex.: 4 (pequeno produtor)" />
+
+      <label for="sobreposicao">Sobreposição com Vizinhos</label>
+      <select id="sobreposicao">
+        <option value="">Qualquer</option>
+        <option value="true">Somente com sobreposição detectada</option>
+        <option value="false">Sem sobreposição</option>
+      </select>
+
+      <div class="btns">
+        <button onclick="consultar()">Consultar na API</button>
+        <button class="sec" onclick="baixar('geojson')">GeoJSON</button>
+        <button class="sec" onclick="baixar('parquet')">GeoParquet</button>
+        <button class="sec" onclick="baixar('csv')">CSV</button>
+      </div>
+
+      <hr style="border:0;border-top:1px solid #334155;margin:18px 0;" />
+      <h3 style="margin:0 0 8px 0;font-size:0.95rem;">Economia Real Nesta Consulta</h3>
+      <div id="liveStats" style="font-size:0.85rem;color:var(--muted);">Clique em "Consultar na API".</div>
+    </section>
+
+    <section>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kMatched">—</div><div class="l">Imóveis filtrados</div></div>
+        <div class="kpi"><div class="v" id="kLatency">—</div><div class="l">Latência no backend</div></div>
+        <div class="kpi"><div class="v" id="kPayload">—</div><div class="l">Payload trafegado</div></div>
+        <div class="kpi"><div class="v" id="kSaving">—</div><div class="l">Economia vs download bruto</div></div>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h2 style="margin:0 0 6px 0;font-size:1rem;">Dashboard Gerencial de Gargalos (MGI / SFB)</h2>
+        <p style="margin:0;font-size:0.8rem;color:var(--muted);">Funil real calculado instantaneamente via DuckDB sobre os 5 municípios auditados.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Município</th><th>Total</th><th>≤ 4 MF</th><th>Aguard. Análise</th>
+              <th>Aguard. Notificação</th><th>Conformes</th><th>Score Médio</th>
+            </tr>
+          </thead>
+          <tbody id="gargalosBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BASELINE_BYTES = {
+      "": 5322800,
+      "Cornelio Procopio": 1586000,
+      "Bandeirantes": 1455500,
+      "Urai": 819200,
+      "Santa Mariana": 839680,
+      "Nova Fatima": 471040,
+    };
+
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: {
+        version: 8,
+        sources: { osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© OpenStreetMap' } },
+        layers: [{ id: 'osm', type: 'raster', source: 'osm' }]
+      },
+      center: [-50.65, -23.18],
+      zoom: 10
+    });
+
+    function buildQuery(fmt = 'geojson') {
+      const p = new URLSearchParams();
+      const m = document.getElementById('municipio').value;
+      const c = document.getElementById('condicao').value;
+      const mf = document.getElementById('max_mf').value;
+      const ov = document.getElementById('sobreposicao').value;
+      if (m) p.set('municipio', m);
+      if (c) p.set('condicao_contem', c);
+      if (mf) p.set('max_mod_fiscal', mf);
+      if (ov) p.set('apenas_sobreposicao', ov);
+      p.set('f', fmt);
+      p.set('limit', '1500');
+      return `/ogc/collections/imoveis/items?${p.toString()}`;
+    }
+
+    function baixar(fmt) {
+      window.open(buildQuery(fmt), '_blank');
+    }
+
+    async function consultar() {
+      const url = buildQuery('geojson');
+      const muni = document.getElementById('municipio').value;
+      const resp = await fetch(url);
+      const rawText = await resp.text();
+      const data = JSON.parse(rawText);
+      const bytes = new Blob([rawText]).size;
+      const baseBytes = BASELINE_BYTES[muni] || 5322800;
+      const saving = Math.max(0, (1 - bytes / baseBytes) * 100).toFixed(1);
+
+      document.getElementById('kMatched').textContent = data.numberMatched;
+      document.getElementById('kLatency').textContent = `${data.queryTimeMs} ms`;
+      document.getElementById('kPayload').textContent = `${(bytes / 1024).toFixed(1)} KB`;
+      document.getElementById('kSaving').textContent = `${saving}%`;
+      document.getElementById('liveStats').innerHTML =
+        `Baseline tradicional: <b>${(baseBytes/1024).toFixed(0)} KB</b> → OpenCAR: <b>${(bytes/1024).toFixed(1)} KB</b>.<br/>` +
+        `Endpoint OGC: <code>${url}</code>`;
+
+      if (map.getSource('imoveis')) {
+        map.getSource('imoveis').setData(data);
+      } else {
+        map.addSource('imoveis', { type: 'geojson', data });
+        map.addLayer({ id: 'imoveis-fill', type: 'fill', source: 'imoveis', paint: { 'fill-color': '#10b981', 'fill-opacity': 0.35 } });
+        map.addLayer({ id: 'imoveis-line', type: 'line', source: 'imoveis', paint: { 'line-color': '#059669', 'line-width': 1.5 } });
+      }
+      if (data.features.length > 0) {
+        const bounds = new maplibregl.LngLatBounds();
+        data.features.forEach(ft => {
+          const coords = ft.geometry.type === 'Polygon' ? ft.geometry.coordinates[0] : ft.geometry.coordinates[0][0];
+          coords.forEach(pt => bounds.extend(pt));
+        });
+        map.fitBounds(bounds, { padding: 30, maxZoom: 13 });
+      }
+    }
+
+    async function carregarGargalos() {
+      const r = await fetch('/v1/gargalos');
+      const d = await r.json();
+      const body = document.getElementById('gargalosBody');
+      body.innerHTML = d.municipios.map(m => `
+        <tr>
+          <td><b>${m.municipio}</b></td>
+          <td>${m.total_imoveis}</td>
+          <td>${m.pequenos_4mf} (${(100*m.pequenos_4mf/m.total_imoveis).toFixed(0)}%)</td>
+          <td>${m.aguardando_analise}</td>
+          <td><span class="pill">${m.aguardando_notificacao}</span></td>
+          <td>${m.em_conformidade}</td>
+          <td>${m.score_medio_qualidade}/100</td>
+        </tr>
+      `).join('');
+    }
+
+    map.on('load', () => { carregarGargalos(); consultar(); });
+  </script>
+</body>
+</html>
