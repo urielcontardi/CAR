@@ -13,16 +13,15 @@
 > Mas olha o que descobrimos testando os sistemas oficiais ao vivo: o GeoServer federal do SICAR derrubou nossa conexão em 40 milissegundos. De 12 portais estaduais que sondamos nas 5 regiões, 7 falharam ou exigem protocolos incompatíveis — e quem precisa filtrar 50 fazendas acaba obrigado a baixar arquivos gigantes do estado inteiro, sobrecarregando o sistema público."
 >
 > **[0:25–1:00 · A SOLUÇÃO — SEM JARGÃO]**  
-> "É por isso que criamos o **OpenCAR Engine**, um barramento 100% em código aberto que transforma o acesso ao CAR seguindo o padrão que já funciona na Holanda e na Nova Zelândia.  
-> Em vez de baixar o oceano inteiro para achar um peixe, o pesquisador, fiscal ou banco pede exatamente o recorte que precisa — por município, bioma, tamanho do imóvel, pendência ou conflito de divisa — e recebe pronto em milissegundos, sem expor nenhum dado pessoal, 100% conforme a LGPD.  
-> E para quem monitora mensalmente, nosso módulo **CAR Delta** entrega apenas os imóveis que mudaram entre duas versões. Já para o MGI e o SFB, um painel gerencial mostra exatamente em qual etapa cada estado está engarrafado."
+> "É por isso que criamos o **OpenCAR Engine**, um barramento 100% em código aberto no padrão que já funciona na Holanda e na Nova Zelândia — com um diferencial único para o Brasil: o **Semáforo Instantâneo de Crédito Rural (CMN)**.  
+> Em vez de baixar centenas de megabytes de 5 órgãos separados e cruzar na mão, o banco, fiscal ou pesquisador faz **uma única consulta padronizada OGC** e recebe em milissegundos os imóveis já cruzados contra **Embargos do IBAMA**, **Desmatamento PRODES do INPE** e **Terras Indígenas da FUNAI** — sem expor nenhum dado pessoal, 100% LGPD, com módulo **CAR Delta** e painel de gargalos para o MGI e o SFB."
 >
 > **[1:00–1:50 · PROVAS REAIS MEDIDAS HOJE]**  
-> "Isso não é uma ideia no slide — já está rodando sobre **8.463 imóveis reais de 5 estados em 4 regiões e 3 biomas**: Paraná, Espírito Santo, Acre, Mato Grosso e Rondônia.  
-> Na nossa auditoria real, descobrimos que **81,8% dos imóveis da amostra no Acre** e **54,4% no Paraná** têm sobreposição crítica acima de 5% da área.  
-> E nos nossos benchmarks reproduzíveis, com 100% de paridade contra o dado oficial:  
-> - Reduzimos a banda trafegada entre **78,7% e 99,98%** — com respostas em **37 a 65 milissegundos**;  
-> - Sob **50 usuários simultâneos**, simulando pico de Plano Safra, mantivemos **100% de sucesso em 0,82 segundo**, derrubando o tráfego de **218 megabytes para apenas 6 megabytes** — **97,2% menos carga**."
+> "Isso não é slide — já está no ar em `car-d3.contardi.dev` rodando sobre **16.457 imóveis reais em 9 estados, cobrindo todas as 5 regiões e 4 biomas do Brasil**, compactados em apenas **6,65 megabytes**.  
+> Cruzamos esses 16.457 imóveis contra **3.500 Embargos do IBAMA, 3.012 polígonos do PRODES e 107 Terras Indígenas da FUNAI** e encontramos ao vivo **355 imóveis com impedimento real de crédito** — 275 embargos, 80 desmatamentos PRODES e 20 em Terras Indígenas.  
+> E nos benchmarks reproduzíveis com 100% de paridade:  
+> - Economizamos de **78,7% a 99,98% de banda** com respostas em milissegundos;  
+> - Sob **50 usuários simultâneos**, mantivemos **100% de sucesso (zero erros) em 1,05 segundo**, cortando o tráfego de **218 para 8,6 megabytes** — **96,1% menos carga**."
 >
 > **[1:50–2:25 · ESCALA & VIABILIDADE PÚBLICA]**  
 > "Como o núcleo é 100% código aberto, interoperável com QGIS e sistemas bancários via padrão OGC, e armazena dados em formato colunar compactado que reduz em 70% o tamanho em disco, o custo de operação para o setor público é mínimo — sem nenhuma licença proprietária e sem *vendor lock-in*."
@@ -42,13 +41,12 @@
 > "O **RefCAR-EO** quebra esse ciclo de dois anos com uma virada simples: em vez de remapear um estado inteiro do zero toda vez, nosso pipeline 100% aberto e gratuito detecta automaticamente **apenas onde o território realmente mudou** e concentra o processamento só nessas áreas.  
 > Ele combina imagens gratuitas do Sentinel-2 com remoção automática de nuvens e as cenas brasileiras de **2 metros de resolução do CBERS-4A no Brazil Data Cube do INPE** — atingindo o padrão cartográfico **PEC-PCD Classe A** na escala da Análise Dinamizada, com **zero reais de licença** e zero dependência de software proprietário."
 >
-> **[1:05–1:55 · PROVAS REAIS EM 3 BIOMAS]**  
-> "Já executamos o RefCAR-EO ao vivo sobre **27.183 hectares reais em 3 biomas do Brasil** — Amazônia Legal em Rondônia, Cerrado no Mato Grosso e Mata Atlântica no Paraná.  
+> **[1:05–1:55 · PROVAS REAIS EM 3 BIOMAS + FILA DA ANALISTA LUANA]**  
+> "Já executamos o RefCAR-EO ao vivo em `car-d2.contardi.dev` sobre **27.183 hectares reais em 3 biomas** — Amazônia (RO), Cerrado (MT) e Mata Atlântica (PR).  
 > Em todos os 3 biomas:  
-> - Geramos mosaicos **100% livres de nuvens** em menos de dois minutos por recorte;  
-> - Confirmamos **5 cenas gratuitas recentes de 2 metros do CBERS-4A do INPE** em cada região;  
-> - E provamos que, em média, **96,56% do território não precisa ser remapeado** — a analista foca apenas nos 3,4% com mudança real, já exportados como polígonos OGC prontos para o SICAR.  
-> Na validação rigorosa contra a base oficial aprovada da SEDAM em Rondônia, com separação espacial estrita, alcançamos **97,17% de acurácia global** e relatório automático de confiança."
+> - Geramos mosaicos **100% livres de nuvens** e confirmamos **5 cenas gratuitas de 2 metros do CBERS-4A do INPE** em cada região;  
+> - Provamos que **96,56% do território não precisa ser remapeado** — e ao auditar **29 imóveis aprovados reais da SEDAM em Rondônia** contra base antiga, PRODES e Sentinel-2, **poupamos 79,3% dos imóveis da fila manual da analista**, priorizando apenas 6 com base defasada — inclusive um imóvel com **0,95 hectare de supressão nova ainda fora do PRODES**.  
+> Na validação científica rigorosa com holdout espacial, alcançamos **97,17% de acurácia global**."
 >
 > **[1:55–2:45 · ESCALA, CUSTO ZERO & FASE 2]**  
 > "Sem licença comercial, 100% auditável e pronto para integrar PRODES e DETER, o RefCAR-EO devolve velocidade e segurança jurídica aos órgãos estaduais. Na Fase 2, queremos escalar para municípios inteiros com a FBDS, o MGI e as equipes estaduais. Obrigado."
@@ -59,11 +57,11 @@
 
 > **[0:00–0:25 · A DOR REAL DO PEQUENO PRODUTOR]**  
 > "Mais de 80% do CAR pertence a pequenos agricultores familiares de até 4 módulos fiscais — e cerca de 600 mil cadastros já analisados estão parados sem resposta.  
-> Na nossa auditoria real de 8.463 imóveis em 5 estados, descobrimos o tamanho exato dessa trava: **54% dos imóveis no Paraná e 82% no Acre têm sobreposição crítica de divisa com vizinhos**. E quando a notificação chega, ela vem em juridiquês de nível universitário, sem funcionar offline na roça."
+> Na nossa auditoria real de **16.457 imóveis em 9 estados nas 5 regiões**, descobrimos o tamanho exato dessa trava: **54% dos imóveis no Paraná e 82% no Acre têm sobreposição crítica de divisa com vizinhos**. E quando a notificação chega, ela vem em juridiquês de nível universitário, sem funcionar offline na roça."
 >
 > **[0:25–1:05 · A SOLUÇÃO DENTRO DO MIR — SEM APP PARALELO E SEM CHATBOT GENÉRICO]**  
-> "Por isso não criamos mais um chatbot solto nem um aplicativo paralelo. Criamos o **MIR-Concilia**: um módulo aberto, no Design System Gov.br, feito para plugar direto no **Meu Imóvel Rural** e funcionar **100% sem internet**.  
-> Ele roda um motor jurídico determinístico da Lei 12.651 — sem IA inventando lei — que traduz na hora os direitos do pequeno produtor no Artigo 67 e na escadinha do Artigo 61-A, lê tudo em voz alta offline e mostra no mapa só a faixa vermelha de conflito com o vizinho, gerando um convite simples de conciliação pelo WhatsApp antes do protocolo oficial."
+> "Por isso não criamos mais um chatbot solto nem um aplicativo paralelo. Criamos o **MIR-Concilia** (ao vivo em `car1.contardi.dev`): um módulo aberto, no Design System Gov.br, feito para plugar direto no **Meu Imóvel Rural** e funcionar **100% sem internet** — inclusive validando arquivos `.geojson` direto no celular.  
+> Ele roda um motor jurídico determinístico da Lei 12.651 — zero IA inventando lei — que traduz na hora os direitos do pequeno produtor no Artigo 67 e no Artigo 61-A, lê em voz alta offline e oferece um simulador simples de **conciliação de divisa com o vizinho** (de 20% até 0% de conflito) com convite pelo WhatsApp antes do protocolo no MIR."
 >
 > **[1:05–1:55 · PROVAS REAIS MEDIDAS]**  
 > "Validamos o protótipo com casos reais do Paraná e do Acre e medimos dois saltos concretos:  

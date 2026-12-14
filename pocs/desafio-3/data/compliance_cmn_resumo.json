@@ -1,154 +1,42 @@
 {
-  "atualizado_em_utc": "2026-12-13T23:31:14.833962+00:00",
-  "total_imoveis": 8463,
+  "atualizado_em_utc": "2026-12-13T23:44:22.410151+00:00",
+  "total_imoveis": 16457,
   "ufs": [
     "AC",
     "ES",
+    "MA",
+    "MG",
     "MT",
+    "PA",
+    "PI",
     "PR",
     "RO"
   ],
   "regioes": [
     "Centro-Oeste",
+    "Nordeste",
     "Norte",
     "Sudeste",
     "Sul"
   ],
-  "semaforo_cmn": {
-    "ATENCAO_PENDENCIA_DIVISA": 3543,
-    "APTO_SEM_IMPEDIMENTO": 4651,
-    "IMPEDIMENTO_CMN": 269
-  },
-  "com_embargo_ibama": 213,
-  "com_desmatamento_prodes": 58,
-  "com_terra_indigena_funai": 16,
-  "top_10_impedimentos_reais": [
-    {
-      "cod_imovel": "MT-5101902-1C54F6D13C8D428A80939DD852FCA769",
-      "uf": "MT",
-      "municipio": "Brasnorte",
-      "bioma": "Cerrado / Amazonia",
-      "motivos": [
-        "Terra Indigena FUNAI (Terra Indigena FUNAI · 8928.2 ha)"
-      ],
-      "emb_ha": 0.0,
-      "prodes_ha": 0.0,
-      "ti_ha": 8928.16
-    },
-    {
-      "cod_imovel": "MT-5107743-A06EB7C82F99458FB95378F33010BA32",
-      "uf": "MT",
-      "municipio": "Santa Cruz do Xingu",
-      "bioma": "Cerrado / Amazonia",
-      "motivos": [
-        "Embargo IBAMA (1x · 17.7 ha)",
-        "Terra Indigena FUNAI (Terra Indigena FUNAI · 5706.9 ha)"
-      ],
-      "emb_ha": 17.67,
-      "prodes_ha": 0.0,
-      "ti_ha": 5706.92
-    },
-    {
-      "cod_imovel": "AC-1200013-EA75AFC1A3134BF49264B4394AB13434",
-      "uf": "AC",
-      "municipio": "Acrelandia",
-      "bioma": "Amazonia",
-      "motivos": [
-        "Embargo IBAMA (64x · 1405.7 ha)",
-        "Desmatamento PRODES/INPE (171.6 ha · 2024)"
-      ],
-      "emb_ha": 1405.74,
-      "prodes_ha": 171.6,
-      "ti_ha": 0.0
-    },
-    {
-      "cod_imovel": "AC-1200013-D40AE5FAC5C0436B97D11889853A502C",
-      "uf": "AC",
-      "municipio": "Acrelandia",
-      "bioma": "Amazonia",
-      "motivos": [
-        "Embargo IBAMA (31x · 765.5 ha)",
-        "Desmatamento PRODES/INPE (69.4 ha · 2025)"
-      ],
-      "emb_ha": 765.52,
-      "prodes_ha": 69.45,
-      "ti_ha": 0.0
-    },
-    {
-      "cod_imovel": "AC-1200013-38C585EEE1274FBDBA57FCA942E9D48F",
-      "uf": "AC",
-      "municipio": "Acrelandia",
-      "bioma": "Amazonia",
-      "motivos": [
-        "Embargo IBAMA (28x · 256.1 ha)",
-        "Desmatamento PRODES/INPE (50.7 ha · 2021)"
-      ],
-      "emb_ha": 256.11,
-      "prodes_ha": 50.73,
-      "ti_ha": 0.0
-    },
-    {
-      "cod_imovel": "MT-5105150-41D97F5148FC4D28990A276114A26610",
-      "uf": "MT",
-      "municipio": "Juína",
-      "bioma": "Cerrado / Amazonia",
-      "motivos": [
-        "Embargo IBAMA (1x · 190.2 ha)"
-      ],
-      "emb_ha": 190.22,
-      "prodes_ha": 0.0,
-      "ti_ha": 0.0
-    },
-    {
-      "cod_imovel": "AC-1200013-3FA22235433E4725969D1C3AEF755777",
-      "uf": "AC",
-      "municipio": "Acrelandia",
-      "bioma": "Amazonia",
-      "motivos": [
-        "Embargo IBAMA (9x · 154.9 ha)",
-        "Desmatamento PRODES/INPE (10.1 ha · 2021)"
-      ],
-      "emb_ha": 154.9,
-      "prodes_ha": 10.1,
-      "ti_ha": 0.0
-    },
-    {
-      "cod_imovel": "AC-1200013-23C447F52491412E8EC75D6F49C54B9F",
-      "uf": "AC",
-      "municipio": "Acrelandia",
-      "bioma": "Amazonia",
-      "motivos": [
-        "Embargo IBAMA (1x · 138.9 ha)"
-      ],
-      "emb_ha": 138.92,
-      "prodes_ha": 0.0,
-      "ti_ha": 0.0
-    },
-    {
-      "cod_imovel": "RO-1100015-09718619B5CF45B79F422923FA76687E",
-      "uf": "RO",
-      "municipio": "Alta Floresta D'Oeste",
-      "bioma": "Amazonia",
-      "motivos": [
-        "Terra Indigena FUNAI (Terra Indigena FUNAI · 116.7 ha)"
-      ],
-      "emb_ha": 0.0,
-      "prodes_ha": 0.0,
-      "ti_ha": 116.72
-    },
-    {
-      "cod_imovel": "AC-1200013-099B66FD8CB447D4ACDA7A7DD8E4FBC6",
-      "uf": "AC",
-      "municipio": "Acrelandia",
-      "bioma": "Amazonia",
-      "motivos": [
-        "Embargo IBAMA (4x · 98.6 ha)",
-        "Desmatamento PRODES/INPE (16.5 ha · 2023)"
-      ],
-      "emb_ha": 98.56,
-      "prodes_ha": 16.5,
-      "ti_ha": 0.0
-    }
+  "biomas": [
+    "Amazonia",
+    "Caatinga / Cerrado",
+    "Cerrado / Amazonia",
+    "Cerrado / Mata Atlantica",
+    "Mata Atlantica"
   ],
-  "tempo_processamento_s": 3.0
+  "parquet_mb": 6.65,
+  "semaforo_cmn": {
+    "ATENCAO_PENDENCIA_DIVISA": 5289,
+    "APTO_SEM_IMPEDIMENTO": 10813,
+    "IMPEDIMENTO_CMN": 355
+  },
+  "com_embargo_ibama": 275,
+  "com_desmatamento_prodes": 80,
+  "com_terra_indigena_funai": 20,
+  "total_embargos_indexados": 3500,
+  "total_prodes_indexados": 3012,
+  "total_tis_indexadas": 107,
+  "tempo_s": 25.38
 }

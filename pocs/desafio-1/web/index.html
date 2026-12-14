@@ -104,8 +104,11 @@
           </select>
         </div>
         <div>
-          <label for="fileUpload" style="display:block;font-weight:700;margin-bottom:4px;">Ou testar com arquivo GeoJSON próprio (client-side):</label>
+          <label for="fileUpload" style="display:block;font-weight:700;margin-bottom:4px;">Ou testar com arquivo GeoJSON próprio (100% offline no navegador):</label>
           <input type="file" id="fileUpload" accept=".geojson,.json" onchange="carregarGeoJsonLocal(event)" />
+          <div style="margin-top:6px;font-size:0.84rem;">
+            <a href="./amostra_real_bandeirantes_pr.geojson" download style="color:var(--gov-blue);font-weight:700;">⬇ Baixar GeoJSON real de teste (Bandeirantes/PR — 8,16 ha · LGPD)</a>
+          </div>
         </div>
       </div>
     </section>
@@ -230,10 +233,14 @@
           const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
           const scale = Math.min(500 / Math.max(maxx - minx, 1e-6), 200 / Math.max(maxy - miny, 1e-6));
           const pts = coords.map(p => `${(30 + (p[0] - minx) * scale).toFixed(1)},${(220 - (p[1] - miny) * scale).toFixed(1)}`).join(" ");
+          const props = feat.properties || {};
+          const mf = Number(props.modulos_fiscais ?? props.mod_fiscal ?? 0);
+          const ha = Number(props.area_ha ?? props.num_area ?? 0);
+          const regraTxt = mf > 0 && mf <= 4 ? ` · Enquadrado na Lei 12.651 Art. 67 (≤4 MF: ${mf} MF / ${ha} ha)` : "";
           document.getElementById("svgMapa").innerHTML =
             `<polygon points="${pts}" fill="#22C55E" fill-opacity="0.4" stroke="#15803D" stroke-width="3" />` +
-            `<text x="280" y="25" text-anchor="middle" fill="#14532D" font-weight="800" font-size="14">✅ Arquivo "${file.name}" validado 100% offline (${coords.length} vértices)!</text>`;
-          document.getElementById("feedbackAcao").textContent = `✅ GeoJSON "${file.name}" lido e validado localmente sem enviar dados para nenhum servidor externo.`;
+            `<text x="280" y="25" text-anchor="middle" fill="#14532D" font-weight="800" font-size="14">✅ "${file.name}" validado 100% offline (${coords.length} vértices)!</text>`;
+          document.getElementById("feedbackAcao").textContent = `✅ GeoJSON "${file.name}" lido e validado localmente sem enviar dados para servidor externo${regraTxt}.`;
         } catch (err) {
           document.getElementById("feedbackAcao").textContent = "❌ Não foi possível ler esse arquivo como GeoJSON válido.";
         }

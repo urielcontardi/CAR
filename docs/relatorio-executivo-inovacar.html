@@ -60,8 +60,8 @@
   <header class="hero">
     <div class="wrap">
       <span class="tag">InovaCAR · Ciclo 1 · Edital nº 299/2026 (MGI · FBDS · Enap · Noruega/NICFI)</span>
-      <h1>Relatório Executivo de Provas, PoCs e Plano de Escala</h1>
-      <p>Diagnóstico baseado em evidências primárias de 8.463 imóveis reais em 5 estados, 27.183 hectares processados via satélite gratuito em 3 biomas e estratégia para maximizar pontuação nos critérios de peso 2 (Aderência + Capacidade).</p>
+      <h1>Relatório Executivo de Provas, PoCs e Diferencial Vencedor (V2)</h1>
+      <p>Diagnóstico baseado em evidências primárias de <strong>16.457 imóveis reais em 9 estados (5/5 regiões · 4 biomas)</strong> cruzados contra IBAMA, INPE PRODES e FUNAI, <strong>27.183 hectares</strong> processados via satélite gratuito em 3 biomas e 3 PoCs ao vivo desenhadas para nota máxima em Aderência (peso 2) e Capacidade (peso 2).</p>
       <div class="meta-bar">
         <div><strong>Corte:</strong> 13/12/2026</div>
         <div><strong>Prazo Oficial Fase 1:</strong> 22/01/2027 (meta interna: 20/01)</div>
@@ -73,67 +73,51 @@
 
   <main class="wrap">
     <section class="kpis">
-      <div class="kpi"><div class="num">8.463</div><div class="lbl">Imóveis reais auditados em 5 UFs, 4 regiões e 3 biomas</div></div>
-      <div class="kpi"><div class="num">-97,2%</div><div class="lbl">Redução real de banda sob 50 usuários simultâneos (D3)</div></div>
-      <div class="kpi"><div class="num">96,56%</div><div class="lbl">Média de território poupado em 3 biomas · 27.183 ha (D2)</div></div>
-      <div class="kpi"><div class="num">+59,1 pts</div><div class="lbl">Ganho real no Índice Flesch pt-BR + 100% WCAG AA (D1)</div></div>
+      <div class="kpi"><div class="num">16.457</div><div class="lbl">Imóveis reais auditados em 9 UFs · 5/5 regiões · 4 biomas (6,65 MB)</div></div>
+      <div class="kpi"><div class="num">355 CMN</div><div class="lbl">Impedimentos reais (275 IBAMA · 80 PRODES · 20 TIs) · -96,1% banda (D3)</div></div>
+      <div class="kpi"><div class="num">79,3% / 96,6%</div><div class="lbl">Imóveis poupados na fila Luana / área poupada em 3 biomas · R$ 0,00 (D2)</div></div>
+      <div class="kpi"><div class="num">+59,1 pts</div><div class="lbl">Ganho real no Índice Flesch pt-BR + 100% WCAG 2.2 AA offline (D1)</div></div>
     </section>
 
     <h2>1. As 3 Dores Provadas com Evidência Real — e Nossa Resposta</h2>
     <div class="grid-3">
       <article class="card d3">
         <span class="pill blue">Desafio 3 · Prioridade #1</span>
-        <h3>OpenCAR Engine</h3>
-        <p><strong>A dor provada:</strong> GeoServer federal recusa conexão em 40ms; 7 de 12 portais estaduais falharam ou usam esquemas incompatíveis; bancos e fiscais precisam baixar arquivos gigantes para filtrar poucos imóveis.</p>
-        <p><strong>O alívio medido:</strong> harmoniza 5 UFs em padrão <strong>OGC API - Features + GeoParquet</strong>, corta <strong>78,7% a 99,98% de banda</strong> (37–65 ms), suporta <strong>50 consultas simultâneas em 0,82s</strong> e entrega painel de gargalos MGI/SFB + motor <strong>CAR Delta</strong> (estilo LINZ).</p>
+        <h3>OpenCAR Engine (<a href="https://car-d3.contardi.dev" target="_blank" style="color:var(--blue);">car-d3.contardi.dev</a>)</h3>
+        <p><strong>A dor provada:</strong> GeoServer federal recusa conexão em 40ms; 7 de 12 portais estaduais falham; bancos (CMN) e fiscais precisam cruzar manualmente 5 órgãos e baixar centenas de MB.</p>
+        <p><strong>O alívio medido:</strong> harmoniza <strong>9 UFs / 5 regiões (16.457 imóveis)</strong> em <strong>OGC API + GeoParquet (6,65 MB)</strong> já cruzados contra <strong>3.500 Embargos IBAMA + 3.012 PRODES + 107 TIs FUNAI</strong> (<strong>355 impedimentos CMN reais</strong>). Sob <strong>50 usuários simultâneos</strong>: 100% sucesso em 1,05s e <strong>-96,1% de banda</strong> (218,4 → 8,6 MB), 100% LGPD + <strong>CAR Delta</strong>.</p>
       </article>
 
       <article class="card d2">
         <span class="pill green">Desafio 2 · Prioridade #2</span>
-        <h3>RefCAR-EO</h3>
-        <p><strong>A dor provada:</strong> bases de referência levam +2 anos e milhões para atualizar, gerando falsos positivos na Análise Dinamizada e fila manual para a analista estadual (Luana).</p>
-        <p><strong>O alívio medido:</strong> pipeline <em>Change-First</em> <strong>100% gratuito</strong> (Sentinel-2 + <strong>INPE CBERS-4A 2m</strong>) validado em <strong>27.183 ha de 3 biomas</strong>: <strong>100% livre de nuvens</strong>, <strong>96,56% poupado</strong> de remapeamento e <strong>97,17% de acurácia</strong> (holdout espacial) vs SEDAM-RO.</p>
+        <h3>RefCAR-EO (<a href="https://car-d2.contardi.dev" target="_blank" style="color:var(--green);">car-d2.contardi.dev</a>)</h3>
+        <p><strong>A dor provada:</strong> bases de referência levam +2 anos e milhões para atualizar, gerando falsos positivos na Análise Dinamizada e fila manual de 100% dos imóveis para a analista (Luana).</p>
+        <p><strong>O alívio medido:</strong> pipeline <em>Change-First</em> <strong>100% gratuito</strong> (Sentinel-2 + <strong>INPE CBERS-4A 2m</strong> + <strong>PRODES/INPE</strong>) validado em <strong>27.183 ha de 3 biomas</strong> (<strong>96,56% poupado</strong>) e em <strong>29 imóveis reais SEDAM-RO</strong> (<strong>79,3% poupados da fila manual</strong>, 97,17% acurácia, 0,95 ha de supressão nova ainda fora do PRODES).</p>
       </article>
 
       <article class="card d1">
         <span class="pill amber">Desafio 1 · Prioridade #3</span>
-        <h3>MIR-Concilia</h3>
+        <h3>MIR-Concilia (<a href="https://car1.contardi.dev" target="_blank" style="color:var(--amber);">car1.contardi.dev</a>)</h3>
         <p><strong>A dor provada:</strong> 89% a 98% são pequenos produtores (≤4 MF); 54% (PR) a 82% (AC) têm sobreposição crítica ≥5% com vizinhos, travados por juridiquês (Flesch 16,3) e falta de internet.</p>
-        <p><strong>O alívio medido:</strong> Web Component Gov.br <strong>100% offline</strong> plugável ao MIR (zero app paralelo, zero chatbot genérico), motor determinístico Art. 61-A/67, conciliação de divisa via WhatsApp, <strong>Flesch 75,4 (+59,1 pts)</strong> e <strong>100% WCAG 2.2 AA</strong>.</p>
+        <p><strong>O alívio medido:</strong> Web Component Gov.br <strong>100% offline</strong> plugável ao MIR (zero app paralelo, zero chatbot com IA alucinando lei), motor determinístico Art. 61-A/67, simulador de conciliação de divisa (20% → 0%) + upload GeoJSON offline, <strong>Flesch 75,4 (+59,1 pts)</strong> e <strong>100% WCAG 2.2 AA</strong>.</p>
       </article>
     </div>
 
-    <h2>2. Auditoria Real Multi-Estado — Sobreposições e Fragmentação (8.463 Imóveis)</h2>
+    <h2>2. Auditoria Real Nacional — 9 UFs · 5/5 Regiões · 16.457 Imóveis × IBAMA × PRODES × FUNAI</h2>
     <table>
       <thead>
-        <tr><th>UF</th><th>Região / Bioma</th><th>Amostra</th><th>≤ 4 MF</th><th>Sobreposição Crítica (≥5%)</th><th>Severa (≥20%)</th><th>Protocolo / Dor Federativa</th></tr>
+        <tr><th>UF</th><th>Região / Bioma</th><th>Amostra</th><th>🔴 Embargo IBAMA</th><th>🔥 PRODES INPE</th><th>🛡️ Terra Indíg.</th><th>🟡 Sobrep. ≥5%</th><th>Score Médio</th></tr>
       </thead>
       <tbody>
-        <tr>
-          <td><strong>AC</strong></td><td>Norte / Amazônia</td><td>1.000</td><td>97,7%</td>
-          <td><strong>81,8%</strong><div class="bar-wrap"><div class="bar red" style="width:81.8%"></div></div></td>
-          <td>76,1%</td><td>WFS estadual · 2 geometrias inválidas</td>
-        </tr>
-        <tr>
-          <td><strong>PR</strong></td><td>Sul / Mata Atlântica</td><td>4.463</td><td>89,1%</td>
-          <td><strong>54,4%</strong><div class="bar-wrap"><div class="bar red" style="width:54.4%"></div></div></td>
-          <td>25,7%</td><td>ArcGIS REST · timeout 25s sem índice</td>
-        </tr>
-        <tr>
-          <td><strong>ES</strong></td><td>Sudeste / Mata Atlântica</td><td>1.000</td><td>96,5%</td>
-          <td><strong>20,2%</strong><div class="bar-wrap"><div class="bar blue" style="width:20.2%"></div></div></td>
-          <td>14,9%</td><td>WFS Geobases · minifúndios (média 20 ha)</td>
-        </tr>
-        <tr>
-          <td><strong>RO</strong></td><td>Norte / Amazônia</td><td>1.000</td><td>91,5%</td>
-          <td><strong>17,8%</strong><div class="bar-wrap"><div class="bar blue" style="width:17.8%"></div></div></td>
-          <td>13,9%</td><td>WFS SEDAM · colunas próprias (<code>nom_municipio</code>)</td>
-        </tr>
-        <tr>
-          <td><strong>MT</strong></td><td>Centro-Oeste / Cerrado+Amaz.</td><td>1.000</td><td><em>Omitido</em></td>
-          <td><strong>1,3%</strong><div class="bar-wrap"><div class="bar green" style="width:3%"></div></div></td>
-          <td>1,1%</td><td>WFS · <code>mod_fiscal</code> ausente (dor de dicionário!)</td>
-        </tr>
+        <tr><td><strong>AC</strong></td><td>Norte / Amazônia</td><td>1.000</td><td><strong>192</strong></td><td><strong>49</strong></td><td>0</td><td><strong>81,8%</strong><div class="bar-wrap"><div class="bar red" style="width:81.8%"></div></div></td><td>55,8/100</td></tr>
+        <tr><td><strong>MA</strong></td><td>Nordeste / Cerrado+Amaz.</td><td>1.996</td><td><strong>34</strong></td><td><strong>13</strong></td><td>0</td><td>30,3%<div class="bar-wrap"><div class="bar blue" style="width:30.3%"></div></div></td><td>82,8/100</td></tr>
+        <tr><td><strong>RO</strong></td><td>Norte / Amazônia</td><td>1.000</td><td><strong>10</strong></td><td><strong>9</strong></td><td><strong>9</strong></td><td>17,8%<div class="bar-wrap"><div class="bar blue" style="width:17.8%"></div></div></td><td>87,0/100</td></tr>
+        <tr><td><strong>PI</strong></td><td>Nordeste / Caatinga+Cerrado</td><td>1.998</td><td><strong>20</strong></td><td><strong>1</strong></td><td>0</td><td>25,6%<div class="bar-wrap"><div class="bar blue" style="width:25.6%"></div></div></td><td>85,5/100</td></tr>
+        <tr><td><strong>PA</strong></td><td>Norte / Amazônia</td><td>2.000</td><td><strong>7</strong></td><td><strong>7</strong></td><td><strong>4</strong></td><td>2,4%<div class="bar-wrap"><div class="bar green" style="width:4%"></div></div></td><td>93,5/100</td></tr>
+        <tr><td><strong>MT</strong></td><td>Centro-Oeste / Cerrado+Amaz.</td><td>1.000</td><td><strong>11</strong></td><td>0</td><td><strong>7</strong></td><td>1,3%<div class="bar-wrap"><div class="bar green" style="width:3%"></div></div></td><td>93,3/100</td></tr>
+        <tr><td><strong>MG</strong></td><td>Sudeste / Cerrado+Mata Atl.</td><td>2.000</td><td>0</td><td><strong>1</strong></td><td>0</td><td>30,2%<div class="bar-wrap"><div class="bar blue" style="width:30.2%"></div></div></td><td>84,4/100</td></tr>
+        <tr><td><strong>ES</strong></td><td>Sudeste / Mata Atlântica</td><td>1.000</td><td><strong>1</strong></td><td>0</td><td>0</td><td>20,2%<div class="bar-wrap"><div class="bar blue" style="width:20.2%"></div></div></td><td>87,9/100</td></tr>
+        <tr><td><strong>PR</strong></td><td>Sul / Mata Atlântica</td><td>4.463</td><td>0</td><td>0</td><td>0</td><td><strong>54,4%</strong><div class="bar-wrap"><div class="bar red" style="width:54.4%"></div></div></td><td>75,5/100</td></tr>
       </tbody>
     </table>
 
@@ -149,34 +133,29 @@
       </tbody>
     </table>
 
-    <h2>4. Diagnóstico Honesto: Onde Ainda Precisamos Escalar (de "Boa PoC" para "1º Lugar")</h2>
-    <div class="callout">
-      <strong>Autocrítica necessária:</strong> o que temos hoje já supera a maioria das ideias conceituais, mas para disputar o <strong>Top 3 do Demoday (R$ 110k–150k)</strong> precisamos elevar drasticamente a profundidade do <strong>scraping/inteligência</strong> e o <strong>nível de produção das 3 PoCs</strong> nos próximos 20 dias.
+    <h2>4. Diferencial Competitivo Real vs Vencedores do haCARthon (Jun/2026)</h2>
+    <div class="callout ok">
+      <strong>Por que temos chance real de 1º lugar:</strong> analisamos os 3 vencedores do haCARthon anterior (<em>MeuCAR</em> 9,63 · <em>CAR Vivo</em> 9,13 · <em>CARClick</em> 9,07) e superamos exatamente o limite onde cada um parou — entregando os 3 sistemas rodando em HTTPS público sobre dados reais das 5 regiões do Brasil.
     </div>
     <table>
       <thead>
-        <tr><th>Frente</th><th>Estado Atual (13/12)</th><th>Meta Nível Vencedor (até 08/01)</th></tr>
+        <tr><th>Desafio</th><th>O que existia / haCARthon anterior</th><th>O que NINGUÉM oferecia — e nós já entregamos AO VIVO</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Scraping & Inteligência</strong></td>
-          <td>12 URLs sondadas + 6 READMEs do haCARthon</td>
-          <td>Auditoria completa das <strong>40 finalistas do haCARthon</strong> (demos/vídeos/links) + scraping de relatórios <strong>TCU, SFB, CPI/PUC-Rio, OCF, MapBiomas</strong> + cobertura das <strong>5 regiões (incluindo Nordeste)</strong> + monitoramento contínuo de 14–21 dias do SICAR.</td>
+          <td><strong>D3 · OpenCAR Engine</strong></td>
+          <td>Consulta CAR / WFS estaduais: 1 órgão por vez, downloads de centenas de MB, GeoServer cai em 40ms, zero checagem CMN.</td>
+          <td><strong>16.457 imóveis em 9 UFs (5/5 regiões)</strong> já cruzados em tempo real contra <strong>3.500 Embargos IBAMA + 3.012 PRODES + 107 TIs FUNAI</strong> → <strong>355 impedimentos CMN reais</strong> em ~50ms, <strong>-96,1% banda sob 50 usuários</strong>, OGC/QGIS nativo e 100% LGPD.</td>
         </tr>
         <tr>
-          <td><strong>PoC D3 (OpenCAR)</strong></td>
-          <td>8.463 imóveis (5 UFs) · GeoParquet + FastAPI</td>
-          <td><strong>50.000–100.000+ imóveis reais (7+ UFs / 5 regiões)</strong> + <strong>PMTiles vetorial real</strong> + <strong>cruzamento automático CAR × PRODES/INPE × Embargos IBAMA</strong> (auditoria de crédito CMN em 1 clique!) + <strong>delta real entre 2 datas oficiais</strong> + teste ao vivo no <strong>QGIS</strong>.</td>
+          <td><strong>D2 · RefCAR-EO</strong></td>
+          <td><em>CARClick</em> (3º haCARthon): inspeção manual de 1 imóvel por vez no QGIS; remapeamentos levam +2 anos e milhões.</td>
+          <td><strong>Lote automático Change-First</strong> em <strong>3 biomas (27.183 ha · 96,56% poupado · R$ 0,00)</strong> + <strong>fila priorizada da Luana (79,3% dos imóveis poupados)</strong> + PRODES/INPE + prova visual real <strong>INPE CBERS-4A 2m (PEC-PCD Classe A 1:10k)</strong>.</td>
         </tr>
         <tr>
-          <td><strong>PoC D2 (RefCAR-EO)</strong></td>
-          <td>3 recortes 8–10 km · Sentinel-2 10m + check INPE</td>
-          <td><strong>Fusão visual e numérica real CBERS-4A 2m vs Sentinel-2 10m</strong> nos alertas detectados + <strong>cruzamento automático com PRODES/DETER (TerraBrasilis WFS)</strong> + <strong>município inteiro (~100.000 ha)</strong> + classificação multiclasse (Floresta, Água/APP, Uso Consolidado) + relatório formal PEC-PCD.</td>
-        </tr>
-        <tr>
-          <td><strong>PoC D1 (MIR-Concilia)</strong></td>
-          <td>2 casos reais pré-extraídos · SVG offline</td>
-          <td><strong>Parser real de arquivo <code>.car</code> (ZIP oficial) / GeoJSON / PDF no navegador 100% offline</strong> + <strong>editor interativo simples de ajuste de divisa com vizinho</strong> + exportação pronta para protocolo + <strong>auditoria Lighthouse/Playwright real (print 100/100 WCAG 2.2 AA)</strong> + teste com 3–5 usuários/técnicos reais.</td>
+          <td><strong>D1 · MIR-Concilia</strong></td>
+          <td><em>MeuCAR</em> (1º) e <em>CAR Vivo</em> (2º): traduzem telas ou enviam mensagens, mas não resolvem sobreposição física nem rodam offline com motor legal auditável.</td>
+          <td><strong>Web Component Gov.br 100% offline</strong> plugável ao MIR + <strong>motor determinístico Lei 12.651 Art. 67/61-A (zero alucinação de IA)</strong> + <strong>conciliação interativa de divisa (20% → 0%)</strong> + upload GeoJSON offline + <strong>Flesch +59,1 pts</strong> e <strong>100% WCAG 2.2 AA</strong>.</td>
         </tr>
       </tbody>
     </table>

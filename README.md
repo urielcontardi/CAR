@@ -7,13 +7,14 @@ Repositório central de pesquisa primária, auditorias ao vivo, PoCs funcionais,
 
 ---
 
-## Painel Rápido de Resultados Já Medidos (V1 — 13/12/2026)
+## Painel Rápido de Resultados Medidos & Demos ao Vivo (V2 — 13/12/2026)
 
-| Desafio | Solução | Escala Real Auditada | Principal Ganho Medido |
+| Desafio | Solução & Demo HTTPS | Escala Real Auditada | Principal Ganho Medido |
 | :---: | :--- | :--- | :--- |
-| **D3** | [**OpenCAR Engine**](pocs/desafio-3/README.md) | **8.463 imóveis reais** (5 UFs · 4 regiões · 3 biomas: `PR, ES, AC, MT, RO`) | **-78,7% a -99,98% de banda** (37–65 ms, 100% paridade) · **50 usuários simultâneos em 0,82s (-97,24% banda)** |
-| **D2** | [**RefCAR-EO**](pocs/desafio-2/README.md) | **27.183,6 ha reais** em **3 biomas** (Amazônia/RO, Cerrado/MT, Mata Atlântica/PR) | **100% livre de nuvens** · **96,56% do território poupado** · **97,17% acurácia** (vs SEDAM-RO) · **R$ 0,00 de licença** |
-| **D1** | [**MIR-Concilia**](pocs/desafio-1/README.md) | Casos reais de sobreposição **PR (20,0%)** e **AC (20,3%)** · 100% offline | **+59,1 pts Flesch pt-BR** (16,3 → 75,4) · **-61,8% palavras/frase** · **100% WCAG 2.2 AA / eMAG** |
+| **Hub** | [**Central & Relatório Visual**](https://car.contardi.dev) | Relatório executivo interativo (`/relatorio`) | Consolidação de provas, comparativo haCARthon e links diretos |
+| **D3** | [**OpenCAR Engine**](https://car-d3.contardi.dev) ([doc](pocs/desafio-3/README.md)) | **16.457 imóveis reais** (**9 UFs · 5/5 regiões · 4 biomas**: `AC, ES, MA, MG, MT, PA, PI, PR, RO`) × **3.500 Embargos IBAMA** × **3.012 PRODES** × **107 TIs FUNAI** | **355 impedimentos CMN reais** (275 IBAMA · 80 PRODES · 20 TIs) em **6,65 MB GeoParquet** · **50 usuários simultâneos em 1,05s (-96,1% banda)** · 100% OGC & LGPD |
+| **D2** | [**RefCAR-EO**](https://car-d2.contardi.dev) ([doc](pocs/desafio-2/README.md)) | **27.183,6 ha reais** em **3 biomas** (RO, MT, PR) + **29 imóveis aprovados SEDAM-RO** | **79,3% dos imóveis poupados da fila manual da Luana** · **96,56% do território poupado** · **97,17% acurácia** · **INPE CBERS-4A 2m gratuito (R$ 0,00)** |
+| **D1** | [**MIR-Concilia**](https://car1.contardi.dev) ([doc](pocs/desafio-1/README.md)) | Casos reais de sobreposição **PR (20,0%)** e **AC (20,3%)** + upload GeoJSON 100% offline | **+59,1 pts Flesch pt-BR** (16,3 → 75,4) · **-61,8% palavras/frase** · **100% WCAG 2.2 AA / eMAG** · conciliação de divisa 20% → 0% |
 
 ---
 
@@ -28,7 +29,8 @@ Repositório central de pesquisa primária, auditorias ao vivo, PoCs funcionais,
 - [05 — Plano de Scripts Contínuos (14–21 dias)](docs/05-scripts-longa-duracao-pitch.md)
 - [06 — Painel Consolidado de Provas & Benchmarks para o Pitch](docs/06-provas-e-benchmarks-pitch.md)
 - [07 — Roteiros dos Vídeos (≤ 2m50s cada)](docs/07-roteiros-videos-3min.md)
-- [**08 — Pitches Prontos para Falar (< 3 min) & Plano de Escala Profunda (V1 → V2 Vencedora)**](docs/08-pitch-pronto-e-plano-escala.md)
+- [**08 — Pitches Prontos para Falar (< 3 min) & Plano de Escala Profunda**](docs/08-pitch-pronto-e-plano-escala.md)
+- [**09 — Respostas Prontas para o Formulário Oficial (5 Critérios × 3 Desafios)**](docs/09-respostas-formulario-oficial.md)
 
 ### Pesquisa Primária (`pesquisa/`)
 - [Auditoria ao Vivo de Sistemas CAR/SICAR](pesquisa/auditoria-sistemas/01-sondagem-inicial.md)

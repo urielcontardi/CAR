@@ -1,0 +1,22 @@
+{
+  "cod_imovel": "RO-1100023-E511E236A371441A8650AB34C5798F2F",
+  "sentinel2_2024_date": "2024-08-27",
+  "sentinel2_2024_shape": [
+    144,
+    143
+  ],
+  "sentinel2_2025_date": "2025-08-27",
+  "sentinel2_2025_shape": [
+    144,
+    143
+  ],
+  "cbers4a_2m_id": "CBERS4A_WPM_PCA_RGB321_20261013_227_126",
+  "cbers4a_2m_date": "2026-10-13",
+  "cbers4a_2m_shape": [
+    719,
+    713
+  ],
+  "ganho_resolucao_linear": 5.0,
+  "custo_imagens_reais": 0.0,
+  "arquivo_png": "comparacao_satelite_ro_2m.png"
+}

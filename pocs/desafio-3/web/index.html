@@ -48,7 +48,7 @@
   <header>
     <div>
       <h1>OpenCAR Engine — Acesso Granular + Raio-X Instantâneo de Crédito Rural (CMN/MCR)</h1>
-      <div class="sub">Desafio 3 InovaCAR · Cruzamento em tempo real: <strong>CAR (5 UFs) × Embargos IBAMA × Desmatamento PRODES/INPE × Terras Indígenas FUNAI</strong> · 100% OGC & LGPD</div>
+      <div class="sub">Desafio 3 InovaCAR · <strong>9 UFs · 5/5 Regiões · 4 Biomas · 16.457 imóveis reais</strong> cruzados em tempo real: <strong>CAR × 3.500 Embargos IBAMA × 3.012 PRODES/INPE × 107 Terras Indígenas FUNAI</strong> · 100% OGC &amp; LGPD</div>
     </div>
     <div style="display:flex;gap:14px;">
       <a href="/docs" style="color:#7dd3fc;text-decoration:none;font-weight:700;font-size:0.88rem;">Swagger / OGC API →</a>
@@ -64,15 +64,16 @@
       </div>
       <div class="box-after">
         <strong style="color:#6ee7b7;">✅ COM O OPENCAR ENGINE (Diferencial Único):</strong><br/>
-        <strong>1 consulta OGC em ~50 ms</strong> já entrega os imóveis cruzados contra <strong>1.500 Embargos IBAMA + 1.012 polígonos PRODES + 107 Terras Indígenas FUNAI</strong>, cortando <strong>97,2% da banda</strong> sob 50 usuários simultâneos — zero dado pessoal (LGPD) e plugável no QGIS/bancos.
+        <strong>1 consulta OGC em ~50 ms</strong> já entrega os imóveis nas <strong>5 regiões do Brasil (9 UFs · 16.457 imóveis em 6,65 MB GeoParquet)</strong> cruzados contra <strong>3.500 Embargos IBAMA + 3.012 polígonos PRODES + 107 Terras Indígenas FUNAI</strong>, cortando <strong>96,1% da banda</strong> sob 50 usuários simultâneos (0 erros) — zero dado pessoal (LGPD) e plugável no QGIS/bancos.
       </div>
     </section>
 
     <div class="presets">
-      <button class="preset active" id="pBanco" onclick="aplicarPreset('banco')">🏦 Banco (CMN): 269 Impedimentos Reais (IBAMA / PRODES / TI)</button>
-      <button class="preset" id="pFiscal" onclick="aplicarPreset('fiscal')">🔥 Fiscal Amazônia: Imóveis com Embargo IBAMA + PRODES (AC)</button>
-      <button class="preset" id="pMgi" onclick="aplicarPreset('mgi')">🏛️ Gestor MGI/SFB: Pequenos Produtores Travados em Notificação (PR)</button>
-      <button class="preset" id="pTi" onclick="aplicarPreset('ti')">🛡️ Ministério Público: Imóveis Sobrepostos a Terras Indígenas (MT/RO)</button>
+      <button class="preset active" id="pBanco" onclick="aplicarPreset('banco')">🏦 Banco (CMN): 355 Impedimentos Reais (9 UFs · 5 Regiões)</button>
+      <button class="preset" id="pMatopiba" onclick="aplicarPreset('matopiba')">🌵 MATOPIBA / Nordeste: Impedimentos CMN no Maranhão (MA)</button>
+      <button class="preset" id="pFiscal" onclick="aplicarPreset('fiscal')">🔥 Fiscal Amazônia: Imóveis com PRODES (AC)</button>
+      <button class="preset" id="pMgi" onclick="aplicarPreset('mgi')">🏛️ Gestor MGI/SFB: Pequenos Produtores em Notificação (PR)</button>
+      <button class="preset" id="pTi" onclick="aplicarPreset('ti')">🛡️ Ministério Público: Sobreposição com Terras Indígenas (RO/MT/PA)</button>
     </div>
 
     <div class="main-grid">
@@ -80,30 +81,34 @@
         <h2 style="margin:0 0 6px;font-size:1rem;">Filtros Granulares Pré-Download</h2>
         <p style="margin:0 0 8px;font-size:0.79rem;color:var(--muted);">Clique em qualquer imóvel no mapa para abrir o laudo CMN completo.</p>
 
-        <label for="uf">Estado (UF)</label>
+        <label for="uf">Estado (UF — 5/5 Regiões)</label>
         <select id="uf">
-          <option value="" selected>Todas as 5 UFs (8.463 imóveis reais)</option>
-          <option value="AC">AC — Amazônia Legal (1.000)</option>
-          <option value="RO">RO — Amazônia Legal (1.000)</option>
-          <option value="MT">MT — Cerrado / Amazônia (1.000)</option>
-          <option value="PR">PR — Sul / Mata Atlântica (4.463)</option>
-          <option value="ES">ES — Sudeste / Mata Atlântica (1.000)</option>
+          <option value="" selected>Todas as 9 UFs · 5 Regiões (16.457 imóveis reais)</option>
+          <option value="AC">AC — Norte · Amazônia (1.000)</option>
+          <option value="PA">PA — Norte · Amazônia (2.000)</option>
+          <option value="RO">RO — Norte · Amazônia (1.000)</option>
+          <option value="MA">MA — Nordeste · Cerrado/Amazônia (1.996)</option>
+          <option value="PI">PI — Nordeste · Caatinga/Cerrado (1.998)</option>
+          <option value="MT">MT — Centro-Oeste · Cerrado/Amazônia (1.000)</option>
+          <option value="MG">MG — Sudeste · Cerrado/Mata Atlântica (2.000)</option>
+          <option value="ES">ES — Sudeste · Mata Atlântica (1.000)</option>
+          <option value="PR">PR — Sul · Mata Atlântica (4.463)</option>
         </select>
 
         <label for="semaforo">Semáforo de Crédito Rural (CMN / MCR)</label>
         <select id="semaforo">
-          <option value="">Todos os imóveis</option>
-          <option value="IMPEDIMENTO_CMN" selected>🔴 IMPEDIMENTO CMN (Embargo IBAMA / PRODES / TI)</option>
-          <option value="ATENCAO_PENDENCIA_DIVISA">🟡 ATENÇÃO (Sobreposição ≥5% ou Notificação)</option>
-          <option value="APTO_SEM_IMPEDIMENTO">🟢 APTO (Sem impedimento nas 4 bases)</option>
+          <option value="">Todos os imóveis (16.457)</option>
+          <option value="IMPEDIMENTO_CMN" selected>🔴 IMPEDIMENTO CMN (355 imóveis: IBAMA / PRODES / TI)</option>
+          <option value="ATENCAO_PENDENCIA_DIVISA">🟡 ATENÇÃO (5.289 imóveis: Sobreposição ≥5% ou Notificação)</option>
+          <option value="APTO_SEM_IMPEDIMENTO">🟢 APTO (10.813 imóveis: Sem impedimento nas 4 bases)</option>
         </select>
 
         <label for="impedTipo">Tipo de Impedimento Federal</label>
         <select id="impedTipo">
           <option value="">Qualquer</option>
-          <option value="ibama">Somente com Embargo IBAMA (213 imóveis reais)</option>
-          <option value="prodes">Somente com Desmatamento PRODES/INPE (58 imóveis reais)</option>
-          <option value="ti">Somente em Terra Indígena FUNAI (16 imóveis reais)</option>
+          <option value="ibama">Somente com Embargo IBAMA (275 imóveis reais)</option>
+          <option value="prodes">Somente com Desmatamento PRODES/INPE (80 imóveis reais)</option>
+          <option value="ti">Somente em Terra Indígena FUNAI (20 imóveis reais)</option>
         </select>
 
         <label for="condic">Etapa no Ciclo de Vida (opcional)</label>
@@ -129,17 +134,17 @@
         <div class="kpis">
           <div class="kpi"><div class="v red" id="kMatched">—</div><div class="l">Imóveis encontrados no recorte</div></div>
           <div class="kpi"><div class="v" id="kLatency">—</div><div class="l">Latência real (4 bases cruzadas)</div></div>
-          <div class="kpi"><div class="v" id="kPayload">—</div><div class="l">Payload trafegado (vs ~13,8 MB bruto)</div></div>
+          <div class="kpi"><div class="v" id="kPayload">—</div><div class="l">Payload trafegado (vs ~28 MB bruto)</div></div>
           <div class="kpi"><div class="v" id="kSaving">—</div><div class="l">Economia real de banda</div></div>
         </div>
 
         <div id="map"></div>
 
         <div class="panel" style="margin-top:14px;">
-          <h2 style="margin:0 0 4px;font-size:1rem;">Raio-X Nacional por UF — Cruzamento Real CAR × IBAMA × PRODES × FUNAI (MGI / SFB)</h2>
+          <h2 style="margin:0 0 4px;font-size:1rem;">Raio-X Nacional por UF (9 UFs · 5/5 Regiões) — Cruzamento Real CAR × IBAMA × PRODES × FUNAI</h2>
           <table>
             <thead>
-              <tr><th>UF / Bioma</th><th>Amostra</th><th>🔴 Embargo IBAMA</th><th>🔥 PRODES INPE</th><th>🛡️ Terra Indíg.</th><th>🟡 Sobrep. ≥5%</th><th>Score Médio</th></tr>
+              <tr><th>UF / Região / Bioma</th><th>Amostra</th><th>🔴 Embargo IBAMA</th><th>🔥 PRODES INPE</th><th>🛡️ Terra Indíg.</th><th>🟡 Sobrep. ≥5%</th><th>Score Médio</th></tr>
             </thead>
             <tbody id="gargalosBody"></tbody>
           </table>
@@ -149,13 +154,13 @@
   </div>
 
   <script>
-    // Baseline honesto: CAR bruto (9.44 MB) + Embargos IBAMA (4.09 MB) + PRODES/FUNAI (~1.2 MB) = 14.7 MB para cruzar manualmente
-    const BASELINE_FULL_CROSS = 14700000;
+    // Baseline honesto: CAR bruto (9 UFs ~21 MB) + 3.500 Embargos IBAMA + 3.012 PRODES + 107 TIs (~7 MB) = ~28 MB para cruzar manualmente
+    const BASELINE_FULL_CROSS = 28000000;
     const map = new maplibregl.Map({
       container: 'map',
       style: { version: 8, sources: { osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256 } }, layers: [{ id: 'osm', type: 'raster', source: 'osm' }] },
-      center: [-60.5, -11.5],
-      zoom: 5
+      center: [-52.5, -10.5],
+      zoom: 4
     });
 
     function setActivePreset(id) {
@@ -170,6 +175,10 @@
       document.getElementById('max_mf').value = '';
       if (tipo === 'banco') {
         setActivePreset('pBanco');
+        document.getElementById('semaforo').value = 'IMPEDIMENTO_CMN';
+      } else if (tipo === 'matopiba') {
+        setActivePreset('pMatopiba');
+        document.getElementById('uf').value = 'MA';
         document.getElementById('semaforo').value = 'IMPEDIMENTO_CMN';
       } else if (tipo === 'fiscal') {
         setActivePreset('pFiscal');
@@ -268,7 +277,7 @@
       const d = await (await fetch('/v1/gargalos')).json();
       document.getElementById('gargalosBody').innerHTML = d.por_uf.map(u => `
         <tr>
-          <td><b>${u.cod_estado}</b> · ${u.bioma_predominante}</td>
+          <td><b>${u.cod_estado}</b> (${u.regiao}) · ${u.bioma_predominante}</td>
           <td>${u.total_imoveis}</td>
           <td>${u.com_embargo_ibama > 0 ? `<span class="badge-r">${u.com_embargo_ibama}</span>` : '0'}</td>
           <td>${u.com_prodes_inpe > 0 ? `<span class="badge-r">${u.com_prodes_inpe}</span>` : '0'}</td>

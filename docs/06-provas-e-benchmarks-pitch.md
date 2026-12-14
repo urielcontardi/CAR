@@ -1,7 +1,7 @@
 # 06 — Painel Consolidado de Provas & Benchmarks Reais para o Pitch (D1, D2 e D3)
 
 > **Data:** 13/12/2026  
-> **Garantia de Rigor:** 100% dos números abaixo foram **medidos diretamente em código reproduzível** sobre bases públicas oficiais do Brasil (**PR, ES, AC, MT, RO** + **INPE BDC** + **Sentinel-2 L2A**). Zero dado inventado ou simulado sem aviso.
+> **Garantia de Rigor:** 100% dos números abaixo foram **medidos diretamente em código reproduzível** sobre bases públicas oficiais do Brasil (**9 UFs: AC, ES, MA, MG, MT, PA, PI, PR, RO** · **5/5 Regiões** · **IBAMA** · **INPE PRODES** · **FUNAI** · **INPE BDC CBERS-4A 2m** · **Sentinel-2 L2A**). Zero dado inventado ou simulado sem aviso.
 
 ---
 
@@ -10,17 +10,18 @@
 ### Provas Reais da Dor
 1. **Indisponibilidade do acesso legado:** `geoserver.car.gov.br` (WFS e Web) encerrou conexão em **40 ms (`RemoteDisconnected`)** em todas as sondagens de hoje.
 2. **Fragmentação federativa:** de **12 portais estaduais** sondados nas 5 regiões, **7 falharam ou exigem TLS/rotas quebradas**; os ativos operam com protocolos distintos (ArcGIS REST vs WFS) e colunas incompatíveis (MT sequer expõe `mod_fiscal` no WFS).
-3. **Qualidade crítica da base (8.463 imóveis reais em 5 UFs / 4 regiões / 3 biomas):**
-   - **Sobreposição crítica ≥ 5% da área do imóvel:** **81,8% no AC (Amazônia)**, **54,4% no PR (Mata Atlântica)**, **20,2% no ES (Mata Atlântica)** e **17,8% em RO (Amazônia)**.
-   - **Sobreposição severa ≥ 20%:** **76,1% no AC** e **25,7% no PR** (1 em cada 4 imóveis no PR).
+3. **Qualidade crítica e impedimentos reais na base nacional (16.457 imóveis reais em 9 UFs / 5 regiões / 4 biomas):**
+   - **Cruzamento automático CAR × 3.500 Embargos IBAMA × 3.012 PRODES/INPE × 107 Terras Indígenas FUNAI (100% LGPD):**
+     - **355 imóveis com `IMPEDIMENTO_CMN` real:** **275 com Embargo IBAMA** (AC 192, MA 34, PI 20, MT 11, RO 10, PA 7, ES 1), **80 com Desmatamento PRODES/INPE** (AC 49, MA 13, RO 9, PA 7, PI 1, MG 1) e **20 sobrepostos a Terras Indígenas FUNAI** (RO 9, MT 7, PA 4).
+     - **5.289 imóveis em `ATENCAO_PENDENCIA_DIVISA`** (sobreposição crítica ≥5% ou aguardando notificação) e **10.813 `APTO_SEM_IMPEDIMENTO`**.
+   - **Sobreposição crítica ≥ 5% da área do imóvel:** **81,8% no AC (Amazônia)**, **54,4% no PR (Mata Atlântica)**, **30,3% no MA (Nordeste)**, **30,2% em MG (Sudeste)**, **25,6% no PI (Caatinga/Cerrado)**, **20,2% no ES** e **17,8% em RO**.
 
 ### Provas Reais do Ganho (100% de Paridade Verificada)
-- **Economia de banda em consultas reais:** **78,7% a 99,98%** (ex.: recorte Amazônia **9.670 KB → 200,8 KB**; pequenos notificados em Cornélio Procópio **1.586 KB → 24,9 KB**; painel MGI/SFB **9.670 KB → 1,3 KB**).
-- **Latência sub-70 ms:** P50 entre **37,0 ms e 65,3 ms**.
-- **Estresse sob carga simultânea (50 usuários concorrentes — pico Plano Safra):**
-  - **100,0% de sucesso (0 erros/timeouts)** em **0,82s totais (60,6 req/s)**.
-  - Tráfego total dos 50 usuários: **218,37 MB (tradicional) → 6,02 MB (OpenCAR) = -97,24% de banda**.
-- **Armazenamento Cloud-Native (5 UFs):** **9,44 MB → 2,83 MB (-70,0%)** em GeoParquet ZSTD.
+- **Economia de banda em consultas reais:** **78,7% a 99,98%** (latência P50 entre **37,0 ms e 65,3 ms**).
+- **Estresse sob carga simultânea na base nacional de 16.457 imóveis (50 usuários concorrentes — pico Plano Safra):**
+  - **100,0% de sucesso (0 erros/timeouts)** em **1,05s totais (47,6 req/s)**, P50 = **279,2 ms**, P95 = **490,0 ms**.
+  - Tráfego total dos 50 usuários: **218,37 MB (tradicional) → 8,57 MB (OpenCAR) = -96,08% de banda**.
+- **Armazenamento Cloud-Native (9 UFs / 5 regiões / 16.457 imóveis):** apenas **6,65 MB** em GeoParquet ZSTD.
 - **Motor *CAR Delta* (estilo LINZ — Nova Zelândia):** **4/4 testes determinísticos aprovados**, incluindo zero falso positivo em geometrias com vértices reordenados.
 
 ---
@@ -36,6 +37,9 @@
 | **Mata Atlântica (PR)** | **7.290,5 ha** | 69,3 s | **100,0%** | **95,86%** *(75 polígonos mudança)* | **5 cenas** (até out/2026) |
 | **TOTAL / MÉDIA NACIONAL** | **27.183,6 ha** | **~87 s/recorte** | **100,0%** | **96,56% poupado** | **100% gratuito / soberano** |
 
+- **Auditoria em Nível de Imóvel (Fila da Analista Luana — 29 imóveis aprovados SEDAM-RO):**
+  - **23 de 29 imóveis (79,3%) poupados da fila manual** por permanecerem estáveis.
+  - **6 imóveis priorizados como Base Defasada**, incluindo **`RO-1100023-E511E236A3714...`** com **0,95 ha de supressão nova (2024→2025) ainda não mapeada no PRODES** e **`RO-1100023-A59E5E8F44384...`** com **48,62 ha** em PRODES oficial.
 - **Auditoria Científica Honesta (Amazônia Legal — SEDAM-RO, holdout espacial estrito, zero vazamento):**
   - **Acurácia Global: 97,17%** · **Precisão: 72,1%** · **F1-Score: 65,6%** · **Kappa: 0,641**.
 - **Conformidade Cartográfica PEC-PCD:** Sentinel-2 L2A (10m) para detecção contínua (*Classe A 1:50k / B 1:25k*) + **INPE CBERS-4A WPM (2m)** gratuito para refino dos polígonos alterados (*Classe A 1:10.000 e 1:25.000 — escala da Análise Dinamizada SICAR*).

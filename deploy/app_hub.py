@@ -59,7 +59,7 @@ HUB_HTML = """<!DOCTYPE html>
           <span class="tag" style="color:#fcd34d;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.12);">Desafio 1 · Pequeno Produtor</span>
           <h2>MIR-Concilia</h2>
           <div class="url">https://car1.contardi.dev</div>
-          <p>Web Component Gov.br 100% offline-first (Service Worker na raiz), motor determinístico Art. 67/61-A, polígonos reais PR/AC, +59,1 pts Flesch pt-BR e 100% WCAG 2.2 AA.</p>
+          <p>Web Component Gov.br 100% offline-first (Service Worker + upload GeoJSON local), motor determinístico Art. 67/61-A, conciliação interativa de divisa (20% → 0%), +59,1 pts Flesch pt-BR e 100% WCAG 2.2 AA.</p>
         </div>
         <a class="btn amber" href="https://car1.contardi.dev" target="_blank" rel="noopener">Abrir Desafio 1 →</a>
       </article>
@@ -69,7 +69,7 @@ HUB_HTML = """<!DOCTYPE html>
           <span class="tag">Desafio 2 · Bases Geoespaciais</span>
           <h2>RefCAR-EO</h2>
           <div class="url">https://car-d2.contardi.dev</div>
-          <p>Pipeline Change-First em 3 biomas (27.183 ha), 100% livre de nuvens, 96,56% poupado, INPE CBERS-4A 2m gratuito, 97,17% acurácia (SEDAM-RO) e alertas OGC sobre satélite.</p>
+          <p>Auditor Change-First em 3 biomas (27.183 ha · 96,56% poupado · R$ 0,00), fila priorizada da Analista Luana (79,3% dos imóveis poupados), cruzamento PRODES/INPE, 97,17% acurácia (SEDAM-RO) e fusão real INPE CBERS-4A 2m.</p>
         </div>
         <a class="btn" href="https://car-d2.contardi.dev" target="_blank" rel="noopener">Abrir Desafio 2 →</a>
       </article>
@@ -79,7 +79,7 @@ HUB_HTML = """<!DOCTYPE html>
           <span class="tag" style="color:#7dd3fc;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">Desafio 3 · Acesso a Dados</span>
           <h2>OpenCAR Engine</h2>
           <div class="url">https://car-d3.contardi.dev</div>
-          <p>OGC API - Features + GeoParquet + DuckDB sobre 8.463 imóveis em 5 UFs (PR, ES, AC, MT, RO), -97,2% banda sob 50 usuários simultâneos, CAR Delta e painel MGI/SFB.</p>
+          <p>OGC API - Features + GeoParquet (6,65 MB) sobre 16.457 imóveis em 9 UFs (5/5 Regiões · 4 Biomas) × 3.500 Embargos IBAMA × 3.012 PRODES × 107 TIs FUNAI (355 impedimentos CMN reais · -96,1% banda sob 50 usuários).</p>
         </div>
         <a class="btn blue" href="https://car-d3.contardi.dev" target="_blank" rel="noopener">Abrir Desafio 3 →</a>
       </article>
