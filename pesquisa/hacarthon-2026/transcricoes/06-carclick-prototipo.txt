@@ -1,0 +1,130 @@
+00:00 O CAR Click é um plugin para QGIS
+00:03 
+
+00:03 que faz o mapeamento de uso e cobertura
+00:05 
+
+00:05 do solo do imóvel atualizado em um
+00:08 
+
+00:08 click. Ao abrir, pergunta o que você
+00:11 
+
+00:11 deseja fazer. Ele atende dois perfis: o
+00:14 
+
+00:14 proprietário e o analista do estado. Na
+00:16 
+
+00:16 opção novo cadastro, me aparecem três
+00:19 
+
+00:19 opções. Eu posso desenhar o meu cadastro
+00:22 
+
+00:22 diretamente no mapa, carregar um
+00:24 
+
+00:24 shapefile ou KML e até aproveitar um
+00:27 
+
+00:27 perímetro já pronto nos sistemas SIGEF e
+00:31 
+
+00:31 SNCI. Vamos aqui aproveitar um perímetro
+00:34 
+
+00:34 já pronto do SIGEF ou SNCI. Ao clicar,
+00:37 
+
+00:37 ele vai me perguntar qual estado que eu
+00:39 
+
+00:39 quero. Vou selecionar um imóvel qualquer
+00:42 
+
+00:42 aqui.
+00:43 
+
+00:43 Então, eu posso clicar aqui, ó,
+00:45 
+
+00:45 selecionar imóvel. Então, esse imóvel
+00:48 
+
+00:48 aqui, agora, ele passa a ser o imóvel
+00:51 
+
+00:51 que vai receber a classificação. Agora,
+00:54 
+
+00:54 o coração da solução: a classificação
+00:56 
+
+00:56 automática. O CAR Click cruza a
+00:59 
+
+00:59 vegetação atual do Planet com a de 2008
+01:03 
+
+01:03 do SPOT e entrega as quatro classes do
+01:06 
+
+01:06 CAR. Ao finalizar a classificação, eu
+01:09 
+
+01:09 posso exportar o shapefile já no formato
+01:12 
+
+01:12 ideal. Agora, trocando o perfil para,
+01:15 
+
+01:15 né, um analista do estado, eu posso
+01:19 
+
+01:19 inserir aqui diretamente um cadastro
+01:23 
+
+01:23 para ser analisado. Quando eu peço para
+01:25 
+
+01:25 buscar o imóvel, ele é automaticamente
+01:28 
+
+01:28 desenhado na tela. Da mesma forma, eu
+01:30 
+
+01:30 posso pedir para fazer a classificação
+01:32 
+
+01:32 automaticamente. Eu ainda tenho à
+01:35 
+
+01:35 disposição, como analista, várias outras
+01:38 
+
+01:38 bases auxiliares para que possa me dar
+01:41 
+
+01:41 apoio à análise. Ainda no perfil do
+01:44 
+
+01:44 analista do estado, eu posso ainda
+01:46 
+
+01:46 carregar aqui uma lista de cadastros
+01:49 
+
+01:49 para fazer a minha classificação de
+01:50 
+
+01:50 forma automática e exportar o resultado
+01:53 
+
+01:53 todo. E no final de toda a operação, eu
+01:55 
+
+01:55 posso ainda avaliar a minha
+01:57 
+
+01:57 classificação.
