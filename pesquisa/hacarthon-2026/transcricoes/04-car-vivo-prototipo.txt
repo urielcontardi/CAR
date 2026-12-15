@@ -1,0 +1,157 @@
+00:00 Este é o CAR Vivo.
+00:02 
+
+00:02 À esquerda, a mesa de um analista
+00:04 
+
+00:04 ambiental. À direita, o celular de um
+00:06 
+
+00:06 produtor rural.
+00:08 
+
+00:08 O problema que a gente resolve está bem
+00:10 
+
+00:10 no meio dos dois.
+00:11 
+
+00:11 Hoje, quando o CAR precisa de uma
+00:13 
+
+00:13 correção, o aviso fica parado no sistema
+00:16 
+
+00:16 e o produtor quase nunca responde. É a
+00:18 
+
+00:18 maior fila do CAR. A mesa organiza a
+00:20 
+
+00:20 fila por dificuldade e mede a eficiência
+00:23 
+
+00:23 do analista pelo peso de cada caso, não
+00:25 
+
+00:25 pela velocidade.
+00:27 
+
+00:27 O caso aberto é o Sítio Cachoeira,
+00:29 
+
+00:29 vermelho. Porque a faixa de mata ao lado
+00:32 
+
+00:32 do rio tem 18 m e a lei pede 30. Aqui
+00:35 
+
+00:35 está o primeiro diferencial. A
+00:37 
+
+00:37 inteligência artificial já traduziu a
+00:39 
+
+00:39 exigência técnica para uma linguagem que
+00:41 
+
+00:41 o produtor entende. O analista só
+00:43 
+
+00:43 revisa. A inteligência artificial
+00:45 
+
+00:45 aponta, o humano decide. Ele escolhe os
+00:48 
+
+00:48 canais, e-mail, que o sistema já usa, e
+00:51 
+
+00:51 o WhatsApp, que também pode ser Telegram
+00:53 
+
+00:53 ou similar, que é onde o produtor
+00:55 
+
+00:55 realmente está.
+00:56 
+
+00:56 E dispara em um clique. E olha o que
+00:58 
+
+00:58 acontece do outro lado. A mensagem chega
+01:00 
+
+01:00 no WhatsApp do produtor. Não um aviso
+01:02 
+
+01:02 genérico, mas a pendência já explicada.
+01:05 
+
+01:05 Ele toca e abre uma página leve no
+01:08 
+
+01:08 próprio navegador. Aqui ele vê, em
+01:10 
+
+01:10 linguagem simples, o que precisa
+01:12 
+
+01:12 corrigir.
+01:13 
+
+01:13 18 m hoje, 30 m necessários
+01:17 
+
+01:17 e os três passos para resolver.
+01:19 
+
+01:19 E este é o ponto mais importante.
+01:22 
+
+01:22 O CAR Vivo não corrige nada sozinho.
+01:24 
+
+01:24 Ele conduz o produtor de volta ao
+01:26 
+
+01:26 sistema oficial, que já é muito bem
+01:28 
+
+01:28 estruturado, o SICAR,
+01:30 
+
+01:30 que é onde a retificação tem validade.
+01:33 
+
+01:33 Ele conclui
+01:34 
+
+01:34 e o cadastro volta para a fila, agora
+01:36 
+
+01:36 regular.
+01:37 
+
+01:37 E veja o que acontece na mesa do
+01:39 
+
+01:39 analista. O caso sobe para o topo da
+01:41 
+
+01:41 fila, como prioridade, porque foi
+01:44 
+
+01:44 corrigido agora e merece revalidação
+01:46 
+
+01:46 rápida. O ciclo se fecha. O CAR Vivo
+01:49 
+
+01:49 registra tudo. Notificado, aberto,
+01:52 
+
+01:52 concluído. Ele avisa, explica e conduz.
+01:56 
+
+01:56 O CAR era um radar, agora é uma bússola.
