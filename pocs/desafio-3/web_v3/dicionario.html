@@ -1,0 +1,15 @@
+<h1>Dicionário de dados</h1><p class="lead">O que significa cada campo, de onde vem e que cuidados tomar.</p>
+<div class="row"><label>Buscar campo ou termo<input type="search" id="s" placeholder="ex.: módulo fiscal, embargo, status"></label><a class="btn sec" href="/api/dicionario">JSON</a></div>
+<div class="info" id="meta"></div><div id="o"></div>
+<script>
+api("/api/dicionario").then(d => {
+  $("#meta").innerHTML = `Versão ${esc(d.versao)} · snapshot ${esc(d.snapshot)}. <strong>LGPD:</strong> ${esc(d.lgpd)}`;
+  const card = c => `<article class="campo" style="border:1px solid #ccc;border-radius:6px;padding:12px;margin:10px 0"><h2 style="margin-top:0"><code>${esc(c.nome)}</code></h2><p>${esc(c.descricao)}</p>
+   <p class="muted">Tipo: ${esc(c.tipo)}${c.unidade ? " · Unidade: " + esc(c.unidade) : ""} · Tabelas: ${esc(c.tabelas.join(", "))}</p>
+   <p class="muted">Nomes originais: WFS <code>${esc(c.nomes_originais.wfs_sicar)}</code>; Consulta Pública <code>${esc(c.nomes_originais.shapefile_consulta_publica)}</code>; API Conecta <code>${esc(c.nomes_originais.api_conecta_sicar_imovel || "—")}</code></p>
+   ${c.valores_permitidos ? `<details><summary>Valores permitidos</summary><ul>${Object.entries(c.valores_permitidos).map(([k, v]) => `<li><code>${esc(k)}</code>: ${esc(v)}</li>`).join("")}</ul></details>` : ""}
+   ${c.base_legal ? `<p class="muted">Base legal: ${esc(c.base_legal.join("; "))}</p>` : ""}${c.ressalvas ? `<div class="note"><strong>Cuidados:</strong><ul>${c.ressalvas.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}</article>`;
+  const draw = () => { const s = $("#s").value.toLowerCase(); const l = d.campos.filter(c => JSON.stringify(c).toLowerCase().includes(s)); $("#o").innerHTML = l.length ? l.map(card).join("") : "<p>Nenhum campo encontrado.</p>"; };
+  $("#s").oninput = draw; draw();
+});
+</script>

@@ -1,0 +1,44 @@
+{
+  "sicar:sicar_imoveis_es": {
+    "source": "https://geoserver.car.gov.br/geoserver/sicar/ows",
+    "campos": {
+      "cod_imovel": "cod_imovel",
+      "uf": "uf",
+      "municipio": "municipio",
+      "cod_municipio_ibge": "cod_municipio_ibge",
+      "area": "area_ha",
+      "m_fiscal": "mod_fiscal",
+      "status_imovel": "status",
+      "condicao": "condicao",
+      "tipo_imovel": "tipo",
+      "dat_criacao": "data_criacao",
+      "data_atualizacao": "data_atualizacao"
+    },
+    "descartados": [],
+    "extras": {
+      "xmin/ymin/xmax/ymax": "bbox da geometria",
+      "geometry": "WKB, EPSG:4674"
+    }
+  },
+  "sicar:sicar_imoveis_ac": {
+    "source": "https://geoserver.car.gov.br/geoserver/sicar/ows",
+    "campos": {
+      "cod_imovel": "cod_imovel",
+      "uf": "uf",
+      "municipio": "municipio",
+      "cod_municipio_ibge": "cod_municipio_ibge",
+      "area": "area_ha",
+      "m_fiscal": "mod_fiscal",
+      "status_imovel": "status",
+      "condicao": "condicao",
+      "tipo_imovel": "tipo",
+      "dat_criacao": "data_criacao",
+      "data_atualizacao": "data_atualizacao"
+    },
+    "descartados": [],
+    "extras": {
+      "xmin/ymin/xmax/ymax": "bbox da geometria",
+      "geometry": "WKB, EPSG:4674"
+    }
+  }
+}

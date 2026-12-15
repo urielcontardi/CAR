@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}} · OpenCAR Dados (protótipo não oficial)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@govbr-ds/core/dist/core.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/web/app.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script src="/web/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="proto-bar" role="note">Protótipo InovaCAR · <strong>não oficial</strong> · não é um serviço do Governo Federal. Complementa o DSP/SICAR oficial.</div>
+<header class="site-header" id="header">
+  <div class="container-lg">
+    <div class="header-top">
+      <div class="header-logo"><span class="logo-mark" aria-hidden="true">◍</span><span class="header-sign">OpenCAR Dados</span></div>
+      <div class="header-title"><strong>OpenCAR Dados</strong> <span class="subt">protótipo InovaCAR (não oficial)</span></div>
+    </div>
+    <nav class="mainnav" aria-label="Principal">
+      <a href="/">Consulta</a><a href="/mudancas">O que mudou</a><a href="/gargalos">Gargalos</a><a href="/dados">Dados abertos</a><a href="/dicionario">Dicionário</a><a href="/evidencias">Evidências</a><a href="/docs">API</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container-lg">{{conteudo}}</main>
+<footer class="site-footer">
+  <div class="container-lg">
+    <p><strong>OpenCAR Dados</strong> é um protótipo não oficial do desafio InovaCAR. Complementa, e não substitui, o DSP/SICAR oficial do Serviço Florestal Brasileiro. Código aberto, licença GPL-3.0 (mesma do RER/DSP). Indícios apresentados são para análise, não decisão.</p>
+    <p class="fontes"><strong>Fontes e datas:</strong> {{fontes}} <a href="/evidencias#qualidade">metodologia</a></p>
+    <p>Sem dados pessoais (LGPD): CPF/CNPJ e nomes não são publicados. <a href="/evidencias#lgpd">Saiba mais</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@govbr-ds/core/dist/core-init.min.js"></script>
+</body>
+</html>

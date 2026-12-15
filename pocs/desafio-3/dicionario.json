@@ -1,0 +1,527 @@
+{
+ "versao": "1.0.0",
+ "atualizado_em": "2026-12-15",
+ "snapshot": "2026-12-15",
+ "tabelas": {
+  "attrs": "data/lake/snapshot=*/uf=<UF>/attrs.parquet (atributos, leve)",
+  "part": "data/lake/snapshot=*/uf=<UF>/part.parquet (atributos + geometria)",
+  "qualidade": "data/lake/snapshot=*/qualidade/uf=<UF>/part.parquet (indícios de sobreposição)"
+ },
+ "fontes_documentacao": [
+  "https://www.gov.br/conecta/catalogo/apis/sicar-imovel",
+  "https://agrobr.dev/docs/sources/sicar/ (camada WFS geoserver.car.gov.br, campos e códigos)",
+  "https://www.gov.br/car/pt-br/canais_atendimento/perguntas-frequentes/retificacao-de-car-e-acompanhamento-da-inscricao-e-da-analise",
+  "https://www.gov.br/car/pt-br/assuntos/o-que-e-o-sicar/modulos-do-sicar"
+ ],
+ "fontes_dados": {
+  "SICAR WFS": "https://geoserver.car.gov.br/geoserver/sicar/ows (camada sicar:sicar_imoveis_<uf>)",
+  "Consulta Pública": "https://consultapublica.car.gov.br/publico/imoveis/index (shapefile por município)",
+  "TI": "FUNAI Funai:tis_poligonais",
+  "UC": "TerraBrasilis/INPE prodes-legal-amz:conservation_units_legal_amazon",
+  "Embargo": "IBAMA PAMGIA adm_embargos_ibama_a",
+  "Desmatamento": "INPE PRODES yearly_deforestation"
+ },
+ "base_legal": [
+  "Lei 12.651/2012 (Código Florestal), art. 29: cria o CAR",
+  "Decreto 7.830/2012: regulamenta o SICAR e o CAR",
+  "IN MMA 2/2014: procedimentos do CAR"
+ ],
+ "lgpd": "Não são publicados CPF/CNPJ, nomes de titulares ou cadastrantes, nome do imóvel, nem contatos. Os dados vêm só das camadas públicas do SICAR, sem esses campos (a API Conecta do SICAR-Imóvel tem cpfCadastrante/nomeCadastrante, que NÃO são usados aqui). O embargo IBAMA entra só como geometria, sem autuado. O código do imóvel não identifica pessoa por si só, mas junto com fontes externas pode; use com finalidade legítima.",
+ "ressalvas_gerais": [
+  "Os campos da camada 'qualidade' são indícios para análise; não constituem decisão jurídica nem acusação.",
+  "Declaração do CAR é autodeclaratória: o contorno e a área são do titular até análise do órgão ambiental.",
+  "Dados refletem o snapshot indicado; o SICAR muda a todo momento."
+ ],
+ "campos": [
+  {
+   "nome": "cod_imovel",
+   "tipo": "texto",
+   "unidade": null,
+   "descricao": "Código único do imóvel no CAR, no formato UF-código IBGE do município (7 dígitos)-identificador de 32 caracteres. É a chave para ligar as tabelas.",
+   "tabelas": [
+    "attrs",
+    "part",
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "cod_imovel",
+    "shapefile_consulta_publica": "cod_imovel",
+    "api_conecta_sicar_imovel": "codigoImovel (a confirmar)"
+   },
+   "base_legal": [
+    "Lei 12.651/2012, art. 29",
+    "Decreto 7.830/2012",
+    "IN MMA 2/2014"
+   ]
+  },
+  {
+   "nome": "uf",
+   "tipo": "texto",
+   "unidade": null,
+   "descricao": "Sigla da Unidade da Federação do imóvel.",
+   "tabelas": [
+    "attrs",
+    "part",
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "uf",
+    "shapefile_consulta_publica": "uf",
+    "api_conecta_sicar_imovel": null
+   },
+   "valores_permitidos": {
+    "ES": "Espírito Santo",
+    "AC": "Acre"
+   },
+   "ressalvas": [
+    "Nesta publicação só ES e AC."
+   ]
+  },
+  {
+   "nome": "municipio",
+   "tipo": "texto",
+   "unidade": null,
+   "descricao": "Nome do município onde fica o imóvel, como o SICAR publica (com acentos).",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "municipio",
+    "shapefile_consulta_publica": "municipio",
+    "api_conecta_sicar_imovel": "municipio"
+   }
+  },
+  {
+   "nome": "cod_municipio_ibge",
+   "tipo": "inteiro",
+   "unidade": null,
+   "descricao": "Código do município no IBGE (7 dígitos).",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "cod_municipio_ibge",
+    "shapefile_consulta_publica": "cod_municipio_ibge",
+    "api_conecta_sicar_imovel": "identificadorMunicipio"
+   }
+  },
+  {
+   "nome": "area_ha",
+   "tipo": "decimal",
+   "unidade": "hectare (ha)",
+   "descricao": "Área total do imóvel rural declarada no cadastro.",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "area",
+    "shapefile_consulta_publica": "area",
+    "api_conecta_sicar_imovel": "areaTotalImovel"
+   },
+   "ressalvas": [
+    "A unidade não é declarada na camada do SICAR; os valores são compatíveis com hectares."
+   ]
+  },
+  {
+   "nome": "mod_fiscal",
+   "tipo": "decimal",
+   "unidade": "módulos fiscais",
+   "descricao": "Tamanho do imóvel medido em módulos fiscais (área dividida pelo módulo fiscal do município). Até 4 módulos fiscais = pequena propriedade, em regra.",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "m_fiscal",
+    "shapefile_consulta_publica": "m_fiscal",
+    "api_conecta_sicar_imovel": "numeroModulosFiscais"
+   },
+   "base_legal": [
+    "Lei 12.651/2012, art. 3º, V (pequena propriedade) e art. 3º, parágrafo único",
+    "Lei 8.629/1993 (módulo fiscal)"
+   ],
+   "ressalvas": [
+    "Pode ser zero ou vazio quando o município não tem módulo fiscal informado."
+   ]
+  },
+  {
+   "nome": "status",
+   "tipo": "texto",
+   "unidade": null,
+   "descricao": "Situação do cadastro (CAR) no sistema.",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "status_imovel",
+    "shapefile_consulta_publica": "status_imovel",
+    "api_conecta_sicar_imovel": "statusImovel"
+   },
+   "valores_permitidos": {
+    "AT": "Ativo: cadastro concluído e sem pendência registrada. Não significa que foi analisado nem aprovado.",
+    "PE": "Pendente: há notificação, sobreposição ou declaração a corrigir.",
+    "SU": "Suspenso: cadastro suspenso por decisão administrativa ou judicial.",
+    "CA": "Cancelado: cancelado por informação falsa/omissa, prazo de notificação descumprido, decisão ou pedido do titular."
+   },
+   "base_legal": [
+    "Decreto 7.830/2012, art. 6º e 7º",
+    "IN MMA 2/2014"
+   ],
+   "ressalvas": [
+    "O código RE (Retificado) existe na API Conecta, mas não aparece nesta base.",
+    "SU consta na camada WFS e em fontes secundárias; o catálogo Conecta lista só AT, PE, CA e RE."
+   ]
+  },
+  {
+   "nome": "condicao",
+   "tipo": "texto",
+   "unidade": null,
+   "descricao": "Em que etapa da análise o cadastro está (condição do cadastro).",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "condicao",
+    "shapefile_consulta_publica": "condicao",
+    "api_conecta_sicar_imovel": null
+   },
+   "valores_permitidos": {
+    "Aguardando análise": "Ainda não foi analisado.",
+    "Em análise": "Análise em andamento pelo órgão ambiental.",
+    "Analisado, aguardando atendimento a notificação": "Foi analisado, há pendências e o titular foi notificado para corrigir.",
+    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": "Analisado; há passivo a regularizar (ex.: Reserva Legal, APP) conforme a Lei 12.651/2012.",
+    "Analisado, em regularização ambiental (Lei nº 12.651/2012)": "Titular já está regularizando o passivo ambiental.",
+    "Analisado, em conformidade com a Lei nº 12.651/2012": "Analisado e em conformidade com o Código Florestal.",
+    "Analisado sem pendências": "Analisado, sem pendências.",
+    "Cancelado por decisão administrativa": "Cadastro cancelado pelo órgão.",
+    "Cancelado por decisão judicial": "Cadastro cancelado por ordem da Justiça.",
+    "Cancelado por solicitação do proprietário/possuidor": "Cadastro cancelado a pedido do titular."
+   },
+   "base_legal": [
+    "Lei 12.651/2012, arts. 29 a 30 e 59",
+    "Decreto 7.830/2012"
+   ],
+   "ressalvas": [
+    "A lista foi extraída dos valores reais da base (snapshot 2026-12-15); o SICAR pode criar novos textos."
+   ]
+  },
+  {
+   "nome": "tipo",
+   "tipo": "texto",
+   "unidade": null,
+   "descricao": "Tipo do imóvel declarado no CAR.",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "tipo_imovel",
+    "shapefile_consulta_publica": "tipo_imovel",
+    "api_conecta_sicar_imovel": "tipoImovel"
+   },
+   "valores_permitidos": {
+    "IRU": "Imóvel rural",
+    "AST": "Imóvel rural de assentamento da reforma agrária",
+    "PCT": "Imóvel rural de povos e comunidades tradicionais"
+   }
+  },
+  {
+   "nome": "data_criacao",
+   "tipo": "texto (data/hora ISO 8601, UTC)",
+   "unidade": null,
+   "descricao": "Data em que o cadastro foi feito no SICAR.",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "dat_criacao",
+    "shapefile_consulta_publica": "dat_criacao",
+    "api_conecta_sicar_imovel": "dataCriacaoRegistro"
+   },
+   "ressalvas": [
+    "Guardado como texto ISO; compara-se corretamente como texto."
+   ]
+  },
+  {
+   "nome": "data_atualizacao",
+   "tipo": "texto (data/hora ISO 8601, UTC)",
+   "unidade": null,
+   "descricao": "Data da última atualização do cadastro no SICAR.",
+   "tabelas": [
+    "attrs",
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "data_atualizacao",
+    "shapefile_consulta_publica": "data_atualizacao",
+    "api_conecta_sicar_imovel": "dataAtualizacaoRegistro"
+   },
+   "ressalvas": [
+    "Pode ser vazia (no AC, cerca de 19% dos imóveis). Imóveis sem data não entram em filtros por data."
+   ]
+  },
+  {
+   "nome": "snapshot",
+   "tipo": "data",
+   "unidade": null,
+   "descricao": "Dia em que esta cópia dos dados foi coletada do SICAR (versão do dado).",
+   "tabelas": [
+    "attrs",
+    "part",
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(não existe na fonte; gerado na coleta)",
+    "shapefile_consulta_publica": "(não existe na fonte; gerado na coleta)",
+    "api_conecta_sicar_imovel": null
+   }
+  },
+  {
+   "nome": "xmin",
+   "tipo": "decimal",
+   "unidade": "grau (SIRGAS 2000, EPSG:4674)",
+   "descricao": "Menor longitude do retângulo que envolve o imóvel.",
+   "tabelas": [
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(calculado da geometria)",
+    "shapefile_consulta_publica": "(calculado da geometria)",
+    "api_conecta_sicar_imovel": null
+   }
+  },
+  {
+   "nome": "ymin",
+   "tipo": "decimal",
+   "unidade": "grau (SIRGAS 2000)",
+   "descricao": "Menor latitude do retângulo que envolve o imóvel.",
+   "tabelas": [
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(calculado da geometria)",
+    "shapefile_consulta_publica": "(calculado da geometria)",
+    "api_conecta_sicar_imovel": null
+   }
+  },
+  {
+   "nome": "xmax",
+   "tipo": "decimal",
+   "unidade": "grau (SIRGAS 2000)",
+   "descricao": "Maior longitude do retângulo que envolve o imóvel.",
+   "tabelas": [
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(calculado da geometria)",
+    "shapefile_consulta_publica": "(calculado da geometria)",
+    "api_conecta_sicar_imovel": null
+   }
+  },
+  {
+   "nome": "ymax",
+   "tipo": "decimal",
+   "unidade": "grau (SIRGAS 2000)",
+   "descricao": "Maior latitude do retângulo que envolve o imóvel.",
+   "tabelas": [
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(calculado da geometria)",
+    "shapefile_consulta_publica": "(calculado da geometria)",
+    "api_conecta_sicar_imovel": null
+   }
+  },
+  {
+   "nome": "geometry",
+   "tipo": "geometria (polígono)",
+   "unidade": "SIRGAS 2000, EPSG:4674",
+   "descricao": "Contorno do imóvel como declarado no CAR.",
+   "tabelas": [
+    "part"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "the_geom / geom (campo de geometria da camada)",
+    "shapefile_consulta_publica": "the_geom / geom (campo de geometria da camada)",
+    "api_conecta_sicar_imovel": null
+   },
+   "base_legal": [
+    "IN MMA 2/2014 (georreferenciamento do perímetro)"
+   ],
+   "ressalvas": [
+    "Contorno declarado pelo titular; não é levantamento topográfico certificado."
+   ]
+  },
+  {
+   "nome": "geom_valida",
+   "tipo": "booleano",
+   "unidade": null,
+   "descricao": "A geometria declarada é válida (sem autointerseção etc.)?",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade."
+   ]
+  },
+  {
+   "nome": "geom_corrigivel",
+   "tipo": "booleano",
+   "unidade": null,
+   "descricao": "Se a geometria é inválida, ela pôde ser corrigida automaticamente?",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade."
+   ]
+  },
+  {
+   "nome": "n_vertices",
+   "tipo": "inteiro",
+   "unidade": "vértices",
+   "descricao": "Quantidade de pontos do contorno. Valor muito alto ou muito baixo pode indicar desenho de má qualidade.",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   }
+  },
+  {
+   "nome": "sobreposicao_car_pct",
+   "tipo": "decimal",
+   "unidade": "% da área do imóvel",
+   "descricao": "Parte da área do imóvel que também aparece dentro de outros imóveis do CAR.",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade.",
+    "Sobreposição entre cadastros é comum e pode ser regular (ex.: posse x propriedade)."
+   ]
+  },
+  {
+   "nome": "n_vizinhos_sobrepostos",
+   "tipo": "inteiro",
+   "unidade": "imóveis",
+   "descricao": "Quantos outros imóveis se sobrepõem a este.",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade."
+   ]
+  },
+  {
+   "nome": "sobrepoe_ti_ha",
+   "tipo": "decimal",
+   "unidade": "hectare (ha)",
+   "descricao": "Área do imóvel que cai dentro de Terra Indígena (FUNAI, tis_poligonais).",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "base_legal": [
+    "Constituição Federal, art. 231",
+    "Decreto 7.830/2012, art. 6º (sobreposição gera pendência)"
+   ],
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade.",
+    "Nulo/ausente = fonte indisponível, não 'zero'."
+   ]
+  },
+  {
+   "nome": "sobrepoe_uc_ha",
+   "tipo": "decimal",
+   "unidade": "hectare (ha)",
+   "descricao": "Área do imóvel que cai dentro de Unidade de Conservação (base MMA/CNUC via TerraBrasilis/INPE).",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "base_legal": [
+    "Lei 9.985/2000 (SNUC)"
+   ],
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade.",
+    "A camada usada cobre a Amazônia Legal; para ES pode estar incompleta."
+   ]
+  },
+  {
+   "nome": "sobrepoe_embargo_ibama_ha",
+   "tipo": "decimal",
+   "unidade": "hectare (ha)",
+   "descricao": "Área do imóvel que cai dentro de área embargada pelo IBAMA (PAMGIA, sem nomes nem CPF).",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade.",
+    "Embargo é ato administrativo; a camada pública não diz se foi levantado depois."
+   ]
+  },
+  {
+   "nome": "sobrepoe_prodes_pos2008_ha",
+   "tipo": "decimal",
+   "unidade": "hectare (ha)",
+   "descricao": "Área do imóvel com desmatamento detectado pelo PRODES/INPE depois de 22/07/2008.",
+   "tabelas": [
+    "qualidade"
+   ],
+   "nomes_originais": {
+    "wfs_sicar": "(derivado – qualidade)",
+    "shapefile_consulta_publica": "(derivado – qualidade)",
+    "api_conecta_sicar_imovel": null
+   },
+   "base_legal": [
+    "Lei 12.651/2012, arts. 3º, XXIX-XXX e 59 (marco de 22/07/2008)"
+   ],
+   "ressalvas": [
+    "Indício para análise; não é decisão jurídica nem prova de irregularidade.",
+    "Desmatamento pós-2008 pode ter autorização; não prova ilegalidade."
+   ]
+  }
+ ]
+}

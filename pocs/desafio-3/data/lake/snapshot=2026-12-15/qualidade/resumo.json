@@ -1,0 +1,33 @@
+{
+ "snapshot": "snapshot=2026-12-15",
+ "gerado_em": "2026-12-15T21:11:19+00:00",
+ "aviso": "Indicios de sobreposicao para analise; nao constitui decisao juridica. Colunas nulas = fonte indisponivel.",
+ "crs_calculo": "Albers equal-area SIRGAS2000 (paralelos -2/-22, origem -12/-54)",
+ "ufs": {
+  "AC": {
+   "n_imoveis": 63370,
+   "sobreposicao_car_ge_5pct": 50626,
+   "sobreposicao_car_ge_20pct": 42165,
+   "ti_indicio": 162,
+   "uc_indicio": 1906,
+   "embargo_ibama_indicio": 7366,
+   "prodes_pos2008_indicio": 21172,
+   "geometrias_invalidas": 19,
+   "invalidas_nao_corrigiveis": 0,
+   "tempo_s": 50.1
+  },
+  "ES": {
+   "n_imoveis": 131346,
+   "sobreposicao_car_ge_5pct": 48739,
+   "sobreposicao_car_ge_20pct": 33254,
+   "ti_indicio": 3,
+   "uc_indicio": 2428,
+   "embargo_ibama_indicio": 197,
+   "prodes_pos2008_indicio": 8448,
+   "geometrias_invalidas": 0,
+   "invalidas_nao_corrigiveis": 0,
+   "tempo_s": 40.7
+  }
+ },
+ "criterio_sobreposicao": "sobreposição relevante = pelo menos 1 ha E pelo menos 1% da área do imóvel"
+}

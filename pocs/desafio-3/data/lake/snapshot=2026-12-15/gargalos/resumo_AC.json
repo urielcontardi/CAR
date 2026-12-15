@@ -1,0 +1,976 @@
+{
+ "uf": "AC",
+ "snapshot": "2026-12-15",
+ "unidade_idade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+ "formula_score": "score_municipio = soma, sobre imoveis do backlog (etapas 1-3), de (1 + idade_anos) x (1 + n_riscos); idade_anos = anos desde data_atualizacao; n_riscos = #{sobreposicao_car>=20%, embargo IBAMA, TI, UC, PRODES pos-2008}, cada sobreposicao so conta se >= 1 ha E >= 1% da area do imovel.",
+ "aviso": "1 snapshot: vistas transversais; tempo-na-etapa e proxy.",
+ "funil": [
+  {
+   "etapa": "1 Aguardando analise",
+   "n": 48422,
+   "pct": 76.41
+  },
+  {
+   "etapa": "2 Em analise",
+   "n": 4554,
+   "pct": 7.19
+  },
+  {
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 2598,
+   "pct": 4.1
+  },
+  {
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 1607,
+   "pct": 2.54
+  },
+  {
+   "etapa": "5 Em regularizacao",
+   "n": 292,
+   "pct": 0.46
+  },
+  {
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 229,
+   "pct": 0.36
+  },
+  {
+   "etapa": "9 Cancelado",
+   "n": 5668,
+   "pct": 8.94
+  }
+ ],
+ "idade_etapa": [
+  {
+   "etapa": "1 Aguardando analise",
+   "n": 48422,
+   "unidade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+   "mediana_dias": 822.0,
+   "p75_dias": 1532.0,
+   "p90_dias": 2183.0,
+   "pct_parado_mais_1ano": 71.61,
+   "pct_parado_mais_3anos": 39.93,
+   "mediana_dias_desde_criacao": 1438.0,
+   "p90_dias_desde_criacao": 4397.0
+  },
+  {
+   "etapa": "2 Em analise",
+   "n": 4554,
+   "unidade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+   "mediana_dias": 2973.0,
+   "p75_dias": 3102.0,
+   "p90_dias": 3288.0,
+   "pct_parado_mais_1ano": 72.38,
+   "pct_parado_mais_3anos": 72.33,
+   "mediana_dias_desde_criacao": 4348.0,
+   "p90_dias_desde_criacao": 4492.0
+  },
+  {
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 2598,
+   "unidade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+   "mediana_dias": 1868.0,
+   "p75_dias": 3050.0,
+   "p90_dias": 3177.0,
+   "pct_parado_mais_1ano": 68.59,
+   "pct_parado_mais_3anos": 57.93,
+   "mediana_dias_desde_criacao": 4267.0,
+   "p90_dias_desde_criacao": 4514.0
+  },
+  {
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 1607,
+   "unidade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+   "mediana_dias": 820.0,
+   "p75_dias": 974.0,
+   "p90_dias": 2555.0,
+   "pct_parado_mais_1ano": 70.38,
+   "pct_parado_mais_3anos": 20.78,
+   "mediana_dias_desde_criacao": 923.0,
+   "p90_dias_desde_criacao": 3000.0
+  },
+  {
+   "etapa": "5 Em regularizacao",
+   "n": 292,
+   "unidade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+   "mediana_dias": 283.0,
+   "p75_dias": 400.0,
+   "p90_dias": 749.0,
+   "pct_parado_mais_1ano": 28.77,
+   "pct_parado_mais_3anos": 0.0,
+   "mediana_dias_desde_criacao": 435.5,
+   "p90_dias_desde_criacao": 1537.000000000002
+  },
+  {
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 229,
+   "unidade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+   "mediana_dias": 258.0,
+   "p75_dias": 442.0,
+   "p90_dias": 823.0,
+   "pct_parado_mais_1ano": 33.62,
+   "pct_parado_mais_3anos": 3.49,
+   "mediana_dias_desde_criacao": 322.0,
+   "p90_dias_desde_criacao": 1307.0
+  },
+  {
+   "etapa": "9 Cancelado",
+   "n": 5668,
+   "unidade": "dias desde a ultima atualizacao do cadastro (PROXY; nao e o tempo exato no estado)",
+   "mediana_dias": 666.0,
+   "p75_dias": 838.0,
+   "p90_dias": 2128.0,
+   "pct_parado_mais_1ano": 74.35,
+   "pct_parado_mais_3anos": 16.94,
+   "mediana_dias_desde_criacao": 2474.0,
+   "p90_dias_desde_criacao": 4438.0
+  }
+ ],
+ "ranking_top20": [
+  {
+   "municipio": "Rio Branco",
+   "n_backlog": 7714,
+   "idade_mediana_anos": 2.61,
+   "pct_sobrep_car20": 67.67,
+   "pct_embargo": 7.78,
+   "pct_ti": 0.0,
+   "pct_uc": 7.87,
+   "pct_prodes": 27.33,
+   "score": 52688.0
+  },
+  {
+   "municipio": "Feijó",
+   "n_backlog": 5027,
+   "idade_mediana_anos": 3.08,
+   "pct_sobrep_car20": 80.51,
+   "pct_embargo": 30.69,
+   "pct_ti": 0.04,
+   "pct_uc": 0.1,
+   "pct_prodes": 54.15,
+   "score": 47194.0
+  },
+  {
+   "municipio": "Sena Madureira",
+   "n_backlog": 4533,
+   "idade_mediana_anos": 2.37,
+   "pct_sobrep_car20": 59.03,
+   "pct_embargo": 19.02,
+   "pct_ti": 1.48,
+   "pct_uc": 3.0,
+   "pct_prodes": 43.86,
+   "score": 34442.0
+  },
+  {
+   "municipio": "Tarauacá",
+   "n_backlog": 3921,
+   "idade_mediana_anos": 2.44,
+   "pct_sobrep_car20": 70.7,
+   "pct_embargo": 13.62,
+   "pct_ti": 0.05,
+   "pct_uc": 0.05,
+   "pct_prodes": 54.76,
+   "score": 32370.0
+  },
+  {
+   "municipio": "Acrelândia",
+   "n_backlog": 3601,
+   "idade_mediana_anos": 2.91,
+   "pct_sobrep_car20": 73.56,
+   "pct_embargo": 11.69,
+   "pct_ti": 0.0,
+   "pct_uc": 0.0,
+   "pct_prodes": 22.52,
+   "score": 27689.0
+  },
+  {
+   "municipio": "Brasiléia",
+   "n_backlog": 2634,
+   "idade_mediana_anos": 2.66,
+   "pct_sobrep_car20": 77.9,
+   "pct_embargo": 6.76,
+   "pct_ti": 0.0,
+   "pct_uc": 0.84,
+   "pct_prodes": 28.47,
+   "score": 21886.0
+  },
+  {
+   "municipio": "Senador Guiomard",
+   "n_backlog": 3020,
+   "idade_mediana_anos": 1.09,
+   "pct_sobrep_car20": 53.61,
+   "pct_embargo": 1.99,
+   "pct_ti": 0.0,
+   "pct_uc": 0.0,
+   "pct_prodes": 12.98,
+   "score": 21130.0
+  },
+  {
+   "municipio": "Porto Acre",
+   "n_backlog": 3492,
+   "idade_mediana_anos": 2.11,
+   "pct_sobrep_car20": 73.28,
+   "pct_embargo": 4.73,
+   "pct_ti": 0.0,
+   "pct_uc": 0.0,
+   "pct_prodes": 25.92,
+   "score": 20495.0
+  },
+  {
+   "municipio": "Bujari",
+   "n_backlog": 3101,
+   "idade_mediana_anos": 2.5,
+   "pct_sobrep_car20": 69.3,
+   "pct_embargo": 11.71,
+   "pct_ti": 0.0,
+   "pct_uc": 2.35,
+   "pct_prodes": 29.25,
+   "score": 20067.0
+  },
+  {
+   "municipio": "Plácido de Castro",
+   "n_backlog": 3239,
+   "idade_mediana_anos": 3.04,
+   "pct_sobrep_car20": 63.04,
+   "pct_embargo": 2.1,
+   "pct_ti": 0.0,
+   "pct_uc": 0.0,
+   "pct_prodes": 12.75,
+   "score": 18098.0
+  },
+  {
+   "municipio": "Epitaciolândia",
+   "n_backlog": 1643,
+   "idade_mediana_anos": 5.19,
+   "pct_sobrep_car20": 69.93,
+   "pct_embargo": 3.71,
+   "pct_ti": 0.0,
+   "pct_uc": 6.63,
+   "pct_prodes": 13.94,
+   "score": 15278.0
+  },
+  {
+   "municipio": "Manoel Urbano",
+   "n_backlog": 1929,
+   "idade_mediana_anos": 2.02,
+   "pct_sobrep_car20": 76.05,
+   "pct_embargo": 17.37,
+   "pct_ti": 0.0,
+   "pct_uc": 0.0,
+   "pct_prodes": 49.71,
+   "score": 14517.0
+  },
+  {
+   "municipio": "Cruzeiro do Sul",
+   "n_backlog": 3369,
+   "idade_mediana_anos": 1.45,
+   "pct_sobrep_car20": 49.48,
+   "pct_embargo": 9.11,
+   "pct_ti": 0.3,
+   "pct_uc": 0.5,
+   "pct_prodes": 32.68,
+   "score": 13955.0
+  },
+  {
+   "municipio": "Mâncio Lima",
+   "n_backlog": 1551,
+   "idade_mediana_anos": 2.57,
+   "pct_sobrep_car20": 49.97,
+   "pct_embargo": 5.93,
+   "pct_ti": 0.0,
+   "pct_uc": 2.06,
+   "pct_prodes": 17.99,
+   "score": 9578.0
+  },
+  {
+   "municipio": "Capixaba",
+   "n_backlog": 1813,
+   "idade_mediana_anos": 2.5,
+   "pct_sobrep_car20": 55.93,
+   "pct_embargo": 6.67,
+   "pct_ti": 0.0,
+   "pct_uc": 0.33,
+   "pct_prodes": 31.16,
+   "score": 9380.0
+  },
+  {
+   "municipio": "Xapuri",
+   "n_backlog": 1463,
+   "idade_mediana_anos": 2.31,
+   "pct_sobrep_car20": 48.39,
+   "pct_embargo": 6.84,
+   "pct_ti": 0.0,
+   "pct_uc": 1.5,
+   "pct_prodes": 32.06,
+   "score": 9367.0
+  },
+  {
+   "municipio": "Rodrigues Alves",
+   "n_backlog": 1989,
+   "idade_mediana_anos": 2.04,
+   "pct_sobrep_car20": 52.99,
+   "pct_embargo": 5.13,
+   "pct_ti": 0.0,
+   "pct_uc": 0.45,
+   "pct_prodes": 34.59,
+   "score": 7892.0
+  },
+  {
+   "municipio": "Assis Brasil",
+   "n_backlog": 677,
+   "idade_mediana_anos": 2.9,
+   "pct_sobrep_car20": 59.97,
+   "pct_embargo": 12.11,
+   "pct_ti": 0.3,
+   "pct_uc": 1.18,
+   "pct_prodes": 35.3,
+   "score": 5188.0
+  },
+  {
+   "municipio": "Jordão",
+   "n_backlog": 322,
+   "idade_mediana_anos": 2.46,
+   "pct_sobrep_car20": 56.21,
+   "pct_embargo": 13.04,
+   "pct_ti": 1.24,
+   "pct_uc": 2.17,
+   "pct_prodes": 51.24,
+   "score": 3042.0
+  },
+  {
+   "municipio": "Porto Walter",
+   "n_backlog": 337,
+   "idade_mediana_anos": 1.27,
+   "pct_sobrep_car20": 55.19,
+   "pct_embargo": 19.29,
+   "pct_ti": 0.0,
+   "pct_uc": 0.89,
+   "pct_prodes": 37.98,
+   "score": 2374.0
+  }
+ ],
+ "coortes": [
+  {
+   "ano": 2014,
+   "etapa": "1 Aguardando analise",
+   "n": 5287,
+   "pct": 56.53
+  },
+  {
+   "ano": 2014,
+   "etapa": "2 Em analise",
+   "n": 2004,
+   "pct": 21.43
+  },
+  {
+   "ano": 2014,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 1100,
+   "pct": 11.76
+  },
+  {
+   "ano": 2014,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 32,
+   "pct": 0.34
+  },
+  {
+   "ano": 2014,
+   "etapa": "9 Cancelado",
+   "n": 929,
+   "pct": 9.93
+  },
+  {
+   "ano": 2015,
+   "etapa": "1 Aguardando analise",
+   "n": 2844,
+   "pct": 56.16
+  },
+  {
+   "ano": 2015,
+   "etapa": "2 Em analise",
+   "n": 1165,
+   "pct": 23.01
+  },
+  {
+   "ano": 2015,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 513,
+   "pct": 10.13
+  },
+  {
+   "ano": 2015,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 16,
+   "pct": 0.32
+  },
+  {
+   "ano": 2015,
+   "etapa": "9 Cancelado",
+   "n": 526,
+   "pct": 10.39
+  },
+  {
+   "ano": 2016,
+   "etapa": "1 Aguardando analise",
+   "n": 5442,
+   "pct": 75.27
+  },
+  {
+   "ano": 2016,
+   "etapa": "2 Em analise",
+   "n": 872,
+   "pct": 12.06
+  },
+  {
+   "ano": 2016,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 374,
+   "pct": 5.17
+  },
+  {
+   "ano": 2016,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 14,
+   "pct": 0.19
+  },
+  {
+   "ano": 2016,
+   "etapa": "5 Em regularizacao",
+   "n": 2,
+   "pct": 0.03
+  },
+  {
+   "ano": 2016,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 2,
+   "pct": 0.03
+  },
+  {
+   "ano": 2016,
+   "etapa": "9 Cancelado",
+   "n": 524,
+   "pct": 7.25
+  },
+  {
+   "ano": 2017,
+   "etapa": "1 Aguardando analise",
+   "n": 558,
+   "pct": 52.1
+  },
+  {
+   "ano": 2017,
+   "etapa": "2 Em analise",
+   "n": 243,
+   "pct": 22.69
+  },
+  {
+   "ano": 2017,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 102,
+   "pct": 9.52
+  },
+  {
+   "ano": 2017,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 3,
+   "pct": 0.28
+  },
+  {
+   "ano": 2017,
+   "etapa": "5 Em regularizacao",
+   "n": 1,
+   "pct": 0.09
+  },
+  {
+   "ano": 2017,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 1,
+   "pct": 0.09
+  },
+  {
+   "ano": 2017,
+   "etapa": "9 Cancelado",
+   "n": 163,
+   "pct": 15.22
+  },
+  {
+   "ano": 2018,
+   "etapa": "1 Aguardando analise",
+   "n": 898,
+   "pct": 54.46
+  },
+  {
+   "ano": 2018,
+   "etapa": "2 Em analise",
+   "n": 226,
+   "pct": 13.71
+  },
+  {
+   "ano": 2018,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 103,
+   "pct": 6.25
+  },
+  {
+   "ano": 2018,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 131,
+   "pct": 7.94
+  },
+  {
+   "ano": 2018,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 5,
+   "pct": 0.3
+  },
+  {
+   "ano": 2018,
+   "etapa": "9 Cancelado",
+   "n": 286,
+   "pct": 17.34
+  },
+  {
+   "ano": 2019,
+   "etapa": "1 Aguardando analise",
+   "n": 1145,
+   "pct": 71.03
+  },
+  {
+   "ano": 2019,
+   "etapa": "2 Em analise",
+   "n": 8,
+   "pct": 0.5
+  },
+  {
+   "ano": 2019,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 68,
+   "pct": 4.22
+  },
+  {
+   "ano": 2019,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 58,
+   "pct": 3.6
+  },
+  {
+   "ano": 2019,
+   "etapa": "5 Em regularizacao",
+   "n": 3,
+   "pct": 0.19
+  },
+  {
+   "ano": 2019,
+   "etapa": "9 Cancelado",
+   "n": 330,
+   "pct": 20.47
+  },
+  {
+   "ano": 2020,
+   "etapa": "1 Aguardando analise",
+   "n": 1643,
+   "pct": 75.4
+  },
+  {
+   "ano": 2020,
+   "etapa": "2 Em analise",
+   "n": 6,
+   "pct": 0.28
+  },
+  {
+   "ano": 2020,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 71,
+   "pct": 3.26
+  },
+  {
+   "ano": 2020,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 76,
+   "pct": 3.49
+  },
+  {
+   "ano": 2020,
+   "etapa": "5 Em regularizacao",
+   "n": 3,
+   "pct": 0.14
+  },
+  {
+   "ano": 2020,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 2,
+   "pct": 0.09
+  },
+  {
+   "ano": 2020,
+   "etapa": "9 Cancelado",
+   "n": 378,
+   "pct": 17.35
+  },
+  {
+   "ano": 2021,
+   "etapa": "1 Aguardando analise",
+   "n": 2184,
+   "pct": 79.02
+  },
+  {
+   "ano": 2021,
+   "etapa": "2 Em analise",
+   "n": 14,
+   "pct": 0.51
+  },
+  {
+   "ano": 2021,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 96,
+   "pct": 3.47
+  },
+  {
+   "ano": 2021,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 105,
+   "pct": 3.8
+  },
+  {
+   "ano": 2021,
+   "etapa": "5 Em regularizacao",
+   "n": 11,
+   "pct": 0.4
+  },
+  {
+   "ano": 2021,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 2,
+   "pct": 0.07
+  },
+  {
+   "ano": 2021,
+   "etapa": "9 Cancelado",
+   "n": 352,
+   "pct": 12.74
+  },
+  {
+   "ano": 2022,
+   "etapa": "1 Aguardando analise",
+   "n": 4158,
+   "pct": 88.45
+  },
+  {
+   "ano": 2022,
+   "etapa": "2 Em analise",
+   "n": 1,
+   "pct": 0.02
+  },
+  {
+   "ano": 2022,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 33,
+   "pct": 0.7
+  },
+  {
+   "ano": 2022,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 17,
+   "pct": 0.36
+  },
+  {
+   "ano": 2022,
+   "etapa": "5 Em regularizacao",
+   "n": 11,
+   "pct": 0.23
+  },
+  {
+   "ano": 2022,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 3,
+   "pct": 0.06
+  },
+  {
+   "ano": 2022,
+   "etapa": "9 Cancelado",
+   "n": 478,
+   "pct": 10.17
+  },
+  {
+   "ano": 2023,
+   "etapa": "1 Aguardando analise",
+   "n": 4888,
+   "pct": 85.72
+  },
+  {
+   "ano": 2023,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 38,
+   "pct": 0.67
+  },
+  {
+   "ano": 2023,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 208,
+   "pct": 3.65
+  },
+  {
+   "ano": 2023,
+   "etapa": "5 Em regularizacao",
+   "n": 14,
+   "pct": 0.25
+  },
+  {
+   "ano": 2023,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 30,
+   "pct": 0.53
+  },
+  {
+   "ano": 2023,
+   "etapa": "9 Cancelado",
+   "n": 524,
+   "pct": 9.19
+  },
+  {
+   "ano": 2024,
+   "etapa": "1 Aguardando analise",
+   "n": 5166,
+   "pct": 81.53
+  },
+  {
+   "ano": 2024,
+   "etapa": "2 Em analise",
+   "n": 1,
+   "pct": 0.02
+  },
+  {
+   "ano": 2024,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 63,
+   "pct": 0.99
+  },
+  {
+   "ano": 2024,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 419,
+   "pct": 6.61
+  },
+  {
+   "ano": 2024,
+   "etapa": "5 Em regularizacao",
+   "n": 39,
+   "pct": 0.62
+  },
+  {
+   "ano": 2024,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 9,
+   "pct": 0.14
+  },
+  {
+   "ano": 2024,
+   "etapa": "9 Cancelado",
+   "n": 639,
+   "pct": 10.09
+  },
+  {
+   "ano": 2025,
+   "etapa": "1 Aguardando analise",
+   "n": 6835,
+   "pct": 89.6
+  },
+  {
+   "ano": 2025,
+   "etapa": "2 Em analise",
+   "n": 5,
+   "pct": 0.07
+  },
+  {
+   "ano": 2025,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 30,
+   "pct": 0.39
+  },
+  {
+   "ano": 2025,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 194,
+   "pct": 2.54
+  },
+  {
+   "ano": 2025,
+   "etapa": "5 Em regularizacao",
+   "n": 112,
+   "pct": 1.47
+  },
+  {
+   "ano": 2025,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 48,
+   "pct": 0.63
+  },
+  {
+   "ano": 2025,
+   "etapa": "9 Cancelado",
+   "n": 404,
+   "pct": 5.3
+  },
+  {
+   "ano": 2026,
+   "etapa": "1 Aguardando analise",
+   "n": 7374,
+   "pct": 91.24
+  },
+  {
+   "ano": 2026,
+   "etapa": "2 Em analise",
+   "n": 9,
+   "pct": 0.11
+  },
+  {
+   "ano": 2026,
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 7,
+   "pct": 0.09
+  },
+  {
+   "ano": 2026,
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 334,
+   "pct": 4.13
+  },
+  {
+   "ano": 2026,
+   "etapa": "5 Em regularizacao",
+   "n": 96,
+   "pct": 1.19
+  },
+  {
+   "ano": 2026,
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 127,
+   "pct": 1.57
+  },
+  {
+   "ano": 2026,
+   "etapa": "9 Cancelado",
+   "n": 135,
+   "pct": 1.67
+  }
+ ],
+ "pequenos": [
+  {
+   "grupo": "medio/grande (>4 ou s/ dado)",
+   "etapa": "1 Aguardando analise",
+   "n": 1273,
+   "pct_no_grupo": 67.14,
+   "mediana_dias_desde_atualizacao": 993.0,
+   "pct_com_algum_risco": 75.1
+  },
+  {
+   "grupo": "medio/grande (>4 ou s/ dado)",
+   "etapa": "2 Em analise",
+   "n": 64,
+   "pct_no_grupo": 3.38,
+   "mediana_dias_desde_atualizacao": 3092.0,
+   "pct_com_algum_risco": 90.63
+  },
+  {
+   "grupo": "medio/grande (>4 ou s/ dado)",
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 95,
+   "pct_no_grupo": 5.01,
+   "mediana_dias_desde_atualizacao": 1718.0,
+   "pct_com_algum_risco": 66.32
+  },
+  {
+   "grupo": "medio/grande (>4 ou s/ dado)",
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 106,
+   "pct_no_grupo": 5.59,
+   "mediana_dias_desde_atualizacao": 254.5,
+   "pct_com_algum_risco": 69.81
+  },
+  {
+   "grupo": "medio/grande (>4 ou s/ dado)",
+   "etapa": "5 Em regularizacao",
+   "n": 24,
+   "pct_no_grupo": 1.27,
+   "mediana_dias_desde_atualizacao": 227.0,
+   "pct_com_algum_risco": 75.0
+  },
+  {
+   "grupo": "medio/grande (>4 ou s/ dado)",
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 1,
+   "pct_no_grupo": 0.05,
+   "mediana_dias_desde_atualizacao": 5.0,
+   "pct_com_algum_risco": 100.0
+  },
+  {
+   "grupo": "medio/grande (>4 ou s/ dado)",
+   "etapa": "9 Cancelado",
+   "n": 333,
+   "pct_no_grupo": 17.56,
+   "mediana_dias_desde_atualizacao": 666.0,
+   "pct_com_algum_risco": 96.7
+  },
+  {
+   "grupo": "pequeno (mod_fiscal<=4)",
+   "etapa": "1 Aguardando analise",
+   "n": 47149,
+   "pct_no_grupo": 76.7,
+   "mediana_dias_desde_atualizacao": 818.0,
+   "pct_com_algum_risco": 76.35
+  },
+  {
+   "grupo": "pequeno (mod_fiscal<=4)",
+   "etapa": "2 Em analise",
+   "n": 4490,
+   "pct_no_grupo": 7.3,
+   "mediana_dias_desde_atualizacao": 2969.0,
+   "pct_com_algum_risco": 76.88
+  },
+  {
+   "grupo": "pequeno (mod_fiscal<=4)",
+   "etapa": "3 Analisado, aguardando notificacao",
+   "n": 2503,
+   "pct_no_grupo": 4.07,
+   "mediana_dias_desde_atualizacao": 1874.0,
+   "pct_com_algum_risco": 66.52
+  },
+  {
+   "grupo": "pequeno (mod_fiscal<=4)",
+   "etapa": "4 Analisado, aguardando regularizacao",
+   "n": 1501,
+   "pct_no_grupo": 2.44,
+   "mediana_dias_desde_atualizacao": 841.0,
+   "pct_com_algum_risco": 72.02
+  },
+  {
+   "grupo": "pequeno (mod_fiscal<=4)",
+   "etapa": "5 Em regularizacao",
+   "n": 268,
+   "pct_no_grupo": 0.44,
+   "mediana_dias_desde_atualizacao": 296.0,
+   "pct_com_algum_risco": 75.75
+  },
+  {
+   "grupo": "pequeno (mod_fiscal<=4)",
+   "etapa": "6 Conforme / sem pendencias",
+   "n": 228,
+   "pct_no_grupo": 0.37,
+   "mediana_dias_desde_atualizacao": 258.5,
+   "pct_com_algum_risco": 51.32
+  },
+  {
+   "grupo": "pequeno (mod_fiscal<=4)",
+   "etapa": "9 Cancelado",
+   "n": 5335,
+   "pct_no_grupo": 8.68,
+   "mediana_dias_desde_atualizacao": 666.0,
+   "pct_com_algum_risco": 92.61
+  }
+ ],
+ "transicoes": {
+  "status": "dados insuficientes",
+  "motivo": "sem log de eventos: requer >= 2 snapshots (changeset.py)"
+ }
+}

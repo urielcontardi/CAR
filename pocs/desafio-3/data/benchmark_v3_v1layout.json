@@ -1,0 +1,455 @@
+{
+  "meta": {
+    "run_utc": "2026-12-15T21:04:12+00:00",
+    "snapshot": "snapshot=2026-12-15",
+    "runs_per_question": 5,
+    "wfs_sleep_s": 2.0,
+    "machine": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "cpu": "Apple M2",
+      "cores": "8",
+      "ram_gb": 24,
+      "python": "3.14.7",
+      "duckdb": "2.0.1",
+      "caddy": "v2.11.9"
+    },
+    "cutoff_q2": "2026-11-15T00:00:00Z",
+    "bbox_q3": [
+      -40.748,
+      -20.045,
+      -40.652,
+      -19.955
+    ],
+    "tcp_connect_ms_to_geoserver": 64
+  },
+  "questions": {
+    "Q1": {
+      "question": {
+        "uf": "ES",
+        "params": [
+          "Linhares",
+          "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)"
+        ],
+        "wfs_params": {
+          "propertyName": "cod_imovel,status_imovel,dat_criacao,data_atualizacao,area,condicao,uf,municipio,cod_municipio_ibge,m_fiscal,tipo_imovel",
+          "cql_filter": "municipio='Linhares' AND condicao='Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)'"
+        }
+      },
+      "rows_new": 804,
+      "rows_wfs": [
+        804,
+        804,
+        804,
+        804,
+        804
+      ],
+      "wfs": {
+        "p50": 0.351,
+        "p95": 0.377,
+        "min": 0.324,
+        "max": 0.384,
+        "n": 5,
+        "bytes_wire_median": 69933,
+        "bytes_uncompressed_median": 356135,
+        "errors": 0
+      },
+      "new_http": {
+        "p50": 0.045,
+        "p95": 0.061,
+        "min": 0.042,
+        "max": 0.065,
+        "n": 5,
+        "bytes_median": 5516631,
+        "requests_median": 9
+      },
+      "new_local": {
+        "p50": 0.01,
+        "p95": 0.011,
+        "min": 0.009,
+        "max": 0.011,
+        "n": 5
+      },
+      "parity": {
+        "new": 804,
+        "wfs": 804,
+        "only_new": 0,
+        "only_wfs": 0,
+        "identical": true,
+        "sample_only_new": [],
+        "sample_only_wfs": []
+      }
+    },
+    "Q1b": {
+      "question": {
+        "uf": "AC",
+        "params": [
+          "Senador Guiomard",
+          "Analisado, aguardando atendimento a notificação"
+        ],
+        "wfs_params": {
+          "propertyName": "cod_imovel,status_imovel,dat_criacao,data_atualizacao,area,condicao,uf,municipio,cod_municipio_ibge,m_fiscal,tipo_imovel",
+          "cql_filter": "municipio='Senador Guiomard' AND condicao='Analisado, aguardando atendimento a notificação'"
+        }
+      },
+      "rows_new": 588,
+      "rows_wfs": [
+        588,
+        588,
+        588,
+        588,
+        588
+      ],
+      "wfs": {
+        "p50": 0.329,
+        "p95": 1.152,
+        "min": 0.313,
+        "max": 1.358,
+        "n": 5,
+        "bytes_wire_median": 50582,
+        "bytes_uncompressed_median": 275400,
+        "errors": 0
+      },
+      "new_http": {
+        "p50": 0.041,
+        "p95": 0.047,
+        "min": 0.032,
+        "max": 0.048,
+        "n": 5,
+        "bytes_median": 3004940,
+        "requests_median": 8
+      },
+      "new_local": {
+        "p50": 0.01,
+        "p95": 0.012,
+        "min": 0.01,
+        "max": 0.012,
+        "n": 5
+      },
+      "parity": {
+        "new": 588,
+        "wfs": 588,
+        "only_new": 0,
+        "only_wfs": 0,
+        "identical": true,
+        "sample_only_new": [],
+        "sample_only_wfs": []
+      }
+    },
+    "Q2": {
+      "question": {
+        "uf": "AC",
+        "params": [
+          "2026-11-15T00:00:00Z"
+        ],
+        "wfs_params": {
+          "propertyName": "cod_imovel,status_imovel,dat_criacao,data_atualizacao,area,condicao,uf,municipio,cod_municipio_ibge,m_fiscal,tipo_imovel",
+          "cql_filter": "data_atualizacao >= '2026-11-15T00:00:00Z'"
+        }
+      },
+      "rows_new": 8730,
+      "rows_wfs": [
+        8730,
+        8730,
+        8730,
+        8730,
+        8730
+      ],
+      "wfs": {
+        "p50": 1.72,
+        "p95": 1.959,
+        "min": 1.478,
+        "max": 2.007,
+        "n": 5,
+        "bytes_wire_median": 429334,
+        "bytes_uncompressed_median": 3820634,
+        "errors": 0
+      },
+      "new_http": {
+        "p50": 0.041,
+        "p95": 0.043,
+        "min": 0.04,
+        "max": 0.043,
+        "n": 5,
+        "bytes_median": 3004940,
+        "requests_median": 6
+      },
+      "new_local": {
+        "p50": 0.019,
+        "p95": 0.021,
+        "min": 0.019,
+        "max": 0.021,
+        "n": 5
+      },
+      "parity": {
+        "new": 8730,
+        "wfs": 8730,
+        "only_new": 0,
+        "only_wfs": 0,
+        "identical": true,
+        "sample_only_new": [],
+        "sample_only_wfs": []
+      }
+    },
+    "Q3": {
+      "question": {
+        "uf": "ES",
+        "params": [],
+        "wfs_params": {
+          "bbox": "-40.748,-20.045,-40.652,-19.955,EPSG:4674"
+        }
+      },
+      "rows_new": 1289,
+      "rows_wfs": [
+        1289,
+        1289,
+        1289,
+        1289,
+        1289
+      ],
+      "wfs": {
+        "p50": 0.675,
+        "p95": 0.905,
+        "min": 0.539,
+        "max": 0.935,
+        "n": 5,
+        "bytes_wire_median": 231371,
+        "bytes_uncompressed_median": 1212905,
+        "errors": 0
+      },
+      "new_http": {
+        "p50": 0.063,
+        "p95": 0.066,
+        "min": 0.054,
+        "max": 0.067,
+        "n": 5,
+        "bytes_median": 21806423,
+        "requests_median": 13
+      },
+      "new_local": {
+        "p50": 0.019,
+        "p95": 0.024,
+        "min": 0.018,
+        "max": 0.025,
+        "n": 5
+      },
+      "parity": {
+        "new": 1289,
+        "wfs": 1289,
+        "only_new": 0,
+        "only_wfs": 0,
+        "identical": true,
+        "sample_only_new": [],
+        "sample_only_wfs": []
+      }
+    },
+    "Q4": {
+      "question": {
+        "uf": "ES",
+        "params": null,
+        "wfs_params": "cod_imovel='<id>' (5 ids distintos)"
+      },
+      "rows_new": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rows_wfs": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wfs": {
+        "p50": 0.213,
+        "p95": 1.02,
+        "min": 0.21,
+        "max": 1.208,
+        "n": 5,
+        "bytes_wire_median": 505,
+        "bytes_uncompressed_median": 586,
+        "errors": 0
+      },
+      "new_http": {
+        "p50": 0.029,
+        "p95": 0.032,
+        "min": 0.026,
+        "max": 0.033,
+        "n": 5,
+        "bytes_median": 5516631,
+        "requests_median": 5
+      },
+      "new_local": {
+        "p50": 0.009,
+        "p95": 0.01,
+        "min": 0.009,
+        "max": 0.01,
+        "n": 5
+      },
+      "parity": {
+        "identical": true,
+        "per_run": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "Q5": {
+      "question": {
+        "uf": "ES",
+        "note": "group by municipio x condicao; WFS sem agregacao => paginar tudo"
+      },
+      "rows_new": 388,
+      "rows_wfs": "50000 linhas brutas em 5 paginas medidas (de 14 necessarias)",
+      "wfs": {
+        "p50": 3.531,
+        "p95": 4.691,
+        "min": 2.481,
+        "max": 4.952,
+        "n": 5,
+        "note": "POR PAGINA; total EXTRAPOLADO = 14 paginas x mediana",
+        "pages_needed": 14,
+        "bytes_wire_per_page_median": 477285,
+        "total_s_extrapolated": 49.43,
+        "total_bytes_extrapolated": 6681990,
+        "errors": 0
+      },
+      "new_http": {
+        "p50": 0.018,
+        "p95": 0.02,
+        "min": 0.015,
+        "max": 0.02,
+        "n": 5,
+        "bytes_median": 146775,
+        "requests_median": 8
+      },
+      "new_local": {
+        "p50": 0.005,
+        "p95": 0.006,
+        "min": 0.005,
+        "max": 0.006,
+        "n": 5
+      },
+      "parity": {
+        "sample_rows_checked": 50000,
+        "mismatches": 0,
+        "identical": true,
+        "note": "paridade por linha nas paginas medidas (cod_imovel->municipio,condicao); agregado completo nao refeito no WFS (limite de 5 chamadas)"
+      }
+    }
+  },
+  "concurrency": {
+    "1_clients": {
+      "total_wall_s": 0.66,
+      "queries": 4,
+      "errors": 0,
+      "error_sample": [],
+      "bytes_served": 35844625,
+      "http_requests": 31,
+      "qps": 6.1,
+      "per_query": {
+        "Q1": {
+          "p50": 0.15,
+          "p95": 0.15,
+          "min": 0.15,
+          "max": 0.15,
+          "n": 1
+        },
+        "Q2": {
+          "p50": 0.153,
+          "p95": 0.153,
+          "min": 0.153,
+          "max": 0.153,
+          "n": 1
+        },
+        "Q3": {
+          "p50": 0.189,
+          "p95": 0.189,
+          "min": 0.189,
+          "max": 0.189,
+          "n": 1
+        },
+        "Q4": {
+          "p50": 0.149,
+          "p95": 0.149,
+          "min": 0.149,
+          "max": 0.149,
+          "n": 1
+        }
+      }
+    },
+    "50_clients": {
+      "total_wall_s": 15.06,
+      "queries": 200,
+      "errors": 0,
+      "error_sample": [],
+      "bytes_served": 1792231250,
+      "http_requests": 1722,
+      "qps": 13.28,
+      "per_query": {
+        "Q1": {
+          "p50": 3.936,
+          "p95": 7.902,
+          "min": 0.616,
+          "max": 9.737,
+          "n": 50
+        },
+        "Q2": {
+          "p50": 0.589,
+          "p95": 4.15,
+          "min": 0.238,
+          "max": 4.238,
+          "n": 50
+        },
+        "Q3": {
+          "p50": 4.37,
+          "p95": 6.839,
+          "min": 1.968,
+          "max": 9.5,
+          "n": 50
+        },
+        "Q4": {
+          "p50": 3.259,
+          "p95": 7.877,
+          "min": 0.431,
+          "max": 8.901,
+          "n": 50
+        }
+      }
+    },
+    "note": "clientes e servidor na MESMA maquina (loopback): CPU do cliente DuckDB x50 compete com o servidor; nao e capacidade de CDN. Servidor governamental NAO foi testado sob carga."
+  },
+  "download_probe": {
+    "old_portal_consultapublica_car_gov_br": "NAO resolve no DNS (portal antigo fora do ar)",
+    "new_portal": "https://consulta.car.gov.br/geoservices (SPA; front carrega google reCAPTCHA api.js; config/env.json traz siteKey)",
+    "ui_gate": "UI avisa 'recaptchaWarn' e exige reCAPTCHA antes do download; guias anteriores (2023-24) descrevem captcha + e-mail no portal antigo por municipio",
+    "observation": "o endpoint GET consulta.car.gov.br/api/downloadBase/get-url-file-s3?fileName=<UF>[_<Municipio>]_AREA_IMOVEL.gpkg&typeFile=gpkg respondeu 200 com URL S3 pre-assinada (1h) SEM enviar token de captcha numa chamada direta; NAO usado para baixar, so Range 0-0 para ler o tamanho. Pode mudar a qualquer momento; o contrato oficial e a UI com captcha.",
+    "sizes_bytes": {
+      "ES_AREA_IMOVEL.gpkg (UF inteira)": 96976896,
+      "ES_Linhares_AREA_IMOVEL.gpkg (1 municipio)": 2809856,
+      "AC_AREA_IMOVEL.gpkg (UF inteira)": 25960448
+    },
+    "formats": "GPKG/CSV por tema (perimetros, APP, RL...); atualizacao mensal segundo a pagina 'Sobre'",
+    "download_time": "NAO medido (exigiria baixar via fluxo com captcha); so tamanhos."
+  }
+}

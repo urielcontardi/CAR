@@ -1,0 +1,23 @@
+<nav aria-label="Você está aqui" class="muted"><a href="/">Consulta</a> › Imóvel</nav>
+<h1 id="t">Ficha do imóvel</h1><div id="o"><p class="info">Carregando…</p></div>
+<script>
+const cod = decodeURIComponent(location.pathname.split("/").pop());
+const NOMES = { cod_imovel: "Código do imóvel", uf: "Estado", municipio: "Município", cod_municipio_ibge: "Código IBGE do município", area_ha: "Área (ha)", mod_fiscal: "Módulos fiscais", status: "Situação do cadastro", condicao: "Etapa da análise", tipo: "Tipo de cadastro", data_criacao: "Cadastrado em", data_atualizacao: "Última atualização" };
+api("/api/imovel/" + encodeURIComponent(cod)).then(r => {
+  $("#t").textContent = "Imóvel " + r.cod_imovel;
+  const q = r.qualidade;
+  const ind = q.indicadores.map(i => `<tr><td>${esc(i.rotulo)}</td><td>${i.ha == null ? "—" : nf(Math.round(i.ha * 100) / 100)} ha</td><td>${i.relevante == null ? '<span class="badge nd">sem dado</span>' : i.relevante ? '<span class="badge sim">indício a analisar</span>' : '<span class="badge nao">abaixo do critério</span>'}</td><td>${esc(i.fonte || "—")}<br><span class="muted">coletado em ${esc(i.data_coleta || "—")}</span></td></tr>`).join("");
+  const mud = r.mudancas.length ? tabela(["Data", "Operação", "De", "Para"], r.mudancas.map(m => [m.data_evento, m.op, m.de_condicao, m.para_condicao])) : `<p class="muted">Ainda não há changeset diário para este imóvel (são necessários dois snapshots). <a href="${r.link_mudancas}">O que mudou nesta UF desde a data da última atualização</a> (aproximado).</p>`;
+  $("#o").innerHTML = `<div class="grid2"><div>
+    <h2>Em linguagem simples</h2><dl class="kv">${r.atributos.filter(a => NOMES[a.campo]).map(a => `<dt>${NOMES[a.campo]}</dt><dd>${esc(a.valor)}${a.explicacao && ["status", "condicao", "tipo", "mod_fiscal"].includes(a.campo) ? `<br><span class="muted">${esc(a.explicacao)}</span>` : ""}</dd>`).join("")}</dl>
+    <p class="muted">Dados do snapshot ${esc(r.snapshot)}. Significado de cada campo no <a href="/dicionario">dicionário</a>. Sem nome ou CPF do titular (LGPD).</p></div>
+    <div><div id="map" class="map" role="img" aria-label="Mapa do imóvel"></div></div></div>
+  <h2>Indicadores de qualidade</h2>
+  <div class="note"><strong>Indício para análise, não decisão.</strong> ${esc(q.criterio)}. <a href="${q.metodologia}">Metodologia</a>.</div>
+  <p><strong>Sobreposição com outros CARs:</strong> ${nf(Math.round(q.sobreposicao_car_pct * 10) / 10)}% da área, com ${q.n_vizinhos_sobrepostos} imóvel(is). Geometria ${q.geometria_valida ? "válida" : "inválida (corrigida automaticamente nos cálculos)"}.</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Base</th><th scope="col">Sobreposição</th><th scope="col">Situação</th><th scope="col">Fonte e data</th></tr></thead><tbody>${ind}</tbody></table></div>
+  <h2>Última atualização e mudanças</h2><p>Última atualização do cadastro: <strong>${esc(r.ultima_atualizacao)}</strong>.</p>${mud}
+  <p><a class="btn sec" href="/api/imovel/${encodeURIComponent(cod)}">Ver em JSON (API)</a></p>`;
+  mapa("map", { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: r.geometria }] }, { click: false });
+}).catch(e => $("#o").innerHTML = `<div class="err" role="alert">${esc(e.message)}</div>`);
+</script>

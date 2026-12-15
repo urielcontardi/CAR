@@ -1,0 +1,51 @@
+<h1>Consulte imóveis do CAR por filtro, sem baixar o estado inteiro</h1>
+<p class="lead">Pergunte em português. O portal mostra o filtro que entendeu, o SQL gerado, o resultado e o código para repetir a consulta no seu computador. Base: ES e AC completos.</p>
+<form id="f" class="searchbox" role="search" aria-label="Consulta em português">
+  <label for="q" class="sr-only" style="position:absolute;left:-999px">Pergunte em português</label>
+  <input id="q" type="text" placeholder="Pergunte em português… ex.: imóveis pequenos em Linhares aguardando notificação" autocomplete="off" required>
+  <button class="btn big" type="submit">Consultar</button>
+</form>
+<div class="chips" id="ex" aria-label="Exemplos"></div>
+<div class="switch"><input type="checkbox" id="llm" disabled><label for="llm">usar IA (Haiku) <span class="muted" id="llmnote"></span></label></div>
+<div id="out" aria-live="polite"></div>
+<script>
+const EX = ["imóveis pequenos em Linhares aguardando notificação", "quantos cadastros por município no Acre com sobreposição acima de 20%", "imóveis que encostam em terra indígena no AC", "mapa dos imóveis com embargo do IBAMA em Cruzeiro do Sul"];
+$("#ex").innerHTML = EX.map(e => `<button type="button" class="chip">${esc(e)}</button>`).join("");
+$$("#ex .chip").forEach(b => b.onclick = () => { $("#q").value = b.textContent; $("#f").requestSubmit(); });
+api("/api/config").then(c => { $("#llm").disabled = !c.llm; $("#llmnote").textContent = c.llm ? "" : "(indisponível: sem chave ANTHROPIC neste servidor)"; });
+const ROT = { uf: "UF", municipio: "Município", status: "Status", condicao: "Condição", tipo: "Tipo", mod_fiscal_min: "Módulos fiscais ≥", mod_fiscal_max: "Módulos fiscais ≤", area_min_ha: "Área ≥ (ha)", area_max_ha: "Área ≤ (ha)", atualizado_desde: "Atualizado desde", criado_desde: "Criado desde", sobreposicao_min_pct: "Sobreposição com outros CARs ≥ (%)", sobrepoe: "Sobrepõe (≥1 ha e ≥1% da área)", bbox: "Caixa (bbox)", agrupar_por: "Agrupar por", formato: "Formato", limite: "Limite" };
+let DSL = null;
+$("#f").onsubmit = async e => { e.preventDefault(); const q = $("#q").value.trim(); if (!q) return;
+  go(() => api("/api/busca?q=" + encodeURIComponent(q) + ($("#llm").checked ? "&llm=true" : ""))); };
+async function go(fn) {
+  $("#out").innerHTML = `<p class="info">Consultando…</p>`;
+  try { show(await fn()); } catch (err) { $("#out").innerHTML = `<div class="err" role="alert"><strong>Não consegui atender este pedido.</strong> ${esc(err.message)}</div>`; }
+}
+function rerun(d) { go(() => api("/api/busca", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) })); }
+function show(r) {
+  DSL = r.dsl;
+  const chips = Object.entries(r.dsl).filter(([k]) => k !== "formato" || r.agrupado).map(([k, v]) =>
+    `<span class="chip dsl"><span><strong>${ROT[k] || k}:</strong> ${esc(Array.isArray(v) ? v.join(", ") : v)}</span>${["formato"].includes(k) ? "" : `<button type="button" data-k="${k}" aria-label="Remover filtro ${ROT[k] || k}">×</button>`}</span>`).join("");
+  const dl = Object.entries(r.downloads).map(([k, u]) => `<a class="btn sec" href="${u}" download>${{ csv: "CSV", geojson: "GeoJSON", parquet: "GeoParquet" }[k] || k}</a>`).join(" ");
+  const lim = r.limites_download;
+  $("#out").innerHTML = `
+  <h2>1. O que entendi</h2><div class="chips" id="dslchips">${chips}</div>
+  <details><summary>Editar o filtro (JSON)</summary><label for="dj" class="muted">DSL validada no servidor; só campos permitidos.</label><textarea id="dj" rows="6" style="width:100%;font-family:monospace">${esc(JSON.stringify(r.dsl, null, 2))}</textarea><button class="btn sec" type="button" id="rj">Executar este filtro</button></details>
+  <details><summary>SQL gerado (transparência)</summary><pre><code>${esc(r.sql)}</code></pre><p class="muted">Parâmetros (valores vão separados do texto do SQL): <code>${esc(JSON.stringify(r.params))}</code></p></details>
+  <h2>2. Resultado: ${nf(r.n)} ${r.agrupado ? `imóveis em ${nf(r.grupos)} grupos` : "imóveis"}</h2>
+  <p class="muted">Critério de “sobreposição relevante” e demais regras: <a href="${r.metodologia}">metodologia</a>.</p>
+  ${r.agrupado ? tabela(r.colunas, r.linhas) : `<div class="grid2"><div><p class="muted">Primeiras ${Math.min(100, r.n)} linhas de ${nf(r.n)}.</p>${tabela(r.colunas, r.linhas, "cod_imovel")}</div>
+    <div><p class="muted">${r.mapa_truncado ? `Mapa mostra os primeiros 5.000 de ${nf(r.n)}; use o download para todos.` : "Clique num imóvel no mapa para abrir a ficha."}</p><div id="map" class="map" role="img" aria-label="Mapa dos imóveis do resultado"></div></div></div>`}
+  <h2>3. Baixe exatamente este filtro</h2><div class="chips">${dl}</div><p class="muted">Limites: CSV/GeoParquet até ${nf(lim.csv)} linhas, GeoJSON até ${nf(lim.geojson)}. Para tudo, use os <a href="/dados">arquivos estáticos</a>.</p>
+  <h2>4. Copie este código</h2>
+  <div class="tabs" role="tablist">${["python", "r", "qgis"].map((k, i) => `<button role="tab" aria-selected="${i == 0}" data-t="${k}">${{ python: "Python (DuckDB)", r: "R", qgis: "QGIS" }[k]}</button>`).join("")}</div>
+  <pre id="code"><code></code></pre><button class="btn sec" id="cp" type="button">Copiar</button>
+  <p class="muted">O código lê os Parquet estáticos por HTTP Range: só os trechos necessários são baixados.</p>`;
+  $$("#dslchips button").forEach(b => b.onclick = () => { const d = { ...DSL }; delete d[b.dataset.k]; if (!Object.keys(d).some(k => !["formato", "agrupar_por", "limite"].includes(k))) { $("#out").innerHTML = `<div class="err">Um filtro precisa de pelo menos uma condição.</div>`; return; } rerun(d); });
+  $("#rj").onclick = () => { try { rerun(JSON.parse($("#dj").value)); } catch (e) { alert("JSON inválido: " + e.message); } };
+  const setc = k => { $("#code code").textContent = r.codigo[k]; $$(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === k)); };
+  $$(".tabs button").forEach(b => b.onclick = () => setc(b.dataset.t)); setc("python");
+  $("#cp").onclick = () => navigator.clipboard && navigator.clipboard.writeText($("#code code").textContent);
+  if (!r.agrupado) mapa("map", r.geojson);
+}
+</script>

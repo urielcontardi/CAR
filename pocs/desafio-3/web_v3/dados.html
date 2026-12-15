@@ -1,0 +1,19 @@
+<h1>Dados abertos</h1>
+<p class="lead">Arquivos Parquet estáticos, servidos com HTTP Range: o DuckDB, o QGIS e o pandas leem só os trechos de que precisam, sem baixar o estado inteiro.</p>
+<h2>Em uma linha (DuckDB)</h2>
+<pre><code id="ex1"></code></pre>
+<h2>Como funciona o HTTP Range</h2>
+<p>O arquivo Parquet guarda um índice (rodapé) e blocos de colunas. O cliente pede “bytes X a Y” (<code>Range: bytes=0-99</code>, resposta <code>206 Partial Content</code>), lê o rodapé, descobre quais blocos têm o município ou a caixa que você quer e baixa só eles. Teste: <code>curl -H 'Range: bytes=0-99' -I <span class="origin"></span>/lake/…</code>.</p>
+<h2>Arquivos do snapshot <span id="snap"></span></h2><div id="o"><p class="info">Carregando…</p></div>
+<h2>Manifesto</h2><div id="m"></div>
+<script>
+document.querySelectorAll(".origin").forEach(e => e.textContent = location.origin);
+api("/api/dados").then(d => {
+  $("#snap").textContent = d.snapshot;
+  const ES = d.arquivos.find(a => a.caminho.endsWith("uf=ES/attrs.parquet"));
+  $("#ex1").textContent = `duckdb -c "SELECT municipio, count(*) FROM read_parquet('${location.origin}${ES.url}') WHERE condicao LIKE 'Aguardando%' GROUP BY 1 ORDER BY 2 DESC LIMIT 5"`;
+  const grupos = [...new Set(d.arquivos.map(a => a.grupo))];
+  $("#o").innerHTML = grupos.map(g => `<h3>${esc(g)}</h3>` + tabela(["Arquivo", "Tamanho", "sha256"], d.arquivos.filter(a => a.grupo === g).map(a => [a.caminho, a.bytes > 1e6 ? (a.bytes / 1e6).toFixed(1) + " MB" : nf(a.bytes) + " B", a.sha256.slice(0, 16) + "…"])).replace(/<td>([^<]+?\.(?:parquet|json))<\/td>/g, (m, p) => `<td><a href="/lake/${p}">${p}</a></td>`)).join("");
+  $("#m").innerHTML = tabela(["UF", "Linhas", "numberMatched", "Completo", "Bytes part.parquet", "sha256 completo", "Baixado em"], Object.entries(d.manifesto.ufs).map(([u, m]) => [u, nf(m.row_count), nf(m.number_matched), m.complete ? "sim" : "não", nf(m.bytes), m.sha256, m.timestamp])) + `<p class="muted"><a href="/evidencias#completude">Metodologia da ingestão</a> · <a href="/lake/snapshot=${d.snapshot}/manifest.json">manifest.json</a></p>`;
+}).catch(e => $("#o").innerHTML = `<div class="err">${esc(e.message)}</div>`);
+</script>

@@ -1,0 +1,32 @@
+{
+  "ufs": {
+    "ES": {
+      "row_count": 131346,
+      "number_matched": 131346,
+      "complete": true,
+      "explanation": null,
+      "bytes": 59621058,
+      "sha256": "7ec03f593ea538086ac1fd27d9b312d6f45e30f948fb794b3eb012f6b41ac9c5",
+      "attrs_bytes": 6041504,
+      "download_and_build_seconds": 6.0,
+      "source_url": "https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=sicar%3Asicar_imoveis_es&outputFormat=application%2Fjson",
+      "fetch_started": "2026-12-15T21:34:10.393092+00:00",
+      "timestamp": "2026-12-15T21:34:16.457736+00:00",
+      "page_size": 5000
+    },
+    "AC": {
+      "row_count": 63370,
+      "number_matched": 63370,
+      "complete": true,
+      "explanation": null,
+      "bytes": 17403888,
+      "sha256": "c510b865a3ff5eebed055a547da67a44cccd650326d214fcfac36487560ad6b8",
+      "download_and_build_seconds": 34.4,
+      "source_url": "https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=sicar%3Asicar_imoveis_ac&outputFormat=application%2Fjson",
+      "timestamp": "2026-12-15T20:54:46.231649+00:00",
+      "page_size": 5000,
+      "attrs_bytes": 3218425,
+      "layout": "v3.1: part rg=1000 hilbert; attrs rg=4000 (municipio,cod_imovel) bloom"
+    }
+  }
+}

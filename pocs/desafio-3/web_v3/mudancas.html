@@ -1,0 +1,27 @@
+<h1>O que mudou</h1>
+<p class="lead">Escolha um estado e uma data. Veja quantos cadastros foram atualizados desde então.</p>
+<div class="info"><strong>Como funciona um changeset (estilo LINZ):</strong> a cada dia, compara-se o snapshot de hoje com o de ontem e publica-se só a diferença (inserções, atualizações, exclusões), em vez de todo o estado. Quem já tem o dado de ontem baixa poucos KB para ficar em dia.</div>
+<form id="f" class="row"><label>Estado<select id="uf"><option>ES</option><option>AC</option></select></label><label>Desde<input type="date" id="d" required></label><button class="btn" type="submit">Ver mudanças</button></form>
+<div id="o" aria-live="polite"></div>
+<h2>Changesets diários</h2><div id="cs"><p class="muted">Carregando…</p></div>
+<script>
+const p = new URLSearchParams(location.search);
+if (p.get("uf")) $("#uf").value = p.get("uf");
+const def = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10); $("#d").value = p.get("desde") || def;
+$("#f").onsubmit = e => { e.preventDefault(); run(); };
+async function run() {
+  $("#o").innerHTML = `<p class="info">Consultando…</p>`;
+  try {
+    const r = await api(`/api/mudancas?uf=${$("#uf").value}&desde=${$("#d").value}`);
+    $("#o").innerHTML = `<div class="note"><strong>Aproximado.</strong> ${esc(r.aviso)} <a href="${r.metodologia}">Metodologia</a></div>
+    <h2>${nf(r.n)} cadastros de ${r.uf} atualizados desde ${esc(r.desde)}</h2>
+    ${r.artefatos.length ? `<div class="err" role="note"><strong>Atenção, artefato de dados:</strong> ${r.artefatos.map(a => `${nf(a.n)} cadastros (${a.pct}%) têm data_atualizacao ${esc(a.data)}`).join("; ")}. Isso indica carga em massa na base, não edição individual: esses cadastros inflam a contagem.</div>` : ""}
+    <div class="grid2"><div><h3>Por município (top 10)</h3>${tabela(["Município", "Cadastros"], r.por_municipio.map(x => [x.municipio, x.n]))}</div><div><h3>Por etapa da análise</h3>${tabela(["Condição", "Cadastros"], r.por_condicao.map(x => [x.condicao, x.n]))}</div></div>
+    <h3>Lista (100 mais recentes)</h3>${tabela(["cod_imovel", "municipio", "condicao", "status", "area_ha", "data_atualizacao"], r.lista.map(x => [x.cod_imovel, x.municipio, x.condicao, x.status, x.area_ha, x.data_atualizacao]), "cod_imovel")}
+    <p class="muted">Equivalente na linha de comando: <code>python changeset.py --uf ${r.uf} --desde ${esc(r.desde)}</code></p>`;
+    $("#cs").innerHTML = r.changesets.length ? tabela(["UF", "Arquivo", "Tamanho (bytes)", "Operações", "Baixar"], r.changesets.map(c => [c.uf, c.arquivo, nf(c.bytes), JSON.stringify(c.ops), c.url])).replace(/<td>(\/lake\/[^<]+)<\/td>/g, '<td><a href="$1" download>baixar</a></td>')
+      : `<p>Ainda não há changesets diários: só existe um snapshot (${esc(r.snapshot)}). Quando o segundo snapshot for ingerido, <code>changeset.py --de D1 --para D2</code> publica aqui o arquivo da diferença.</p>`;
+  } catch (e) { $("#o").innerHTML = `<div class="err" role="alert">${esc(e.message)}</div>`; }
+}
+run();
+</script>

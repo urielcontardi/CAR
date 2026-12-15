@@ -1,0 +1,38 @@
+<h1>Gargalos da análise do CAR</h1>
+<p class="lead">Onde os cadastros estão parados, há quanto tempo e quais municípios concentram mais fila com mais indícios de risco. Para gestores do MGI, do SFB e dos órgãos estaduais.</p>
+<div class="row"><label>Estado<select id="uf"><option>ES</option><option>AC</option></select></label></div>
+<div id="cav"></div><div id="o" aria-live="polite"></div>
+<script>
+const COR = ["#1351b4", "#2670e8", "#5992ed", "#8fb3f4", "#168821", "#9a6700", "#555", "#b3261e"];
+$("#uf").onchange = load; const sel = new URLSearchParams(location.search).get("uf"); if (sel) $("#uf").value = sel;
+function bars(rows, lab, val, pct) {
+  const mx = Math.max(...rows.map(r => r[val]));
+  return rows.map(r => `<div class="bar"><div class="lb">${esc(r[lab])}</div><div class="tr"><div class="fi" style="width:${(100 * r[val] / mx).toFixed(1)}%"></div></div><div class="vl"><strong>${nf(r[val])}</strong>${pct ? ` · ${String(r[pct]).replace(".", ",")}%` : ""}</div></div>`).join("");
+}
+async function load() {
+  const uf = $("#uf").value; history.replaceState(null, "", "?uf=" + uf);
+  $("#o").innerHTML = `<p class="info">Carregando…</p>`;
+  const r = await api("/api/gargalos/" + uf);
+  $("#cav").innerHTML = r.artefatos.length ? `<div class="err" role="note"><strong>Atenção, artefato de dados em ${uf}:</strong> ${r.artefatos.map(a => `${nf(a.n)} cadastros (${a.pct}%) têm data_atualizacao = ${esc(a.data)}`).join("; ")}. Parece carga em massa do sistema, não atualização individual: a “idade” desses cadastros e as coortes ficam distorcidas. <a href="/evidencias#gargalos">Metodologia</a></div>` : "";
+  const anos = [...new Set(r.coortes.map(c => c.ano))].sort(), etapas = [...new Set(r.coortes.map(c => c.etapa))].sort();
+  const cor = e => COR[etapas.indexOf(e) % COR.length];
+  const coorte = anos.map(a => { const cs = r.coortes.filter(c => c.ano === a); const tot = cs.reduce((s, c) => s + c.n, 0);
+    return `<div class="bar"><div class="lb">${a} <span class="muted">(${nf(tot)})</span></div><div class="stack" role="img" aria-label="Cadastros de ${a} por etapa: ${cs.map(c => `${c.etapa} ${c.pct}%`).join(", ")}">${cs.map(c => `<div title="${esc(c.etapa)}: ${c.pct}%" style="width:${c.pct}%;background:${cor(c.etapa)}"></div>`).join("")}</div></div>`; }).join("");
+  const peq = r.pequenos.filter(p => r.backlog.includes(p.etapa));
+  const gr = [...new Set(peq.map(p => p.grupo))];
+  $("#o").innerHTML = `
+  <h2>Funil: onde estão os ${nf(r.funil.reduce((s, x) => s + x.n, 0))} cadastros de ${uf}</h2>${bars(r.funil, "etapa", "n", "pct")}
+  <p class="muted">Etapa pela coluna <code>condicao</code> do SICAR. <a href="/evidencias#gargalos">Metodologia</a></p>
+  <h2>Linha do tempo por coorte (ano de criação do cadastro)</h2><p class="muted">Cada barra mostra, para os cadastros criados naquele ano, em que etapa estão hoje.</p>
+  <div class="legend">${etapas.map(e => `<span><i style="background:${cor(e)}"></i>${esc(e)}</span>`).join("")}</div>${coorte}
+  <h2>Idade na etapa <span class="badge nd">proxy</span></h2><p class="muted">Dias desde a última atualização do cadastro; não é o tempo exato na etapa (só há um snapshot).</p>
+  ${tabela(["Etapa", "Cadastros", "Mediana (dias)", "P90 (dias)", "% parado > 1 ano", "% parado > 3 anos"], r.idade_etapa.map(x => [x.etapa, nf(x.n), nf(Math.round(x.mediana_dias)), nf(Math.round(x.p90_dias)), x.pct_parado_mais_1ano, x.pct_parado_mais_3anos]))}
+  <h2>20 municípios com maior fila priorizável</h2>
+  <div class="info"><strong>Fórmula do score:</strong> ${esc(r.formula_score)} Critério de sobreposição: ${esc(r.criterio_sobreposicao)}. Indício para análise, não decisão. <a href="/evidencias#gargalos">Metodologia</a></div>
+  ${tabela(["#", "Município", "Backlog", "Idade mediana (anos)", "% CAR ≥20%", "% embargo", "% TI", "% UC", "% PRODES", "Score"], r.ranking_top20.map((x, i) => [i + 1, x.municipio, nf(x.n_backlog), x.idade_mediana_anos, x.pct_sobrep_car20, x.pct_embargo, x.pct_ti, x.pct_uc, x.pct_prodes, nf(x.score)]))}
+  <h2>Corte: pequenos produtores (até 4 módulos fiscais)</h2><p class="muted">Etapas de fila (1 a 3). “% com algum risco” = ao menos um indício (CAR ≥20%, embargo, TI, UC ou PRODES).</p>
+  ${tabela(["Grupo", "Etapa", "Cadastros", "% do grupo", "Mediana (dias desde atualização)", "% com algum risco"], peq.map(x => [x.grupo, x.etapa, nf(x.n), x.pct_no_grupo, nf(Math.round(x.mediana_dias_desde_atualizacao)), x.pct_com_algum_risco]))}
+  <h2>Transições entre etapas</h2><p>${r.transicoes.status === "ok" ? "Disponível." : "Dados insuficientes: " + esc(r.transicoes.motivo)}</p>`;
+}
+load();
+</script>

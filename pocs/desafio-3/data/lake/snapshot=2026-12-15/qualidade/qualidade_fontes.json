@@ -1,0 +1,124 @@
+{
+ "snapshot": "snapshot=2026-12-15",
+ "gerado_em": "2026-12-15T21:11:19+00:00",
+ "aviso": "Indicios de sobreposicao para analise; nao constitui decisao juridica. Colunas nulas = fonte indisponivel.",
+ "crs_calculo": "Albers equal-area SIRGAS2000 (paralelos -2/-22, origem -12/-54)",
+ "ufs": {
+  "AC": {
+   "ti": {
+    "fonte": "FUNAI tis_poligonais (WFS geoserver.funai.gov.br)",
+    "camada": "Funai:tis_poligonais",
+    "bbox_uf": [
+     -73.80997253000001,
+     -11.157038609999999,
+     -66.61576403,
+     -7.1024759600000005
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=BBOX%28the_geom%2C-73.80997253000001%2C-11.157038609999999%2C-66.61576403%2C-7.1024759600000005%2C%27EPSG%3A4326%27%29&typeName=Funai%3Atis_poligonais&maxFeatures=5000",
+    "n_feicoes": 55,
+    "n_geometrias": 55
+   },
+   "uc": {
+    "fonte": "TerraBrasilis/INPE camada de UCs (base MMA/CNUC) prodes-legal-amz:conservation_units_legal_amazon",
+    "camada": "prodes-legal-amz:conservation_units_legal_amazon",
+    "bbox_uf": [
+     -73.80997253000001,
+     -11.157038609999999,
+     -66.61576403,
+     -7.1024759600000005
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-legal-amz/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Aconservation_units_legal_amazon&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=5000&startIndex=0&sortBy=id&cql_filter=BBOX%28geom%2C-73.80997253000001%2C-11.157038609999999%2C-66.61576403%2C-7.1024759600000005%2C%27EPSG%3A4326%27%29",
+    "n_feicoes": 21,
+    "n_geometrias": 21
+   },
+   "embargo": {
+    "fonte": "IBAMA PAMGIA adm_embargos_ibama_a (ArcGIS REST; sem nomes/CPF)",
+    "camada": "adm_embargos_ibama_a",
+    "bbox_uf": [
+     -73.80997253000001,
+     -11.157038609999999,
+     -66.61576403,
+     -7.1024759600000005
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/adm_embargos_ibama_a/MapServer/0/query?where=1%3D1&geometry=-73.80997253000001%2C-11.157038609999999%2C-66.61576403%2C-7.1024759600000005&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cuf%2Cdat_embargo&returnGeometry=true&outSR=4326&resultOffset=6000&resultRecordCount=2000&f=geojson",
+    "n_feicoes": 6559,
+    "n_geometrias": 6559
+   },
+   "prodes": {
+    "fonte": "INPE PRODES yearly_deforestation prodes-legal-amz, ano>=2009 (pos 22/07/2008)",
+    "camada": "prodes-legal-amz:yearly_deforestation",
+    "bbox_uf": [
+     -73.80997253000001,
+     -11.157038609999999,
+     -66.61576403,
+     -7.1024759600000005
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-legal-amz/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=5000&startIndex=95000&sortBy=fid&cql_filter=BBOX%28geom%2C-73.80997253000001%2C-11.157038609999999%2C-66.61576403%2C-7.1024759600000005%2C%27EPSG%3A4326%27%29+AND+year%3E%3D2009",
+    "n_feicoes": 95027,
+    "n_geometrias": 42820
+   }
+  },
+  "ES": {
+   "ti": {
+    "fonte": "FUNAI tis_poligonais (WFS geoserver.funai.gov.br)",
+    "camada": "Funai:tis_poligonais",
+    "bbox_uf": [
+     -41.889391149999994,
+     -21.30998122,
+     -39.65414956,
+     -17.88086855
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=BBOX%28the_geom%2C-41.889391149999994%2C-21.30998122%2C-39.65414956%2C-17.88086855%2C%27EPSG%3A4326%27%29&typeName=Funai%3Atis_poligonais&maxFeatures=5000",
+    "n_feicoes": 6,
+    "n_geometrias": 6
+   },
+   "uc": {
+    "fonte": "TerraBrasilis/INPE camada de UCs (base MMA/CNUC) prodes-mata-atlantica-nb:conservation_units_mata_atlantica_biome",
+    "camada": "prodes-mata-atlantica-nb:conservation_units_mata_atlantica_biome",
+    "bbox_uf": [
+     -41.889391149999994,
+     -21.30998122,
+     -39.65414956,
+     -17.88086855
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-mata-atlantica-nb/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-mata-atlantica-nb%3Aconservation_units_mata_atlantica_biome&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=5000&startIndex=0&sortBy=id&cql_filter=BBOX%28geom%2C-41.889391149999994%2C-21.30998122%2C-39.65414956%2C-17.88086855%2C%27EPSG%3A4326%27%29",
+    "n_feicoes": 133,
+    "n_geometrias": 133
+   },
+   "embargo": {
+    "fonte": "IBAMA PAMGIA adm_embargos_ibama_a (ArcGIS REST; sem nomes/CPF)",
+    "camada": "adm_embargos_ibama_a",
+    "bbox_uf": [
+     -41.889391149999994,
+     -21.30998122,
+     -39.65414956,
+     -17.88086855
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/adm_embargos_ibama_a/MapServer/0/query?where=1%3D1&geometry=-41.889391149999994%2C-21.30998122%2C-39.65414956%2C-17.88086855&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cuf%2Cdat_embargo&returnGeometry=true&outSR=4326&resultOffset=0&resultRecordCount=2000&f=geojson",
+    "n_feicoes": 1347,
+    "n_geometrias": 1347
+   },
+   "prodes": {
+    "fonte": "INPE PRODES yearly_deforestation prodes-mata-atlantica-nb, ano>=2009 (pos 22/07/2008)",
+    "camada": "prodes-mata-atlantica-nb:yearly_deforestation",
+    "bbox_uf": [
+     -41.889391149999994,
+     -21.30998122,
+     -39.65414956,
+     -17.88086855
+    ],
+    "data_coleta": "2026-12-15",
+    "url_exemplo": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-mata-atlantica-nb/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-mata-atlantica-nb%3Ayearly_deforestation&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=5000&startIndex=20000&sortBy=fid&cql_filter=BBOX%28geom%2C-41.889391149999994%2C-21.30998122%2C-39.65414956%2C-17.88086855%2C%27EPSG%3A4326%27%29+AND+year%3E%3D2009",
+    "n_feicoes": 24385,
+    "n_geometrias": 24063
+   }
+  }
+ }
+}

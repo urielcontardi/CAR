@@ -32,6 +32,12 @@ Repositório central de pesquisa primária, auditorias ao vivo, PoCs funcionais,
 - [**08 — Pitches Prontos para Falar (< 3 min) & Plano de Escala Profunda**](docs/08-pitch-pronto-e-plano-escala.md)
 - [**09 — Respostas Prontas para o Formulário Oficial (5 Critérios × 3 Desafios)**](docs/09-respostas-formulario-oficial.md)
 
+### V3 — Estratégia atual (15/12/2026)
+- [**12 — Estratégia para vencer (ideias refinadas, princípios, o que remover do V2)**](docs/12-estrategia-para-vencer.md)
+- [**11 — Plano completo de execução até 20/01/2027**](docs/11-plano-execucao.md)
+- [10 — Diagnóstico honesto das PoCs V2](docs/10-plano-reboot-pocs.md)
+- [Ideação V3: 7 pesquisas independentes + síntese](pesquisa/ideacao-v3/README.md)
+
 ### Pesquisa Primária (`pesquisa/`)
 - [Auditoria ao Vivo de Sistemas CAR/SICAR](pesquisa/auditoria-sistemas/01-sondagem-inicial.md)
 - [Análise Competitiva do haCARthon (Jun/2026) e Repositórios GitHub](pesquisa/hacarthon-2026/analise-concorrencia-e-lacunas.md)
