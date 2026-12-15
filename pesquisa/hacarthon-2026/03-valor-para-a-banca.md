@@ -17,7 +17,15 @@ O guia não explicita pesos por critério. O [Briefing, “Exemplos de soluçõe
 
 ### 1º · MeuCAR — compreender a pendência e saber a quem recorrer
 
-**Verificado na ficha (p. 3):** a proposta usa dados públicos e mapa de erros de divisa em uma jornada guiada sem juridiquês, com encaminhamento a especialistas humanos. Fontes recuperadas: [pitch](https://www.youtube.com/watch?v=nOe2CcclsAY), [vídeo de protótipo](https://www.youtube.com/watch?v=V2h8lSnpd4I) e [interface web](https://meucar.netlify.app/web.html). A interface respondeu e se apresenta como demo; uma mensagem de uso sem internet aparece no texto. Isso não comprova funcionamento offline, sincronização, correção nem encaminhamento no SICAR. **Lição a testar:** a melhor experiência não termina na explicação; a pessoa sabe qual decisão pode tomar e onde pedir ajuda.
+**Verificado na [demo web pública](https://meucar.netlify.app/web.html):** o login gov.br é explicitamente simulado. No perfil fictício de retificação, usamos a autorização simulada obrigatória, deixamos a localização desmarcada e não digitamos credenciais, dados cadastrais ou pessoais.
+
+1. **Entender:** a tela inicial mostra possível sobreposição, situa o CAR em “Ajuste” e oferece “Corrigir meu CAR agora”. O botão abre direto a etapa 3/8 (perímetro) de um cadastro pré-preenchido na demo, sem exigir que a pessoa redesenhe o imóvel do zero.
+2. **Agir:** o mapa separa terra, vizinho, APP e Reserva Legal. A orientação em texto associa o vermelho à sobreposição. “Ajustar pontos” habilita edição manual; “Usar contorno sugerido” trocou o desenho da fixture e o estado de “Sobre o vizinho” para “Certinha”; a área exibida passou de 66,6 para 54,0 ha. São valores da demo, não acerto cadastral nem prova de origem oficial do perímetro.
+3. **Conferir:** “Confirmar minha terra” abriu cobertura do solo. Seguimos pelas etapas de APP, Reserva Legal e uso restrito até a conferência 8/8. Paramos antes de “Enviar meu CAR”. A inspeção do JavaScript incluído na página mostrou que esse botão chama `finishCadastro()`, que constrói na tela um comprovante com identificador aleatório terminado em `-TST`. O rótulo alternativo é “Salvar no aparelho”, controlado pelo estado simulado de conexão; não verificamos persistência offline, sincronização ou protocolo oficial.
+
+**Pendente:** a ficha (p. 3) menciona encaminhamento a especialistas; o caminho humano não foi concluído no ensaio. Os links do dossiê são [pitch](https://www.youtube.com/watch?v=nOe2CcclsAY) e [vídeo do protótipo](https://www.youtube.com/watch?v=V2h8lSnpd4I). O player deste último apresentou erro antes de validar quadros; a evidência acima veio da demo web e do seu código, não do vídeo.
+
+**Lição para o D1:** abrir direto na pendência e explicar no mapa a decisão executável reduz passos na demo; é **hipótese** que isso melhora a compreensão. Não copiar a certeza de “contorno certo”, o protocolo simulado nem a gamificação como argumento de valor. No caso [sem correção sugerida](../../pocs/desafio-1/v3/ENSAIO-COMPREENSÃO.md), preservar as opções do fluxo oficial e testar acerto sem ajuda.
 
 ### 2º · CAR Vivo — ligar as duas pontas de uma pendência
 
@@ -36,9 +44,17 @@ O guia não explicita pesos por critério. O [Briefing, “Exemplos de soluçõe
 
 ### 3º · CARClick — uma tarefa inteira dentro do QGIS
 
-**Verificado na ficha (p. 5):** plugin QGIS para mapear uso e cobertura do solo de um imóvel, com imagem Planet atual e referência SPOT 2008. Links recuperados: [pitch 180s](https://www.youtube.com/watch?v=0gVaRYky2KE) e [Equipe 095](https://www.youtube.com/watch?v=05H88FrFlaI). A ficha permite identificar entrada, ação proposta e saída, mas não atesta acurácia independente, trabalho em lote ou uso operacional. Não foi inspecionado um plugin executável identificado como o do concurso. **Lição a testar no D3:** entregar um artefato útil dentro do fluxo da pessoa; integrar com QGIS é uma opção apenas se a observação mostrar que assim se elimina um passo real.
+**Verificado no [vídeo “Equipe 095”](https://www.youtube.com/watch?v=05H88FrFlaI), por amostra de quadros:**
 
-**Limite da verificação:** os endereços dos seis vídeos vieram dos dossiês de trabalho e responderam no serviço de metadados do YouTube. Isso confirma os endereços e, quando disponíveis, os títulos; não equivale a assistir aos vídeos completos ou reproduzir as demos. As fichas referenciam pitch e protótipo, mas a extração textual não expõe o destino dos links. O guia aceitava vídeos públicos ou não listados.
+- [0:00](https://www.youtube.com/watch?v=05H88FrFlaI&t=0s): a marca CARClick aparece sobre uma sessão do QGIS. A ficha (p. 5) descreve um plugin; a amostra não comprovou instalação nem carregamento do plugin em um projeto próprio.
+- [0:13](https://www.youtube.com/watch?v=05H88FrFlaI&t=13s) e [0:35](https://www.youtube.com/watch?v=05H88FrFlaI&t=35s): a interface distingue novo cadastro, retificação de uso e cobertura, análise de CAR e lote. No modo novo cadastro, a tela oferece formas de indicar o perímetro, classificação automática e “Exportar shapefile (formato CAR)”. Não foi validada a execução de todos esses botões.
+- [1:18](https://www.youtube.com/watch?v=05H88FrFlaI&t=78s) e [1:42](https://www.youtube.com/watch?v=05H88FrFlaI&t=102s): em “Análise de um CAR”, a interface mostra entrada por número do CAR, “Buscar imóvel”, “Classificar automaticamente” e classes coloridas sobrepostas a dois perímetros distintos nos quadros. Isso verifica a **saída apresentada** no mapa, não que as classes foram produzidas a partir de imagens reais durante a gravação.
+
+**Declarado, não medido:** a ficha cita Planet atual + SPOT 2008; o [pitch em 2:01](https://www.youtube.com/watch?v=0gVaRYky2KE&t=121s) promete saída em SIRGAS 2000 no formato do CAR e menciona matriz de confusão, exatidão global e Kappa como avaliação opcional. Não conferimos um shapefile gerado, a linhagem das imagens ou a acurácia independente; não executamos código do plugin.
+
+**Lição para o D3:** nomear a tarefa e mostrar a saída no ambiente familiar é melhor do que apresentar tecnologia isolada. Na nossa PoC, a evidência mais forte será abrir e conferir o mesmo arquivo espacial no comparador habitual, desde que essa etapa seja um gargalo observado; não afirmar vantagem sobre o QGIS nem copiar uma tese de classificação para o D3.
+
+**Rastreabilidade dos links e limite da verificação:** os seis endereços de vídeo vieram dos dossiês de trabalho. As fichas referenciam pitch e protótipo; não confirmamos por anotações do PDF que os destinos embutidos sejam esses mesmos (a nova tentativa de obter o PDF encontrou 429 na ferramenta web e 403 no shell). A identidade do CARClick no vídeo “Equipe 095” foi conferida pelo quadro de abertura; a interface pública do MeuCAR foi executada no endereço acima. Metadados, quadros selecionados, navegação em demo e operação real são evidências distintas. Nenhum dos seis vídeos foi auditado integralmente nesta rodada e não há parecer público individual verificado que explique as posições.
 
 ## A decisão para o InovaCAR é outra
 
