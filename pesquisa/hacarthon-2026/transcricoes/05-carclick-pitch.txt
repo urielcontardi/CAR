@@ -1,0 +1,86 @@
+00:00 Olá, nós somos a equipe 95 e este é o
+Car Click, o uso e a cobertura do solo
+00:05 de um imóvel atualizado em um clique.
+Para analisar, retificar ou criar um
+00:09 cadastro no carro, é preciso ter uma
+base de uso de cobertura do solo
+00:12 atualizada. E obter essa base é hoje o
+Grande Gargalo. Quem sofre com isso são
+00:17 órgãos ambientais estaduais, por meio de
+seus analistas e os produtores rurais.
+00:20 Hoje o mapeamento vem por edital, leva
+meses e às vezes quase um ano e quando
+00:25 fica pronto já nasce defasado. Além
+disso, mapeia-se o estado inteiro, mas
+00:29 só se usa de fato uma pequena fração que
+coincide com os cadastros. O Car click
+00:33 resolve isso mapeando uso e cobertura
+apenas do imóvel e ao clique, sem
+00:38 estação e sempre com a imagem mais
+recente. Em vez de classificar dezenas
+00:41 de classes, ele faz duas classificações
+simples de vegetação e deriva as classes
+00:45 do car do cruzamento entre elas. E tudo
+isso em um plugin de quejis, software
+00:50 livre. Nascido como bem público digital,
+funciona em quatro passos. Primeiro,
+00:54 carrega o limite do imóvel pelo número
+do car ou pelo desenho. Segundo,
+00:58 classifica a imagem atual com imagem
+Planet por Random Forest. Terceiro,
+01:02 aplica a mesma classificação à vegetação
+de 2008 com imagens spot. E quarto,
+01:07 cruza as duas datas. Desse cruzamento
+saem quatro classes do car. A vegetação
+01:12 nativa, onde havia e ainda há vegetação.
+Área regenerada, onde não havia, e hoje
+01:17 há. Área antropizada, onde havia
+vegetação, e hoje não há mais. E a área
+01:21 consolidada, onde não havia vegetação,
+nas duas datas. Distinguir o que é e o
+01:26 que não é vegetação, é uma tarefa
+simples e confiável no Carclick. Tudo
+01:29 isso atende dois públicos no mesmo
+motor. O analista do estado, que digita
+01:33 o número do carro, classifica e compara
+o observado com o declarado, podendo
+01:38 rodar em lote e cruzar com bases
+auxiliares, como terra indígena, unidade
+01:41 de conservação, CGF e SNCI. E o cidadão
+ou consultor que o apoia cria um novo
+01:46 cadastro ou retifica o seu com as peças
+técnicas prontas para o módulo do car.
+01:50 Nossos diferenciais são quatro. O dado
+atual ao clique sobre demanda, sem
+01:54 editais, uma derivação inteligente que
+obtém todas as classes a partir de
+01:57 apenas duas classificações,
+confiabilidade comprovável com matriz de
+02:01 confusão, exatidão global e índice capa
+e uma saída já personalizada em Sigas
+02:05 2000 no formato do K. O impacto é
+direto. O tempo para obter uso e
+02:09 cobertura do solo de um imóvel cai de
+meses para minutos. A fila de análise
+02:13 diminui, o produtor tem mais chance de
+aprovação na primeira tentativa e a
+02:17 antropização e a regeneração passa a ser
+identificada de forma ágil e atual,
+02:21 apoiando a fiscalização e programas como
+Floresta Mais. A solução já foi validada
+02:26 com a Isabel Nepomseno, que coordenou o
+cara em Alagoas por cerca de 8 anos. Ela
+02:30 confirmou a dor e se enxergou usando
+Carclick, tanto como consultora quanto
+02:35 como analista. e é viável, cerca de 85%
+já está pronto, aproveitando ferramentas
+02:40 que a própria equipe construiu sobre o
+quejis, faltando apenas concluir o
+02:44 cruzamento temporal. Como próximos
+passos, queremos concluir o cruzamento
+02:48 temporal com o Spot de 2008, evoluir
+para uma versão web e integrar ao Sicar,
+02:53 publicando tudo como bem público digital
+de código aberto. Car click do Mapa ao
+02:57 clique, use cobertura para todo o
+Brasil. Muito obrigado.

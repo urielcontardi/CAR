@@ -1,0 +1,256 @@
+00:00 Olá, saudações. Temos um pequeno
+00:03 
+
+00:03 produtor rural tentando regularizar sua
+00:04 
+
+00:04 terra, travado no sistema que foi feito
+00:06 
+
+00:06 pro técnico e jurídico. Esse é o
+00:07 
+
+00:07 problema que a gente vai resolver. Esse
+00:09 
+
+00:09 é o meu CAR.
+00:10 
+
+00:10 Cadastrar um imóvel hoje é fácil,
+00:11 
+
+00:11 difícil é se manter regularizado.
+00:13 
+
+00:13 Milhões esperam na fila e quando o órgão
+00:15 
+
+00:15 responde vem no juridiquês que ninguém
+00:16 
+
+00:16 se traduz.
+00:17 
+
+00:17 Sem o CAR validado, ele fica fora de
+00:19 
+
+00:19 crédito e quem sofre é o seu Raimundo,
+00:21 
+
+00:21 internet fraca, com medo de perder a
+00:23 
+
+00:23 terra e tudo mais. Então o insight que a
+00:25 
+
+00:25 gente tira é o problema não é no
+00:27 
+
+00:27 sistema, é entre a conversa entre ele e
+00:29 
+
+00:29 o produtor. Quando ele falha, o dado
+00:31 
+
+00:31 nasce errado ou o produtor desiste.
+00:33 
+
+00:33 Então é a gente mexeu ali nesses três
+00:36 
+
+00:36 pontos, entre a comunicação, engajamento
+00:38 
+
+00:38 e governança de dados pra alcançar a
+00:39 
+
+00:39 solução. E a solução que a gente traz,
+00:41 
+
+00:41 ela é conduzida pela tia Carlinha que é
+00:43 
+
+00:43 uma agente de IA especializada ali na
+00:45 
+
+00:45 lei florestal. Ela acaba explicando ali
+00:47 
+
+00:47 toda parte do CAR sem o juridiquês e
+00:49 
+
+00:49 quando as coisas apertam, inclusive ela
+00:50 
+
+00:50 traz ali uma profissional humana.
+00:53 
+
+00:53 E hoje o a nossa aplicação ela já roda
+00:56 
+
+00:56 na eh na web e também na em aplicações
+00:59 
+
+00:59 mobile. E hoje é basta ah o usuário
+01:02 
+
+01:02 entrar ali com a conta Gov, a tia
+01:03 
+
+01:03 Carlinha vai explicar ali tudo desde o
+01:05 
+
+01:05 início e temos já também inclusive o
+01:06 
+
+01:06 mapa ali que aponta quais são as
+01:08 
+
+01:08 incoerências e ao final ah o
+01:10 
+
+01:10 comprovante.
+01:12 
+
+01:12 E os nossos diferenciais, eles vêm não
+01:14 
+
+01:14 apenas na tecnologia, mas na mudança de
+01:16 
+
+01:16 lógica. Então o dado ele nasce certo com
+01:18 
+
+01:18 travas e aí isso é o Poka Yoke, que né?
+01:20 
+
+01:20 Então a gente acaba evitando o erro e é
+01:23 
+
+01:23 acessível de verdade ali com leituras em
+01:25 
+
+01:25 voz e em Libras e ao final também eh é a
+01:28 
+
+01:28 gente sempre ligando ali ao especialista
+01:31 
+
+01:31 humano que é muito importante.
+01:32 
+
+01:32 Além disso, a gente também garante o
+01:34 
+
+01:34 engajamento dos nossos usuários eh que
+01:36 
+
+01:36 tem ali eh mais segurança ali, né? A
+01:38 
+
+01:38 gente traz segurança pro produtor
+01:39 
+
+01:39 através do Acadêmica e Química e o
+01:42 
+
+01:42 Física, aonde a gente consegue também
+01:43 
+
+01:43 ali transformar eh o tabu que às vezes
+01:46 
+
+01:46 se tem sobre a sustentabilidade e a
+01:48 
+
+01:48 gente coloca isso numa conversa muito
+01:49 
+
+01:49 mais inclusiva.
+01:51 
+
+01:51 Eh temos ali também ah hoje o ganho
+01:54 
+
+01:54 concreto tanto pro produtor, pros órgãos
+01:56 
+
+01:56 e pra sociedade que vai desde ali de
+01:58 
+
+01:58 diminuir o custo para o produtor, para
+02:00 
+
+02:00 os órgãos, a gente vai ter um aumento
+02:02 
+
+02:02 ali também de governança de dados e e
+02:04 
+
+02:04 inclusive ali menos retificações e
+02:06 
+
+02:06 ganhos pra sociedade em geral. Então, a
+02:08 
+
+02:08 gente consegue aproveitar como que a
+02:10 
+
+02:10 gente tendo ali já o protótipo já
+02:12 
+
+02:12 desenvolvido, consegue aproveitar toda
+02:15 
+
+02:15 essa estrutura, essa arquitetura eh pra
+02:17 
+
+02:17 qualquer tipo de aplicação, seja de
+02:19 
+
+02:19 celular e computador e isso sem mudar os
+02:21 
+
+02:21 procedimentos atuais vigentes. A equipe
+02:23 
+
+02:23 hoje é composta por mim, Fábio Abrisse
+02:26 
+
+02:26 e vamos tirar esse protótipo, né? A
+02:28 
+
+02:28 gente convida o MGI e o SICAR pra tirar
+02:30 
+
+02:30 esse protótipo da do papel e apenas de
+02:32 
+
+02:32 uma arquitetura traba eh mais fixada e
+02:36 
+
+02:36 aí treinar a gente de água com corpos
+02:38 
+
+02:38 maior e de fato ali trazer eh esse bem
+02:41 
+
+02:41 ali público digital pra nossa sociedade.
+02:43 
+
+02:43 Hoje o CAR ele corrige o erro depois que
+02:45 
+
+02:45 acontece. O meu CAR ajuda o produtor a
+02:47 
+
+02:47 acertar desde o começo, porque a gente
+02:48 
+
+02:48 acredita que quando as o sistema fala a
+02:50 
+
+02:50 língua de quem vive na terra, a floresta
+02:53 
+
+02:53 inteira ganha e a sociedade em geral.
