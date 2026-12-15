@@ -6,6 +6,7 @@
 
 - [Edital nº 299/2026, Manual e Briefing oficiais](https://desafios.enap.gov.br/desafios/inova-car/) e [regras auditadas](docs/01-regras-do-edital.md).
 - [haCARthon: régua da avaliação, fichas, vídeos, protótipos e aprendizados](pesquisa/hacarthon-2026/03-valor-para-a-banca.md).
+- [haCARthon — seis transcrições preservadas e análise dos vídeos](pesquisa/hacarthon-2026/04-leitura-das-transcricoes.md).
 - [Uma tese técnica por desafio](pesquisa/benchmarks-internacionais/02-teses-selecionadas.md), [comparativo D3 com Brasil e outros países](pesquisa/benchmarks-internacionais/03-d3-comparativo-fluxo-atual.md) e [evidências de uso e teste de valor](pesquisa/auditoria-sistemas/02-d3-evidencia-de-uso.md).
 - [Critério técnico do D2](docs/11-criterio-d2-hidrografia.md) e [regras de privacidade da demonstração](docs/12-criterio-privacidade-video.md).
 
